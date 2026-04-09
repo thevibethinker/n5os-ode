@@ -60,7 +60,7 @@ async def send_sms(message: str):
     # ... API call
 ```
 
-## Owner's Response Options
+## [USER]'s Response Options
 
 When Owner receives an escalation, they can:
 
