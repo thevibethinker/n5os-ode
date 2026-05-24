@@ -57,7 +57,7 @@
   },
   "google_drive": {
     "outpost_folder": "Zo/Pulse Builds",
-    "email": "owner@example.com"
+    "email": ""
   },
   "lifecycle": {
     "enabled": true,
