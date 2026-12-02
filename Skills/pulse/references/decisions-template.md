@@ -30,11 +30,11 @@ Tracks technical decisions the owner engaged with during this build.
   1. **{{OPTION_A}}** — {{TRADEOFF_A}}
   2. **{{OPTION_B}}** — {{TRADEOFF_B}}
   3. **{{OPTION_C}}** — {{TRADEOFF_C}} *(if applicable)*
-- **The owner's Choice:** {{CHOICE}}
-- **The owner's Reasoning:** {{OWNER_REASONING}}
+- **Owner's Choice:** {{CHOICE}}
+- **Owner's Reasoning:** {{OWNER_REASONING}}
 - **Concepts Involved:** {{CONCEPTS}}
 - **Dialogue Rounds:** {{N}}
-- **Understanding Evidence:** {{WHAT_Owner_DEMONSTRATED}}
+- **Understanding Evidence:** {{WHAT_OWNER_DEMONSTRATED}}
 
 <!-- Repeat for each Decision Point -->
 ```

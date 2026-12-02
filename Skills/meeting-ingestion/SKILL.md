@@ -263,8 +263,8 @@ python3 meeting_cli.py drive-import --pull [--dry-run]  # Pull new files into In
 ```
 
 **Configured folders** (in `N5/config/drive_locations.yaml`):
-- `contact@example.com` → External Transcripts (Business A)
-- `contact@example.com` → External Transcripts (Business B)
+- `you@business-a.example` → External Transcripts (Business A)
+- `you@business-b.example` → External Transcripts (Business B)
 
 **What it does:**
 - `--scan`: Lists transcript files in Drive folders, highlights files not yet imported
