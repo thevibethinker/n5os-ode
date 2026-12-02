@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
-import tempfile
+import secrets
 
 SOURCE = Path(__file__).resolve().parents[1]
 ROOT_CONTRACTS = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md",
@@ -54,45 +54,100 @@ def relative(name):
     return name
 
 
-def safe(path):
-    """Reject symlinks throughout a path and non-directory ancestors."""
-    for part in (*reversed(path.parents), path):
-        require(not part.is_symlink(), f"symlink at {part.name}")
-        if part != path and part.exists():
-            require(part.is_dir(), f"non-directory ancestor {part.name}")
-    return path
+DIR = os.O_DIRECTORY | os.O_RDONLY | os.O_NOFOLLOW
 
 
-def read(path):
-    safe(path)
-    if not path.exists():
-        return None
-    require(path.is_file(), f"expected regular file at {path.name}")
-    return path.read_bytes()
+@contextmanager
+def directory(start, parts, create=False):
+    """Walk exclusively from pinned descriptors. Missing paths yield None."""
+    fd = os.dup(start) if start is not None else None
+    try:
+        for part in parts:
+            require(part not in {"", ".", ".."} and "/" not in part, "invalid path component")
+            if fd is None:
+                break
+            try:
+                child = os.open(part, DIR, dir_fd=fd)
+            except FileNotFoundError:
+                if not create:
+                    os.close(fd)
+                    fd = None
+                    break
+                try:
+                    os.mkdir(part, mode=0o755, dir_fd=fd)
+                except FileExistsError:
+                    pass
+                child = os.open(part, DIR, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        yield fd
+    finally:
+        if fd is not None:
+            os.close(fd)
 
 
-def write(path, data, mode=0o600):
-    safe(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
-        name = Path(temp.name)
-        try:
-            temp.write(data)
-            temp.flush()
-            os.fchmod(temp.fileno(), mode)
-            os.fsync(temp.fileno())
-            os.replace(name, path)
-        finally:
-            name.unlink(missing_ok=True)
+class Tree:
+    def __init__(self, fd):
+        self.fd = fd
+
+    def read_file(self, name):
+        parts = Path(name).parts
+        with directory(self.fd, parts[:-1]) as parent:
+            if parent is None:
+                return None, None
+            try:
+                fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+            except FileNotFoundError:
+                return None, None
+            with os.fdopen(fd, "rb") as stream:
+                mode = os.fstat(fd).st_mode
+                require(stat.S_ISREG(mode), f"expected regular file at {name}")
+                return stream.read(), stat.S_IMODE(mode)
+
+    def read(self, name):
+        return self.read_file(name)[0]
+
+    def file_stamp(self, name):
+        data, mode = self.read_file(name)
+        return None if data is None else stamp(data, mode)
+
+    def write(self, name, data, mode=0o600, create_only=False):
+        parts = Path(name).parts
+        with directory(self.fd, parts[:-1], create=True) as parent:
+            temp = ".ode-tmp-" + secrets.token_hex(16)
+            fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                         0o600, dir_fd=parent)
+            try:
+                with os.fdopen(fd, "wb") as stream:
+                    stream.write(data)
+                    stream.flush()
+                    os.fchmod(fd, mode)
+                    os.fsync(fd)
+                if create_only:
+                    os.link(temp, parts[-1], src_dir_fd=parent, dst_dir_fd=parent,
+                            follow_symlinks=False)
+                else:
+                    os.replace(temp, parts[-1], src_dir_fd=parent, dst_dir_fd=parent)
+                os.fsync(parent)
+            finally:
+                try:
+                    os.unlink(temp, dir_fd=parent)
+                except FileNotFoundError:
+                    pass
+
+
+@contextmanager
+def open_tree(path, create=False):
+    anchor = os.open("/", DIR)
+    try:
+        with directory(anchor, path.parts[1:], create=create) as fd:
+            yield Tree(fd)
+    finally:
+        os.close(anchor)
 
 
 def stamp(data, mode):
     return {"sha256": digest(data), "mode": mode}
-
-
-def file_stamp(path):
-    data = read(path)
-    return None if data is None else stamp(data, stat.S_IMODE(path.stat().st_mode))
 
 
 def validate_stamp(value):
@@ -102,19 +157,18 @@ def validate_stamp(value):
             "invalid content stamp")
 
 
-def package():
-    spec = decode(read(SOURCE / "installer/manifest.json"))
+def package(source):
+    spec = decode(source.read("installer/manifest.json"))
     require(spec["schema"] == 1 and isinstance(spec["version"], str) and spec["version"],
             "invalid package version")
     files = {}
     for name, item in spec["files"].items():
-        path = SOURCE / relative(item["source"])
-        data = read(path)
+        data = source.read(relative(item["source"]))
         require(data is not None and digest(data) == item["sha256"] and
                 item["mode"] in {0o644, 0o755}, f"invalid package entry {name}")
         files[relative(name)] = (data, item["mode"])
     require(ROOT_CONTRACTS <= files.keys(), "missing root contracts")
-    rules = decode(read(SOURCE / "installer/rules.json"))
+    rules = decode(source.read("installer/rules.json"))
     require(digest(encoded(rules)) == spec["rules_sha256"], "rules checksum mismatch")
     objects = {}
     for key, rule in rules.items():
@@ -127,7 +181,9 @@ def package():
         require(key not in objects and item["file"] == item["slug"] + ".md",
                 "invalid or duplicate persona key")
         body = files["N5/personas/" + item["file"]][0].decode()
-        objects[key] = {"name": item["name"], "body": body}
+        header, separator, prompt = body.partition("\n---\n")
+        require(header.startswith("---\n") and separator and prompt.strip(), "invalid persona frontmatter")
+        objects[key] = {"name": item["name"], "body": prompt}
     require(all(KEY.fullmatch(key) for key in objects), "invalid resource key")
     return spec["version"], files, objects
 
@@ -145,31 +201,21 @@ class Adapter:
             response = decode(proc.stdout)
             require(response["key"] == key and response["ok"] is True, "adapter rejected request")
             return response["value"]
-        path = self.root / "offline" / (key + ".json")
-        data = read(path)
+        path = ".ode/offline/" + key + ".json"
+        data = self.root.read(path)
         value = None if data is None else decode(data)
         if op == "put":
             require(value == fields["expected"], "resource changed before write")
             value = fields["value"]
-            write(path, encoded(value))
+            self.root.write(path, encoded(value), create_only=data is None)
         return value
 
 
-@contextmanager
-def locked(target):
-    target.mkdir(parents=True, exist_ok=True)
-    fd = os.open(target, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-    try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        yield
-    finally:
-        os.close(fd)
-
-
 def sync(args, receipt):
-    version, files, objects = package()
+    with open_tree(SOURCE) as source:
+        version, files, objects = package(source)
     require(".." not in Path(args.target).parts, "parent components in target")
-    target = safe(Path(args.target).absolute())
+    target = Path(args.target).absolute()
     require(target != SOURCE and SOURCE not in target.parents and target not in SOURCE.parents,
             "target overlaps source checkout")
     command = args.adapter_command
@@ -184,18 +230,24 @@ def sync(args, receipt):
         binding = zo.binding
     else:
         require(not args.zo_namespace, "Zo namespace requires Zo adapter")
-    receipt.update(version=version, adapter=args.adapter, verified={})
-    with locked(target):
-        meta = safe(target / ".ode")
-        manifest = safe(meta / "manifest.json")
-        raw = read(manifest)
+    receipt.update(version=version, adapter=args.adapter, verified={}, planned=[], dry_run=args.dry_run)
+    with open_tree(target, create=not args.dry_run and not args.update) as tree:
+        identity = None
+        if tree.fd is not None:
+            fcntl.flock(tree.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            info = os.fstat(tree.fd)
+            identity = {"path": str(target), "device": info.st_dev, "inode": info.st_ino}
+        manifest = ".ode/manifest.json"
+        raw = tree.read(manifest)
         if raw is None:
-            require(not args.update and not meta.exists(), "missing installation manifest or occupied metadata directory")
-            state = {"schema": 1, "adapter": args.adapter, "binding": binding, "version": None, "owned": {}, "pending": {}}
+            with directory(tree.fd, [".ode"]) as meta:
+                require(not args.update and meta is None, "missing installation manifest or occupied metadata directory")
+            state = {"schema": 2, "target": identity, "adapter": args.adapter, "binding": binding,
+                     "version": None, "owned": {}, "pending": {}}
         else:
             require(args.update, "target already initialized; use --update")
             state = decode(raw)
-        require(state["schema"] == 1 and state["adapter"] == args.adapter and state["binding"] == binding and
+        require(state["schema"] == 2 and state["target"] == identity and state["adapter"] == args.adapter and state["binding"] == binding and
                 isinstance(state["owned"], dict) and isinstance(state["pending"], dict)
                 and (state["version"] is None or isinstance(state["version"], str)), "invalid target manifest")
         for entries in (state["owned"], state["pending"]):
@@ -205,9 +257,9 @@ def sync(args, receipt):
                 else:
                     require(KEY.fullmatch(key), "invalid manifest key")
                 validate_stamp(value)
-        if raw is None:
-            write(manifest, encoded(state))
-        adapter = zo or Adapter(meta, command)
+        if raw is None and not args.dry_run:
+            tree.write(manifest, encoded(state), create_only=True)
+        adapter = zo or Adapter(tree, command)
         entries = {"file/" + key: value for key, value in files.items()}
         entries.update({key: (encoded(value), 0o600) for key, value in sorted(objects.items())})
         for key, (data, mode) in entries.items():
@@ -215,8 +267,8 @@ def sync(args, receipt):
             file = key.startswith("file/")
             try:
                 if file:
-                    path = target / key[5:]
-                    current = file_stamp(path)
+                    path = key[5:]
+                    current = tree.file_stamp(path)
                 else:
                     value = adapter.request("get", key)
                     current = None if value is None else stamp(encoded(value), mode)
@@ -225,9 +277,10 @@ def sync(args, receipt):
                 if pending and current == pending:
                     owned = state["owned"][key] = pending
                     del state["pending"][key]
-                    write(manifest, encoded(state))
-                if pending and args.adapter != "offline" and current != pending and key not in state["owned"] and not file:
-                    raise ValueError("unconfirmed remote create; reconcile the host before retrying")
+                    if not args.dry_run:
+                        tree.write(manifest, encoded(state))
+                if pending and args.adapter != "offline" and current != pending and not file:
+                    raise ValueError("unconfirmed remote operation; reconcile the host before retrying")
                 if current != owned:
                     receipt["conflicted"].append(key)
                     continue
@@ -235,28 +288,31 @@ def sync(args, receipt):
                     receipt["verified"][key] = desired
                     receipt["skipped"].append(key)
                     continue
+                if args.dry_run:
+                    receipt["planned"].append(key)
+                    continue
                 state["pending"][key] = desired
-                write(manifest, encoded(state))
+                tree.write(manifest, encoded(state))
                 if file:
-                    require(file_stamp(path) == current, "file changed before write")
-                    write(path, data, mode)
-                    observed = file_stamp(path)
+                    require(tree.file_stamp(path) == current, "file changed before write")
+                    tree.write(path, data, mode, create_only=current is None)
+                    observed = tree.file_stamp(path)
                 else:
                     adapter.request("put", key, expected=value, value=objects[key])
                     observed = stamp(encoded(adapter.request("get", key)), mode)
                 require(observed == desired, "readback mismatch")
                 state["owned"][key] = desired
                 del state["pending"][key]
-                write(manifest, encoded(state))
+                tree.write(manifest, encoded(state))
                 receipt["verified"][key] = desired
                 receipt["installed"].append(key)
             except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError, HTTPException) as error:
                 receipt["failed"].append({"key": key, "error": str(error)})
                 break
         receipt["retired"] = sorted((state["owned"].keys() | state["pending"].keys()) - entries.keys())
-        if not receipt["conflicted"] and not receipt["failed"] and state["version"] != version:
+        if not args.dry_run and not receipt["conflicted"] and not receipt["failed"] and state["version"] != version:
             state["version"] = version
-            write(manifest, encoded(state))
+            tree.write(manifest, encoded(state))
 
 
 def main():
@@ -265,6 +321,7 @@ def main():
     parser.add_argument("--adapter", required=True, choices=["offline", "command", "zo"])
     parser.add_argument("--adapter-command")
     parser.add_argument("--zo-namespace")
+    parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--update", action="store_true")
     args = parser.parse_args()
     receipt = {key: [] for key in ("installed", "skipped", "conflicted", "failed")}

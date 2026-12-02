@@ -1,4 +1,6 @@
+import argparse
 import hashlib
+import os
 import importlib.util
 import json
 from pathlib import Path
@@ -73,7 +75,8 @@ class InstallerTests(unittest.TestCase):
         state = self.manifest()
         path = self.target / "old"
         path.write_text("retired content")
-        state["owned"]["file/old"] = installer.file_stamp(path)
+        with installer.open_tree(self.target) as tree:
+            state["owned"]["file/old"] = tree.file_stamp("old")
         manifest.write_text(json.dumps(state))
         receipt = self.run_cli("--update", success=False)
         self.assertEqual(receipt["retired"], ["file/old"])
@@ -175,7 +178,9 @@ class InstallerTests(unittest.TestCase):
                 return {"content": [{"type": "text", "text": repr([
                     f"id={r['id']!r} name={r['name']!r} prompt={r['prompt']!r} model=None" for r in personas])}]}
             if tool == "list_rules":
-                return {"structuredContent": {"rules": rules}}
+                return {"content": [{"type": "text", "text": repr([
+                    f"id={r['id']!r} condition={r['condition']!r} instruction={r['instruction']!r} "
+                    "created_at='2026-01-01' updated_at='2026-01-02'" for r in rules])}]}
             if tool == "create_persona":
                 personas.append({"id": "one", **args})
             elif tool == "create_rule":
@@ -208,6 +213,96 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(calls.count("create_persona"), 1)
         self.assertEqual(calls.count("create_rule"), 1)
         self.assertEqual(calls.count("edit_rule"), 1)
+
+    def test_preview_and_copied_ownership_manifest(self):
+        preview = self.run_cli("--dry-run")
+        self.assertFalse(self.target.exists())
+        self.assertTrue(preview["planned"])
+        self.assertEqual(preview["installed"], [])
+        receipt = self.run_cli()
+        self.assertEqual(set(receipt["installed"]), set(preview["planned"]))
+        other = self.tmp / "other"
+        other.mkdir()
+        shutil.copytree(self.target / ".ode", other / ".ode")
+        shutil.copyfile(ROOT / "CODEX.md", other / "CODEX.md")
+        self.assertTrue(self.run_cli("--update", target=other, success=False)["failed"])
+        self.assertEqual(set(x.name for x in other.iterdir()), {".ode", "CODEX.md"})
+        (self.target / "CODEX.md").write_text("edited")
+        before = (self.target / ".ode/manifest.json").read_bytes()
+        preview = self.run_cli("--update", "--dry-run", success=False)
+        self.assertEqual(preview["conflicted"], ["file/CODEX.md"])
+        self.assertFalse(preview["installed"])
+        self.assertEqual(before, (self.target / ".ode/manifest.json").read_bytes())
+
+    def test_directory_substitution_does_not_follow_symlink(self):
+        self.target.mkdir()
+        folder = self.target / "subdir"
+        folder.mkdir()
+        outside = self.tmp / "outside"
+        outside.mkdir()
+        original_replace = os.replace
+
+        def swap_directory(*args, **kwargs):
+            folder.rename(self.target / "renamed")
+            folder.symlink_to(outside)
+            return original_replace(*args, **kwargs)
+
+        with installer.open_tree(self.target) as tree:
+            with patch.object(os, "replace", side_effect=swap_directory):
+                tree.write("subdir/probe", b"sample")
+            with self.assertRaises(OSError):
+                tree.read("subdir/probe")
+        self.assertEqual(list(outside.iterdir()), [])
+        self.assertEqual((self.target / "renamed/probe").read_bytes(), b"sample")
+
+    def test_metadata_only_change_leaves_persona_prompt_untouched(self):
+        self.run_cli()
+        persona = self.target / ".ode/offline/persona/operator.json"
+        before = persona.read_bytes()
+        body = json.loads(before)["body"]
+        self.assertTrue(body.startswith("# Operator"))
+        registry = json.loads((ROOT / "N5/personas/registry.json").read_bytes())
+        self.assertEqual(len(body), next(r["char_count"] for r in registry if r["slug"] == "operator"))
+        source = self.tmp / "source"
+        shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(".git"))
+        name = "N5/personas/operator.md"
+        path = source / name
+        path.write_text(path.read_text().replace("version: '4.1'", "version: '4.2'"))
+        manifest = source / "installer/manifest.json"
+        state = json.loads(manifest.read_bytes())
+        state["files"][name]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+        manifest.write_text(json.dumps(state))
+        self.assertEqual(self.run_cli("--update", source=source)["installed"], ["file/" + name])
+        self.assertEqual(before, persona.read_bytes())
+
+    def test_uncertain_remote_edit_stops_until_exact_readback(self):
+        self.target.mkdir()
+        info = self.target.stat()
+        resource = "rule/fixture"
+        old = {"instruction": "before"}
+        new = {"instruction": "after"}
+        path = self.target / ".ode/manifest.json"
+        path.parent.mkdir()
+        command = "/fixture/adapter"
+        state = {"schema": 2, "target": {"path": str(self.target), "device": info.st_dev, "inode": info.st_ino},
+                 "binding": command, "adapter": "command", "version": "v1",
+                 "owned": {resource: installer.stamp(installer.encoded(old), 0o600)},
+                 "pending": {resource: installer.stamp(installer.encoded(new), 0o600)}}
+        path.write_bytes(installer.encoded(state))
+        args = argparse.Namespace(target=str(self.target), update=True, dry_run=False, adapter="command",
+                                  adapter_command=command, zo_namespace=None)
+        for current, expect_failure in [(old, True), (new, False)]:
+            receipt = {key: [] for key in ("failed", "skipped", "conflicted", "installed")}
+            with patch.object(installer, "package", return_value=("v2", {}, {resource: new})), patch.object(
+                    installer.Adapter, "request", return_value=current) as transport:
+                installer.sync(args, receipt)
+            transport.assert_called_once_with("get", resource)
+            self.assertEqual(bool(receipt["failed"]), expect_failure)
+            if expect_failure:
+                self.assertEqual(self.manifest(), state)
+            else:
+                self.assertEqual(self.manifest()["pending"], {})
+                self.assertEqual(self.manifest()["version"], "v2")
 
 
 if __name__ == "__main__":

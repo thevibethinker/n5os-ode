@@ -32,9 +32,10 @@ Think of N5OS Ode as firmware for your AI. Out of the box, Zo is a powerful but 
 
 ### 1. Install to a scratch workspace
 
-Keep the checkout outside the target directory. From the checkout run:
+Keep the checkout outside the target directory. Preview the file and resource changes, then install from the checkout:
 
 ```bash
+bash install.sh --target /path/to/empty-workspace --adapter offline --dry-run
 bash install.sh --target /path/to/empty-workspace --adapter offline
 ```
 
