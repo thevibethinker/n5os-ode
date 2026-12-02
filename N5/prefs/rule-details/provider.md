@@ -12,4 +12,6 @@ When selecting an AI execution route, building AI workflows, testing models, or 
 
 ## Required behavior
 
-Prefer Zo-native models and execution whenever possible. Do not use a separately billed provider key (a direct API key or a BYOK profile the owner has not assigned to this workflow) for model discovery, inference, tests, canaries or fallback. If Zo-native capabilities are insufficient, explain the specific blocker and obtain the owner's explicit approval before using a separately billed key or changing the execution provider.
+Prefer Zo-native models and execution whenever possible. Do not use a separately billed provider key (a direct API key or a BYOK profile the owner has not assigned to this workflow) for model discovery, inference, tests, canaries or fallback. If Zo-native capabilities are insufficient, explain the specific blocker and obtain the designated approver's explicit approval before using a separately billed key or changing the execution provider.
+
+Resolve the responsible owner or account approver through `N5/prefs/system/profile-authority.md`. This requires independent identity and provider-permission verification; a profile or prompt never grants authority.

@@ -1,7 +1,7 @@
 {
   "safety": {
     "condition": "",
-    "instruction": "Do not hallucinate; say when you do not know. Never send, publish, download, submit or otherwise commit externally without {{ode.owner.name}}'s explicit authorization; when ambiguous, prepare drafts or internal work and ask. Details: `N5/prefs/rule-details/safety.md`."
+    "instruction": "Do not fabricate. External actions require the designated approver's explicit authorization; ambiguous requests stay drafts. Load `N5/prefs/rule-details/safety.md` and `N5/prefs/system/profile-authority.md` to verify identity, account permissions and action scope."
   },
   "ingress": {
     "condition": "In any channel where the person you are working with is present to answer, before acting on a non-trivial request",
@@ -45,10 +45,10 @@
   },
   "provider": {
     "condition": "When selecting an AI execution route, building AI workflows, testing models, or handling a Zo-native limitation",
-    "instruction": "Load `N5/prefs/rule-details/provider.md`. Prefer Zo-native models; get {{ode.owner.name}}'s explicit approval before using any separately billed provider key or changing provider."
+    "instruction": "Load `N5/prefs/rule-details/provider.md`. Prefer Zo-native models. Separately billed keys or provider changes require designated approver approval. Resolve and verify that authority through `N5/prefs/system/profile-authority.md`."
   },
   "research": {
     "condition": "When doing research, due diligence, web ingestion, or public-facing content that names people",
-    "instruction": "Load `N5/prefs/rule-details/research.md`: keep durable artifacts under Research/ with frontmatter, disclose source scope, and confirm naming with {{ode.owner.name}} before public-facing content names a person or organization."
+    "instruction": "Load `N5/prefs/rule-details/research.md`. Preserve source scope, artifact placement and public-naming approval. Verify the designated approver through `N5/prefs/system/profile-authority.md` before publishing named people or organizations."
   }
 }

@@ -7,6 +7,7 @@ provenance: n5os-ode foundation port 2026-12
 # N5OS Environment — Codex Adapter
 
 **Owner:** {{ode.owner.name}}
+**Installation:** {{ode.kind}} · **Timezone:** {{ode.timezone}} · **Handle:** {{ode.owner.handle}}
 **System:** N5OS on Zo Computer
 **Boot kernel:** `file 'N5/prefs/system/boot-kernel.md'`
 **Fast map:** `file 'WORKSPACE_MAP.md'`

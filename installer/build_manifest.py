@@ -8,7 +8,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DIRS = {"Documents", "N5", "Skills", "Personal", "Prompts", "Knowledge", "Records",
         "Lists", "docs", "scripts"}
-PLUMBING = {"scripts/ode_install.py", "scripts/ode_zo_adapter.py"}
+PLUMBING = {"scripts/ode_install.py", "scripts/ode_zo_adapter.py", "scripts/ode_profiles.py", "scripts/ode_layers.py"}
 ROOT_FILES = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md", "SOUL.md",
               "BOOTLOADER.prompt.md", "PERSONALIZE.prompt.md", "WALKTHROUGH.prompt.md",
               "README.md", "CHANGELOG.md", "LICENSE", ".gitignore"}
@@ -41,7 +41,9 @@ def main():
     rules = json.loads((ROOT / "installer/rules.json").read_text())
     data = (json.dumps(rules, sort_keys=True, separators=(",", ":")) + "\n").encode()
     manifest = {"schema": 1, "version": args.version, "files": files,
-                "rules_sha256": hashlib.sha256(data).hexdigest()}
+                "rules_sha256": hashlib.sha256(data).hexdigest(),
+                "templates_sha256": hashlib.sha256((ROOT / "installer/templates.json").read_bytes()).hexdigest(),
+                "company_contract_sha256": hashlib.sha256((ROOT / "installer/company_contract.md").read_bytes()).hexdigest()}
     (ROOT / "installer/manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 
 

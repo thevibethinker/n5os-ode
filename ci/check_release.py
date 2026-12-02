@@ -189,13 +189,19 @@ def imports(root, paths, config):
             yield f"{path}: {type(exc).__name__}"
 
 def scratch(root, paths, config):
-    cmd = ["bash", "install.sh", "--target", "/tmp/ode", "--adapter", "offline"]
+    cmd = ["bash", "install.sh", "--target", "/tmp/ode", "--adapter", "offline", "--profile", "/tmp/profile.json"]
     verifier = Path(__file__).with_name("verify_install.py").read_text()
-    script = '"$@" >/tmp/receipt && python3 -c "$VERIFIER" /home/workspace /tmp/ode /tmp/receipt'
+    profile = json.dumps({"schema_version": 1, "kind": "personal", "owner": {"name": "Mira Vale", "handle": "miravale"}, "timezone": "UTC"})
+    script = 'umask 077; printf "%s" "$PROFILE" >/tmp/profile.json; "$@" >/tmp/receipt && python3 -c "$VERIFIER" /home/workspace /tmp/ode /tmp/receipt'
     script += ' && cd /tmp/ode && python3 N5/scripts/validate_repo.py'
-    result = sandbox(root, ["env", "VERIFIER=" + verifier, "bash", "-ec", script, "scratch", *cmd])
+    result = sandbox(root, ["env", "VERIFIER=" + verifier, "PROFILE=" + profile, "bash", "-ec", script, "scratch", *cmd])
     if result.returncode:
         yield f"offline install, receipt or required target file failed (exit {result.returncode})"
+
+def templates(root, paths, config):
+    result = sandbox(root, ["python3", "ci/check_templates.py"])
+    if result.returncode:
+        yield "canonical identity/template coverage failed"
 
 def formats(root, paths, config):
     for path in paths:
@@ -239,7 +245,7 @@ def suites(root, paths, config):
             yield f"{path}: test suite exit {result.returncode}"
 
 
-CHECKS = {"formats": formats, "suites": suites,"ownership": ownership, "references": dead_refs, "privacy": privacy,
+CHECKS = {"formats": formats, "templates": templates, "suites": suites,"ownership": ownership, "references": dead_refs, "privacy": privacy,
           "imports": imports, "scratch": scratch}
 
 def main():

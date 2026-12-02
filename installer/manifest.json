@@ -1,4 +1,5 @@
 {
+  "company_contract_sha256": "ddd2633c8c0545c3a8e7802d12720579a39a9731db18c1fb3e890f90b18d9d04",
   "files": {
     ".gitignore": {
       "mode": 420,
@@ -27,7 +28,7 @@
     },
     "CODEX.md": {
       "mode": 420,
-      "sha256": "2fa9ea2f73d0dba6a59ce536419561d0b25e234610df5253c4eb5a946f78e7c2",
+      "sha256": "327f259f4c401ea4cdbaef943cf59f303bedb725f511a4b768e382efa650f712",
       "source": "CODEX.md"
     },
     "Documents/System/Maintainer-Playbook.md": {
@@ -119,6 +120,16 @@
       "mode": 420,
       "sha256": "ba7efc66a13b4dea81e22e6bc7b9cce64cda2878cb8d0360c84c4c99c9ead4bb",
       "source": "N5/config/emoji-legend.json"
+    },
+    "N5/config/identity.json": {
+      "mode": 420,
+      "sha256": "b10b072bc59e009f073644aa52916fda33cf865c73b3423aa98ea76665874352",
+      "source": "N5/config/identity.json"
+    },
+    "N5/config/preferences.json": {
+      "mode": 420,
+      "sha256": "fef4e52c2a3a515eea418fcd66e1ef25c23a4578d5df490bf25bbd6820106710",
+      "source": "N5/config/preferences.json"
     },
     "N5/config/safety_exceptions.json": {
       "mode": 420,
@@ -402,7 +413,7 @@
     },
     "N5/prefs/communication/technical-communication-contract.md": {
       "mode": 420,
-      "sha256": "39461f705fc31792b93a08293e09cbfdf0ded12293ed5ff045a4856ae5df67b5",
+      "sha256": "8e4e161962cc9fbb67d544ee1dd08156c530effce16d06c9b281d39ce0552cff",
       "source": "N5/prefs/communication/technical-communication-contract.md"
     },
     "N5/prefs/communication/voice-primitives-system.md": {
@@ -467,7 +478,7 @@
     },
     "N5/prefs/operations/external-action-routing.md": {
       "mode": 420,
-      "sha256": "20b862008221f89ea8834b31550d54856281da365db2b7f982b707684091a3c1",
+      "sha256": "3160f0621a1853232f51cab53dbbe598cc430328620983a6879814357ead20bf",
       "source": "N5/prefs/operations/external-action-routing.md"
     },
     "N5/prefs/operations/file-creation-protocol.md": {
@@ -737,7 +748,7 @@
     },
     "N5/prefs/rule-details/communication.md": {
       "mode": 420,
-      "sha256": "cd334a406572eca64403d7f2a2d9c1f36ba8d47d45e2ea52a27719fe5fb5cd68",
+      "sha256": "3445f519ecf8f9e88a9c8a72919ebea61061fe65e21b130ff0597f90cc527c9f",
       "source": "N5/prefs/rule-details/communication.md"
     },
     "N5/prefs/rule-details/completion.md": {
@@ -782,22 +793,22 @@
     },
     "N5/prefs/rule-details/provider.md": {
       "mode": 420,
-      "sha256": "fc7a4b6af6e1873dfac0a5f1fe03c7292ceb717a7b927c0e817e38aa3a1c54ef",
+      "sha256": "8e43d2214317f774d1029c3a41864f854087967bcc846bc7fd9a1a8a64781ae4",
       "source": "N5/prefs/rule-details/provider.md"
     },
     "N5/prefs/rule-details/research.md": {
       "mode": 420,
-      "sha256": "96eb0f34e6a235a52b28913cb86b19221f03d697d898d4a4d7cfcb3ccf3ed7af",
+      "sha256": "e4315888163aa72bae454f829cb94000a400f5b2a953e9933051ef6f3517a7a9",
       "source": "N5/prefs/rule-details/research.md"
     },
     "N5/prefs/rule-details/safety.md": {
       "mode": 420,
-      "sha256": "5134956d6208d14d82c6390a8c379c38fdf7e03ad0016e87b6e454def6208a88",
+      "sha256": "1eb61a145abeeedf1fbc4aa418567f5229a823be9fb9c81a3dfb97c8a761303f",
       "source": "N5/prefs/rule-details/safety.md"
     },
     "N5/prefs/rule-details/specialist.md": {
       "mode": 420,
-      "sha256": "1c745c8b7728bbc94160ecefe391318bbbd7bfd14516b98977f38ac810d037b9",
+      "sha256": "4c6e11a250fe1e9e36d7838bfe608f74bed1ab70027b83fa43548dfa50d0ae74",
       "source": "N5/prefs/rule-details/specialist.md"
     },
     "N5/prefs/rule-details/workspace.md": {
@@ -807,7 +818,7 @@
     },
     "N5/prefs/system/boot-kernel.md": {
       "mode": 420,
-      "sha256": "e3b3566f1f03cfd3b6e7a4b0dd6cb8b505fad082d8ee44ab6059242f9692ce67",
+      "sha256": "791705e2c2ea3ea9e49eb3785b0950abfd0a25cae1cc63ea7cfffd464a52ae61",
       "source": "N5/prefs/system/boot-kernel.md"
     },
     "N5/prefs/system/file-protection.md": {
@@ -834,6 +845,11 @@
       "mode": 420,
       "sha256": "e0e7f8a33e02d0122c1865309716f64b5a1d02d398227ac7d2455cd8cd81fe6e",
       "source": "N5/prefs/system/preservation-policy.md"
+    },
+    "N5/prefs/system/profile-authority.md": {
+      "mode": 420,
+      "sha256": "633f90e84dfa36ec7dc0c03d23106920e88276b02d70dea8f2c13f94fb1cd37d",
+      "source": "N5/prefs/system/profile-authority.md"
     },
     "N5/prefs/system/rule-governance.md": {
       "mode": 420,
@@ -1037,7 +1053,7 @@
     },
     "N5/scripts/validate_repo.py": {
       "mode": 420,
-      "sha256": "af5c7198828971f3ebf95aaf9a2e336c149158646be474c959fc4e7e2d1e8d5a",
+      "sha256": "b9f1217ce2b7a30268fc1848e66b11b37be6e4cbf0b9e1f1c7d219a4982af238",
       "source": "N5/scripts/validate_repo.py"
     },
     "N5/templates/build/BUILD_template.md": {
@@ -2261,7 +2277,8 @@
       "source": "scripts/style_guide_manager.py"
     }
   },
-  "rules_sha256": "80869f4cfc1f9352af52f93a77e8e4e3f240e3de26dd050b1bb621d1160aeef7",
+  "rules_sha256": "8514a49a3b4aac928962a7ae88903dc7fcc489d47d84238cf205816903a21f58",
   "schema": 1,
-  "version": "2026.12.02-d41"
+  "templates_sha256": "a57025fac5a559dea0bfa5fd61c8679dca2fec457a9d2a8cd617fbe05c724b0d",
+  "version": "2026.12.02-d61"
 }

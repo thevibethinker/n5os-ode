@@ -1,0 +1,8 @@
+{
+  "owner": {
+    "name": "{{ode.owner.name}}",
+    "handle": "{{ode.owner.handle}}"
+  },
+  "timezone": "{{ode.timezone}}",
+  "kind": "{{ode.kind}}"
+}

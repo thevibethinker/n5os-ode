@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "entries": {
+    "file/CLAUDE.md": {
+      "sha256": "cb47914fed25075c3c4c4b6d69690418fa4facbcf75452fb5de4cb2410a62832",
+      "format": "markdown",
+      "segments": [
+        {
+          "line": 2,
+          "text": "**Owner:** {{ode.owner.name}} \u00b7 **System:** N5OS on Zo Computer\n",
+          "slots": [
+            "{{ode.owner.name}}"
+          ]
+        }
+      ]
+    },
+    "file/CODEX.md": {
+      "sha256": "327f259f4c401ea4cdbaef943cf59f303bedb725f511a4b768e382efa650f712",
+      "format": "markdown",
+      "segments": [
+        {
+          "line": 8,
+          "text": "**Owner:** {{ode.owner.name}}\n",
+          "slots": [
+            "{{ode.owner.name}}"
+          ]
+        },
+        {
+          "line": 9,
+          "text": "**Installation:** {{ode.kind}} \u00b7 **Timezone:** {{ode.timezone}} \u00b7 **Handle:** {{ode.owner.handle}}\n",
+          "slots": [
+            "{{ode.kind}}",
+            "{{ode.timezone}}",
+            "{{ode.owner.handle}}"
+          ]
+        }
+      ]
+    },
+    "file/SOUL.md": {
+      "sha256": "5f20f8c3000c5e0e04911fe753dfcad3ab0da85e90117ee735e260cb307bcb46",
+      "format": "markdown",
+      "segments": [
+        {
+          "line": 12,
+          "text": "- Owner: {{ode.owner.name}}\n",
+          "slots": [
+            "{{ode.owner.name}}"
+          ]
+        },
+        {
+          "line": 13,
+          "text": "- Install kind: {{ode.kind}}\n",
+          "slots": [
+            "{{ode.kind}}"
+          ]
+        },
+        {
+          "line": 14,
+          "text": "- Timezone: {{ode.timezone}}\n",
+          "slots": [
+            "{{ode.timezone}}"
+          ]
+        }
+      ]
+    },
+    "file/N5/config/identity.json": {
+      "sha256": "b10b072bc59e009f073644aa52916fda33cf865c73b3423aa98ea76665874352",
+      "format": "json",
+      "segments": [
+        {
+          "path": [
+            "owner",
+            "name"
+          ],
+          "text": "{{ode.owner.name}}",
+          "slots": [
+            "{{ode.owner.name}}"
+          ]
+        },
+        {
+          "path": [
+            "owner",
+            "handle"
+          ],
+          "text": "{{ode.owner.handle}}",
+          "slots": [
+            "{{ode.owner.handle}}"
+          ]
+        },
+        {
+          "path": [
+            "timezone"
+          ],
+          "text": "{{ode.timezone}}",
+          "slots": [
+            "{{ode.timezone}}"
+          ]
+        },
+        {
+          "path": [
+            "kind"
+          ],
+          "text": "{{ode.kind}}",
+          "slots": [
+            "{{ode.kind}}"
+          ]
+        }
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "key": "file/N5/config/preferences.json",
+      "field": "response_style",
+      "values": [
+        "concise",
+        "detailed"
+      ]
+    }
+  ]
+}

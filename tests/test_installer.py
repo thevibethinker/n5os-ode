@@ -18,7 +18,7 @@ installer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(installer)
 
 
-class InstallerTests(unittest.TestCase):
+class LegacyInstallerTests(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -26,7 +26,18 @@ class InstallerTests(unittest.TestCase):
         self.target = self.tmp / "target"
 
     def run_cli(self, *flags, success=True, source=ROOT, target=None, adapter="offline"):
-        cmd = [sys.executable, str(source / "scripts/ode_install.py"), "--target",
+        harness = """import sys,json,argparse
+sys.path.insert(0,sys.argv.pop(1))
+import ode_install as m
+p=argparse.ArgumentParser()
+p.add_argument('--target');p.add_argument('--adapter');p.add_argument('--adapter-command');p.add_argument('--zo-namespace')
+p.add_argument('--update',action='store_true');p.add_argument('--dry-run',action='store_true')
+r={k:[] for k in ('installed','skipped','conflicted','failed')}
+try:m.sync(p.parse_args(),r)
+except Exception as e:r['failed'].append({'key':'installation','error':str(e)})
+print(json.dumps(r));sys.exit(int(bool(r['failed'] or r['conflicted'])))
+"""
+        cmd = [sys.executable, "-c", harness, str(source / "scripts"), "--target",
                str(target or self.target), "--adapter", adapter, *flags]
         result = subprocess.run(cmd, capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, success, result.stdout[-800:] + result.stderr)

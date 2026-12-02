@@ -16,6 +16,8 @@
       "N5/config/commit_targets.json",
       "N5/config/confidence_thresholds.json",
       "N5/config/emoji-legend.json",
+      "N5/config/identity.json",
+      "N5/config/preferences.json",
       "N5/config/safety_exceptions.json",
       "N5/config/startup_budgets.json",
       "N5/config/understanding_bank.json",
@@ -152,6 +154,7 @@
       "N5/prefs/system/nuance-manifest.md",
       "N5/prefs/system/persona_routing_contract.md",
       "N5/prefs/system/preservation-policy.md",
+      "N5/prefs/system/profile-authority.md",
       "N5/prefs/system/rule-governance.md",
       "N5/prefs/system/safety-rules.md",
       "N5/prefs/workflows/architect_workflow.md",
@@ -223,6 +226,7 @@
       "SOUL.md",
       "ci/check_history.sh",
       "ci/check_release.py",
+      "ci/check_templates.py",
       "ci/ownership.json",
       "ci/privacy.py",
       "ci/verify_install.py",
@@ -280,7 +284,11 @@
       "WALKTHROUGH.prompt.md",
       "install.sh",
       "installer/build_manifest.py",
+      "installer/company_contract.md",
+      "installer/templates.json",
       "scripts/ode_install.py",
+      "scripts/ode_layers.py",
+      "scripts/ode_profiles.py",
       "scripts/ode_zo_adapter.py"
     ],
     "optional skill": [
@@ -480,6 +488,7 @@
       "ci/test_checks.py",
       "tests/test_foundation.py",
       "tests/test_installer.py",
+      "tests/test_profiles.py",
       "tests/voice_library/test_schema.py"
     ]
   },

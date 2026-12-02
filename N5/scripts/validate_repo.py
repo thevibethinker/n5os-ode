@@ -75,8 +75,17 @@ def validate_installation(root, manifest):
         state = json.loads(manifest.read_bytes())
         info = root.stat()
         identity = {"path": str(root), "device": info.st_dev, "inode": info.st_ino}
-        if state["schema"] != 2 or state["target"] != identity or state["pending"]:
+        if state["schema"] not in {2, 3} or state["target"] != identity or state["pending"]:
             raise ValueError("invalid target binding or incomplete install")
+        if state["schema"] == 3:
+            profile = manifest.parent / "profile.json"
+            if (manifest.parent / "transaction.json").exists() or (manifest.parent / "rollback.json").exists():
+                raise ValueError("installation transaction not completed")
+            if profile.resolve() != profile or stat.S_IMODE(profile.stat().st_mode) != 0o600 or stat.S_IMODE(manifest.parent.stat().st_mode) != 0o700:
+                raise ValueError("private installation metadata permissions")
+            data = (json.dumps(json.loads(profile.read_bytes()), sort_keys=True, separators=(",", ":")) + "\n").encode()
+            if hashlib.sha256(data).hexdigest() != state["profile_sha256"]:
+                raise ValueError("profile differs from installed generation")
         files = {key[5:]: stamp for key, stamp in state["owned"].items() if key.startswith("file/")}
         required = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md",
                     "Documents/System/Maintainer-Playbook.md", "N5/HARNESS_CONTRACT.md",

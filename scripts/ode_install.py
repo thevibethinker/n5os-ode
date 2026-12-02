@@ -90,7 +90,7 @@ class Tree:
     def __init__(self, fd):
         self.fd = fd
 
-    def read_file(self, name):
+    def read_file(self, name, max_size=None):
         parts = Path(name).parts
         with directory(self.fd, parts[:-1]) as parent:
             if parent is None:
@@ -102,10 +102,14 @@ class Tree:
             with os.fdopen(fd, "rb") as stream:
                 mode = os.fstat(fd).st_mode
                 require(stat.S_ISREG(mode), f"expected regular file at {name}")
-                return stream.read(), stat.S_IMODE(mode)
+                if max_size is not None:
+                    require(os.fstat(fd).st_size <= max_size, "input exceeds size limit")
+                data = stream.read() if max_size is None else stream.read(max_size + 1)
+                require(max_size is None or len(data) <= max_size, "input exceeds size limit")
+                return data, stat.S_IMODE(mode)
 
-    def read(self, name):
-        return self.read_file(name)[0]
+    def read(self, name, max_size=None):
+        return self.read_file(name, max_size)[0]
 
     def file_stamp(self, name):
         data, mode = self.read_file(name)
@@ -326,10 +330,22 @@ def main():
     parser.add_argument("--zo-namespace")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--update", action="store_true")
+    parser.add_argument("--profile", help="private JSON profile, required for a new installation")
+    parser.add_argument("--change-profile", action="store_true")
+    parser.add_argument("--migrate", action="store_true", help="preview migration from a bound schema-2 install")
+    parser.add_argument("--pack", help="private pack source directory")
+    parser.add_argument("--remove-pack", action="store_true")
+    parser.add_argument("--confirm-plan", help="fingerprint from a reviewed preview")
+    parser.add_argument("--maintenance", action="store_true", help="acknowledge exclusive host maintenance access")
+    parser.add_argument("--rollback", help="generation identifier to reverse; additions are retained")
     args = parser.parse_args()
     receipt = {key: [] for key in ("installed", "skipped", "conflicted", "failed")}
     try:
-        sync(args, receipt)
+        import ode_layers
+        if args.rollback:
+            ode_layers.rollback(args, receipt)
+        else:
+            ode_layers.sync(args, receipt)
     except (ValueError, OSError, KeyError, TypeError, AttributeError, subprocess.SubprocessError, HTTPException) as error:
         receipt["failed"].append({"key": "installation", "error": str(error)})
     print(json.dumps(receipt, sort_keys=True))
