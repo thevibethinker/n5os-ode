@@ -190,6 +190,7 @@
       "ci/check_release.py",
       "ci/ownership.json",
       "ci/privacy.py",
+      "ci/verify_install.py",
       "scripts/content_ingest.py",
       "scripts/frontmatter_manager.py",
       "scripts/git_audit.py",
@@ -1327,7 +1328,7 @@
     },
     {
       "target": "N5/scripts/foo.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "reason": "Fictional --path operand used to illustrate the artifact placement command.",
       "sources": [
         "N5/prefs/operations/artifact-placement.md"
       ]
@@ -1708,6 +1709,13 @@
       ]
     },
     {
+      "target": "architect_workflow.md",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/architect_workflow.md.",
+      "sources": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
       "target": "auth/middleware.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
@@ -1736,6 +1744,13 @@
       ]
     },
     {
+      "target": "build_contract_check.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/build_contract_check.py.",
+      "sources": [
+        "N5/README.md"
+      ]
+    },
+    {
       "target": "chain.json",
       "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
@@ -1743,10 +1758,47 @@
       ]
     },
     {
+      "target": "close_contract_check.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/close_contract_check.py.",
+      "sources": [
+        "N5/README.md"
+      ]
+    },
+    {
+      "target": "condition-based-waiting.md",
+      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/condition-based-waiting.md.",
+      "sources": [
+        "Skills/systematic-debugging/SKILL.md"
+      ]
+    },
+    {
+      "target": "config.yaml",
+      "reason": "The document names a file by basename. Its repository location is N5/cognition/config.yaml.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
       "target": "config/settings.yaml",
       "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "content_ingest.py",
+      "reason": "The document names a file by basename. Its repository location is scripts/content_ingest.py.",
+      "sources": [
+        "N5/prefs/prefs.md",
+        "docs/DEPENDENCIES.md",
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "context_manifest.yaml",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/context_manifest.yaml.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
       ]
     },
     {
@@ -1765,10 +1817,53 @@
       ]
     },
     {
+      "target": "conversation_end_router.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/conversation_end_router.py.",
+      "sources": [
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "debug_logger.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/debug_logger.py.",
+      "sources": [
+        "N5/prefs/prefs.md",
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "defense-in-depth.md",
+      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/defense-in-depth.md.",
+      "sources": [
+        "Skills/systematic-debugging/SKILL.md"
+      ]
+    },
+    {
+      "target": "docs/absent.py",
+      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
+      "sources": [
+        "ci/test_checks.py"
+      ]
+    },
+    {
+      "target": "docs/guide.md",
+      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
+      "sources": [
+        "ci/test_checks.py"
+      ]
+    },
+    {
       "target": "docs/plan.md",
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "scripts/frontmatter_manager.py"
+      ]
+    },
+    {
+      "target": "docs/readme.md",
+      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
+      "sources": [
+        "ci/test_checks.py"
       ]
     },
     {
@@ -1779,10 +1874,55 @@
       ]
     },
     {
+      "target": "init_build.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/init_build.py.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/README.md",
+        "N5/templates/build/README.md",
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "installer/manifest.json",
+      "reason": "The offline installer check requires this release input from the installer implementation.",
+      "sources": [
+        "ci/verify_install.py"
+      ]
+    },
+    {
+      "target": "installer/manifest.json",
+      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
+      "sources": [
+        "ci/test_checks.py"
+      ]
+    },
+    {
+      "target": "installer/rules.json",
+      "reason": "The offline installer check requires this release input from the installer implementation.",
+      "sources": [
+        "ci/verify_install.py"
+      ]
+    },
+    {
+      "target": "installer/rules.json",
+      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
+      "sources": [
+        "ci/test_checks.py"
+      ]
+    },
+    {
       "target": "kebab-case.md",
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "librarian_workflow.md",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/librarian_workflow.md.",
+      "sources": [
+        "CHANGELOG.md"
       ]
     },
     {
@@ -1843,6 +1983,41 @@
       ]
     },
     {
+      "target": "n5_load_context.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_load_context.py.",
+      "sources": [
+        "N5/README.md",
+        "N5/prefs/prefs.md",
+        "docs/DEPENDENCIES.md",
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "n5_memory_client.py",
+      "reason": "The document names a file by basename. Its repository location is N5/cognition/n5_memory_client.py.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md",
+        "docs/SEMANTIC_MEMORY.md"
+      ]
+    },
+    {
+      "target": "n5_protect.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_protect.py.",
+      "sources": [
+        "N5/README.md",
+        "N5/prefs/operations/artifact-placement.md",
+        "N5/prefs/prefs.md",
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "n5_safety.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_safety.py.",
+      "sources": [
+        "N5/README.md"
+      ]
+    },
+    {
       "target": "n5_user_services.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
@@ -1862,6 +2037,13 @@
       "sources": [
         "Skills/remotion/references/maps.md",
         "Skills/remotion/references/parameters.md"
+      ]
+    },
+    {
+      "target": "package.json",
+      "reason": "The package manifest belongs to the user's generated site project.",
+      "sources": [
+        "docs/SITES.md"
       ]
     },
     {
@@ -1987,6 +2169,13 @@
       ]
     },
     {
+      "target": "persona_sync.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/persona_sync.py.",
+      "sources": [
+        "N5/README.md"
+      ]
+    },
+    {
       "target": "plan.json",
       "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
@@ -2016,6 +2205,13 @@
       ]
     },
     {
+      "target": "prefs.md",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/prefs.md.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
       "target": "prefs/context_manifest.yaml",
       "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
@@ -2027,6 +2223,13 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "principles_index.yaml",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/principles/principles_index.yaml.",
+      "sources": [
+        "docs/PRINCIPLES.md"
       ]
     },
     {
@@ -2045,10 +2248,54 @@
       ]
     },
     {
+      "target": "pulse.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse.py.",
+      "sources": [
+        "Skills/pulse/SKILL.md",
+        "Skills/pulse/references/delegate-only-mode.md"
+      ]
+    },
+    {
+      "target": "pulse_common.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse_common.py.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
       "target": "pulse_control.json",
       "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
         "Skills/pulse/references/filter-criteria.md"
+      ]
+    },
+    {
+      "target": "pulse_integration_test.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse_integration_test.py.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "pulse_learnings.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse_learnings.py.",
+      "sources": [
+        "N5/prefs/principles/prompt-engineering.md",
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "pulse_safety.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse_safety.py.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "quality_gate.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/meeting-ingestion/scripts/quality_gate.py.",
+      "sources": [
+        "Skills/meeting-ingestion/references/quality-gate-docs.md"
       ]
     },
     {
@@ -2073,11 +2320,32 @@
       ]
     },
     {
+      "target": "root-cause-tracing.md",
+      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/root-cause-tracing.md.",
+      "sources": [
+        "Skills/systematic-debugging/SKILL.md"
+      ]
+    },
+    {
+      "target": "run_shapes.py",
+      "reason": "The document names a file by basename. Its repository location is Skills/meeting-ingestion/scripts/run_shapes.py.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
       "target": "sandbox_enforcer.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "N5/prefs/operations/artifact-placement.md",
         "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "schema.sql",
+      "reason": "The document names a file by basename. Its repository location is N5/cognition/schema.sql.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
       ]
     },
     {
@@ -2188,6 +2456,17 @@
       ]
     },
     {
+      "target": "session_state_manager.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/session_state_manager.py.",
+      "sources": [
+        "N5/README.md",
+        "N5/prefs/operations/file-creation-protocol.md",
+        "N5/prefs/prefs.md",
+        "docs/DEPENDENCIES.md",
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
       "target": "snake_case.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
@@ -2217,9 +2496,16 @@
     },
     {
       "target": "src/Root.tsx",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "reason": "The example names the user's Remotion project entrypoint, created in that project.",
       "sources": [
         "Skills/remotion/references/compositions.md"
+      ]
+    },
+    {
+      "target": "teacher_workflow.md",
+      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/teacher_workflow.md.",
+      "sources": [
+        "CHANGELOG.md"
       ]
     },
     {
@@ -2255,6 +2541,13 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "update_build.py",
+      "reason": "The document names a file by basename. Its repository location is N5/scripts/update_build.py.",
+      "sources": [
+        "Prompts/Close Conversation.prompt.md"
       ]
     },
     {

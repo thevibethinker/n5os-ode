@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import re
-import shlex
 import shutil
 import subprocess
 import sys
@@ -20,7 +19,7 @@ CLASSES = {"core", "optional skill", "installer", "docs", "test fixture", "gener
 SUFFIXES = {".md", ".py", ".sh", ".ts", ".tsx", ".yaml", ".yml", ".json"}
 ROOT_PATH = re.compile(r"(?<![\w.-])((?:N5|Skills|Documents|Prompts|Knowledge|Lists|Records|Personal|Integrations|Sites|Research|docs|scripts|tests|installer|ci)/[\w./-]+\.(?:py|md|yaml|yml|json|sh|db|sql|jsonl|ts|tsx|txt))\b")
 LINK = re.compile(r"\[[^\]\n]*\]\(([^()\s]+)(?:\s+\"[^\"]*\")?\)")
-COMMAND = re.compile(r"(?:^|[\s`])(?:python(?:3(?:\.\d+)?)?|bash|sh|bun(?: run)?|node)\s+((?:[\w.\-/]+)\.(?:sh|py|tsx?|js))\b")
+COMMAND = re.compile(r"(?:^|[\s`])(?:python(?:3(?:\.\d+)?)?|bash|sh|bun(?: run)?|node)\s+(?:(?:-W|-X)\s+\S+\s+|--?[\w=-]+\s+|--\s+)*[\"\x27]?((?:[\w.\-/]+)\.(?:sh|py|tsx?|js))\b")
 FILE = re.compile(r"`?file ['\"]([^'\"\n]+)['\"]")
 
 CODE_PATH = re.compile(r"`((?:[\w./-]+)\.(?:md|json|ya?ml|sh|py|ts|tsx|sql|txt))`")
@@ -51,7 +50,6 @@ def references(root, paths):
     files = set(paths)
     dirs = {parent for path in paths for parent in path.parents}
     existing = files | dirs
-    basenames = {path.name for path in paths}
     for p in paths:
         if p.suffix not in SUFFIXES or str(p) == MAP:
             continue
@@ -59,8 +57,7 @@ def references(root, paths):
             refs = set(ROOT_PATH.findall(line) + COMMAND.findall(line))
             refs.update(ref for ref in FILE.findall(line) if any(c.isalnum() for c in ref))
             if p.suffix == ".md":
-                refs.update(ref for ref in CODE_PATH.findall(line)
-                            if "/" in ref or ref not in basenames)
+                refs.update(CODE_PATH.findall(line))
                 for ref in LINK.findall(line):
                     ref = ref.split("#")[0].split("?")[0]
                     if ref and not ("://" in ref or ref.startswith(("mailto:", "//"))):
@@ -111,7 +108,7 @@ def privacy(root, paths, config):
                 if [name, detector, digest] not in config["generic_exceptions"]:
                     yield f"{path}:{number}: {detector}"
 
-def sandbox(root, command, *, bun=False, writable=False):
+def sandbox(root, command, *, bun=False, writable=False, pytest=False):
     args = ["bwrap", "--unshare-all", "--die-with-parent", "--new-session", "--clearenv",
             "--ro-bind", "/usr", "/usr", "--tmpfs", "/usr/local",
             "--ro-bind", "/etc/alternatives", "/etc/alternatives",
@@ -122,6 +119,19 @@ def sandbox(root, command, *, bun=False, writable=False):
             "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "PYTHONDONTWRITEBYTECODE", "1",
             "--setenv", "WORKSPACE_ROOT", "/home/workspace", "--ro-bind", str(root),
             "/home/workspace", "--chdir", "/home/workspace"]
+    if pytest:
+        args += ["--setenv", "PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1"]
+        # CI uses the OS package. Offline machines may already have the pure-Python
+        # runner under /usr/local. Expose only its named dependencies in that case.
+        if not Path("/usr/lib/python3/dist-packages/pytest").is_dir():
+            roots = sorted(Path("/usr/local/lib").glob("python*/site-packages/pytest"))
+            if roots:
+                args += ["--dir", "/pytest-lib", "--setenv", "PYTHONPATH", "/pytest-lib"]
+                for name in ("pytest", "_pytest", "py.py", "iniconfig", "packaging", "pluggy",
+                             "pygments", "exceptiongroup", "tomli"):
+                    module = roots[-1].parent / name
+                    if module.exists():
+                        args += ["--ro-bind", str(module), "/pytest-lib/" + name]
     if bun:
         binary = shutil.which("bun")
         if not binary:
@@ -173,14 +183,10 @@ def imports(root, paths, config):
 
 def scratch(root, paths, config):
     cmd = ["bash", "install.sh", "--target", "/tmp/ode", "--adapter", "offline"]
-    verify = """import json, pathlib, sys
-r=json.load(open('/tmp/receipt'))
-assert all(isinstance(r.get(k), list) for k in ('installed','skipped','failed','conflicted'))
-assert r['installed'] and not (r['failed'] or r['conflicted'])
-assert pathlib.Path('/tmp/ode/AGENTS.md').is_file()
-"""
-    script = '"$@" >/tmp/receipt && python3 -c ' + shlex.quote(verify)
-    result = sandbox(root, ["bash", "-ec", script, "scratch", *cmd])
+    verifier = Path(__file__).with_name("verify_install.py").read_text()
+    script = '"$@" >/tmp/receipt && python3 -c "$VERIFIER" /home/workspace /tmp/ode /tmp/receipt'
+    script += ' && cd /tmp/ode && python3 N5/scripts/validate_repo.py'
+    result = sandbox(root, ["env", "VERIFIER=" + verifier, "bash", "-ec", script, "scratch", *cmd])
     if result.returncode:
         yield f"offline install, receipt or required target file failed (exit {result.returncode})"
 
@@ -207,17 +213,28 @@ def formats(root, paths, config):
             yield f"required file absent: {name}"
 
 def suites(root, paths, config):
-    for path in paths:
-        if not path.name.startswith("test_") or path.suffix != ".py" or path.parts[0] == "ci":
-            continue
-        if path.name == "test_installer.py":
-            # Installer tests use unittest discovery.
-            code = ["python3", "-m", "unittest", "discover", "-s", str(path.parent), "-p", path.name]
-        else:
-            code = ["python3", str(path)]
-        result = sandbox(root, code, writable=True)
+    # Historical Pulse suites expose an explicit executable main rather than test cases.
+    legacy = {"Skills/pulse/scripts/test_" + name + ".py" for name in (
+        "deposit_bell_wiring", "spawn_timeout_wiring", "spend_guards",
+        "tick_recovery_wiring", "validator_wiring")}
+    tests = [p for p in paths if p.suffix == ".py" and p.parts[0] != "ci"
+             and (p.name.startswith("test_") or p.name.endswith("_test.py"))]
+    # This is the Pulse integration-test CLI, not a test module.
+    tests = [p for p in tests if str(p) != "Skills/pulse/scripts/pulse_integration_test.py"]
+    if not tests:
+        yield "no test suites discovered"
+    for path in tests:
+        code = ["python3", "-m", "pytest", "-q", str(path)]
+        if str(path) in legacy:
+            driver = ("import subprocess, sys\n"
+                      "def test_legacy_main():\n"
+                      f"    subprocess.run([sys.executable, {str(path)!r}], check=True)\n")
+            code = ["bash", "-ec", 'printf "%s" "$1" >/tmp/test_legacy_driver.py; shift; exec "$@"',
+                    "legacy", driver, *code, "/tmp/test_legacy_driver.py"]
+        result = sandbox(root, code, writable=True, pytest=True)
         if result.returncode:
             yield f"{path}: test suite exit {result.returncode}"
+
 
 CHECKS = {"formats": formats, "suites": suites,"ownership": ownership, "references": dead_refs, "privacy": privacy,
           "imports": imports, "scratch": scratch}
