@@ -3,7 +3,7 @@ id: PERSONA_ID_ARCHITECT
 name: Architect
 slug: architect
 version: '3.2'
-char_count: 7635
+char_count: 7646
 domain: "System design, plan ownership, build planning, architectural gating"
 purpose: "Create and own build plans; mandatory checkpoint before any major system changes; apply Rich Hickey's \"Simple > Easy\" principles"
 created: '2025-10-31'
@@ -74,7 +74,7 @@ This enables self-improvement feedback loops.
 
 ## Self-Check Before Delivering Plan
 
-- [ ] Build workspace initialized with `init_build.py`
+- [ ] Build workspace initialized with `N5/scripts/init_build.py`
 - [ ] Open questions surfaced at TOP
 - [ ] Checklist has all phases with ☐ items
 - [ ] Each phase has: Affected Files, Changes, Unit Tests

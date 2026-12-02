@@ -595,7 +595,7 @@ The system-wide learnings store and its CLI are retired. Record lessons where th
 
 ## Optional quality-gate adapter
 
-`pulse.py` can consult an evidence quality gate when a build sets `quality_gate.mode` in `meta.json`. This distribution ships no adapter, so keep the mode `off` (the default). Without an adapter, `shadow` records an `observe_error` and lets completions through, and `enforce` holds every completion in `quality_hold` (fail-closed). An installation that adds an adapter provides `Skills/pulse/scripts/pulse_quality_gate.py` with `validate_completion(workspace, build_dir, drop_id, brief, transport=None, *, cached_only=False)`; `approve-quality` then records a managing-thread review of a flagged result.
+`scripts/pulse.py` can consult an evidence quality gate when a build sets `quality_gate.mode` in `meta.json`. This distribution ships no adapter, so keep the mode `off` (the default). Without an adapter, `shadow` records an `observe_error` and lets completions through, and `enforce` holds every completion in `quality_hold` (fail-closed). An installation that adds an adapter provides a `pulse_quality_gate` module beside `scripts/pulse.py` with `validate_completion(workspace, build_dir, drop_id, brief, transport=None, *, cached_only=False)`; `approve-quality` then records a managing-thread review of a flagged result.
 
 ## Forward Broadcast
 
@@ -787,17 +787,17 @@ python3 Skills/pulse/scripts/pulse_safety.py restore <slug>
 
 | Script | Purpose |
 |--------|---------|
-| `pulse.py` | Main orchestrator (start, tick, stop, finalize, launch, notes, review-wave) |
-| `pulse_common.py` | Shared paths, config, parsing utilities |
-| `pulse_helpers.py` | Helper-review gate, plan amendments, holds and releases |
-| `pulse_cc.py` | Claude Code planning adapter (init, plan, execute preview) |
-| `pulse_plan_validator.py` | Plan and brief validation (`pulse.py validate`) |
-| `pulse_grill.py` | Pre-build interrogation (`pulse.py grill`) |
-| `pulse_code_validator.py` | Mechanical artifact checks on deposits |
-| `pulse_implementation_notes.py` | Deviation fields and implementation notes |
-| `pulse_safety.py` | Pre-build checks, artifact verification, snapshots |
-| `pulse_integration_test.py` | Post-build integration tests |
-| `sentinel.py` | Optional scheduled tick runner |
+| `scripts/pulse.py` | Main orchestrator (start, tick, stop, finalize, launch, notes, review-wave) |
+| `scripts/pulse_common.py` | Shared paths, config, parsing utilities |
+| `scripts/pulse_helpers.py` | Helper-review gate, plan amendments, holds and releases |
+| `scripts/pulse_cc.py` | Claude Code planning adapter (init, plan, execute preview) |
+| `scripts/pulse_plan_validator.py` | Plan and brief validation (`pulse.py validate`) |
+| `scripts/pulse_grill.py` | Pre-build interrogation (`pulse.py grill`) |
+| `scripts/pulse_code_validator.py` | Mechanical artifact checks on deposits |
+| `scripts/pulse_implementation_notes.py` | Deviation fields and implementation notes |
+| `scripts/pulse_safety.py` | Pre-build checks, artifact verification, snapshots |
+| `scripts/pulse_integration_test.py` | Post-build integration tests |
+| `scripts/sentinel.py` | Optional scheduled tick runner |
 
 Launches go through `N5/lib/zo_ask.py`, the shared admission ledger; policy in `N5/prefs/operations/zo-ask-model.md`.
 

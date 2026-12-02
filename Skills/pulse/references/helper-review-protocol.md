@@ -15,7 +15,7 @@ The main way to save credits in Pulse is to avoid repair threads: every manual r
 
 ## Limits (worker side)
 
-- At most 3 helpers per Drop (`helper_review.max_helpers` in `config/pulse_v2_config.json`; build meta may override).
+- At most 3 helpers per Drop (`helper_review.max_helpers` in `Skills/pulse/config/pulse_v2_config.json`; build meta may override).
 - Roles: optional read-only explorer, required reviewer, re-reviewer only after fixes.
 - Helpers never start helpers, `/zo/ask`, `codex exec`/`claude` CLI sessions or other AI sessions; never send, publish or write outside the workspace; never edit files. The worker applies every fix.
 - No helper tool → the worker re-reads the brief and reviews as a separate pass, recording `reviewer_mode: "inline"`. Never claim helper mode falsely.
@@ -46,8 +46,8 @@ Written by the worker to `N5/builds/<slug>/reviews/<drop_id>.json`:
     {"severity": "high", "file": "path", "description": "...", "evidence": "...", "status": "fixed"}
   ],
   "downstream_impacts": [
-    {"drop_id": "D2.1", "kind": "mechanical", "description": "CLI moved to scripts/run.py",
-     "find": "scripts/old_run.py", "replace": "scripts/run.py"},
+    {"drop_id": "D2.1", "kind": "mechanical", "description": "Preview flag renamed to --dry-run",
+     "find": "--preview", "replace": "--dry-run"},
     {"drop_id": "D2.2", "kind": "scope", "description": "API returns paged results; D2.2 must handle paging"}
   ],
   "re_reviewed": true

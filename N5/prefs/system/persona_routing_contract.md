@@ -246,7 +246,7 @@ Use scoped memory when it materially improves the evidence; do not retrieve gene
 
 ## 9. Governance: Persona Files and Host Personas
 
-`N5/personas/` holds the canonical prompt files plus `registry.json`. The Ode installer creates host personas from the prompt body (everything after the front matter) and records a stamp for each; see `N5/personas/README.md`. Host edits are possible and must not be blindly overwritten: preserve useful content from both sources and reconcile by stable key, not display name or timestamp.
+`N5/personas/` holds the canonical prompt files plus `N5/personas/registry.json`. The Ode installer creates host personas from the prompt body (everything after the front matter) and records a stamp for each; see `N5/personas/README.md`. Host edits are possible and must not be blindly overwritten: preserve useful content from both sources and reconcile by stable key, not display name or timestamp.
 
 Zo's persona editor cannot replace a prompt exactly, so the installer refuses an update to an existing host persona and reports it for manual reconciliation instead of deleting and recreating it. Routing tokens such as `[PERSONA_ID_OPERATOR]` in installed rules are bound to the matching host persona IDs at install time.
 

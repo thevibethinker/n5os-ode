@@ -17,7 +17,7 @@
     },
     "CHANGELOG.md": {
       "mode": 420,
-      "sha256": "7d087623bcdca8001925673cf9c73fa89e04b60ef4f7fd4189c4328cb214155f",
+      "sha256": "4431bc9abab0ce8d0dc3df4e3d04dbb01b51ba95ce5645081c4e92d43ec45738",
       "source": "CHANGELOG.md"
     },
     "CLAUDE.md": {
@@ -130,20 +130,20 @@
       "sha256": "b183f7fa5d4a7afaa0f10274975c8f82c9ef2a4275a449d783da8206b66d5a82",
       "source": "N5/config/startup_budgets.json"
     },
+    "N5/config/understanding_bank.json": {
+      "mode": 420,
+      "sha256": "1fcf59b0aa2cf008fe0afff7dafd14807d2741ad5f8e569ccce1b28c979b1280",
+      "source": "N5/config/understanding_bank.json"
+    },
+    "N5/config/zo_ask_budget.json": {
+      "mode": 420,
+      "sha256": "f1e9f746331cec16d624b3a3bc3375134ab3d9ae2c2fb23699466cca873cd3f2",
+      "source": "N5/config/zo_ask_budget.json"
+    },
     "N5/data/.gitkeep": {
       "mode": 420,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source": "N5/data/.gitkeep"
-    },
-    "N5/learnings/.gitkeep": {
-      "mode": 420,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "source": "N5/learnings/.gitkeep"
-    },
-    "N5/learnings/SYSTEM_LEARNINGS.json": {
-      "mode": 420,
-      "sha256": "a113f10adb4b9290220fcf42c251dc4678131dd334cc236fd96655237c8f8b1e",
-      "source": "N5/learnings/SYSTEM_LEARNINGS.json"
     },
     "N5/lib/__init__.py": {
       "mode": 420,
@@ -157,7 +157,7 @@
     },
     "N5/lib/close/README.md": {
       "mode": 420,
-      "sha256": "584261c7c761d4ef7bb3399b4d2cc50b65e387c462b255b661dc087c3655e5ef",
+      "sha256": "f9c18bbe7c5eed98e2d60f3a25a37702bbbdd4671878613d266efd8cc9f10ceb",
       "source": "N5/lib/close/README.md"
     },
     "N5/lib/close/__init__.py": {
@@ -285,6 +285,11 @@
       "sha256": "4bd21939f9ad187b7ca35e6cfb5f47034e33fb138812ad02906ce98257651ee4",
       "source": "N5/lib/tests/test_close_boundaries.py"
     },
+    "N5/lib/tests/test_close_contract_check.py": {
+      "mode": 420,
+      "sha256": "e9afd0b957c82d27f733f98c535a747b4f382fa4f081e7f16db9cbde221144b3",
+      "source": "N5/lib/tests/test_close_contract_check.py"
+    },
     "N5/lib/tests/test_close_final_gates.py": {
       "mode": 420,
       "sha256": "f904d5afcde868d415b548299128f84315f79962327c95af8923a6cbf30e7990",
@@ -299,6 +304,16 @@
       "mode": 420,
       "sha256": "3069ab1eea18361b155afc2c6c40b6d1e12f55ba9044382e97e45391f8828251",
       "source": "N5/lib/tests/test_unified_close.py"
+    },
+    "N5/lib/tests/test_zo_ask.py": {
+      "mode": 420,
+      "sha256": "6b5ff346a4d38d66ac683b6d8885bcac398ae2db42c02e7d2e5d97f21cb59d3a",
+      "source": "N5/lib/tests/test_zo_ask.py"
+    },
+    "N5/lib/zo_ask.py": {
+      "mode": 420,
+      "sha256": "460929df9f88a93db1885c66ca1ce7bdb8014e009284ae564d20d77e8a32815d",
+      "source": "N5/lib/zo_ask.py"
     },
     "N5/personas/.snapshots/.gitignore": {
       "mode": 420,
@@ -317,7 +332,7 @@
     },
     "N5/personas/architect.md": {
       "mode": 420,
-      "sha256": "fd96868ce33d3311e1926309d92fc798352e18d324a2b5607a2a0f9acea2e2a6",
+      "sha256": "38075543ecf37ba0c65b4185be93eb36a30b5a749bc076a1ebfed3765695532b",
       "source": "N5/personas/architect.md"
     },
     "N5/personas/builder.md": {
@@ -352,7 +367,7 @@
     },
     "N5/personas/registry.json": {
       "mode": 420,
-      "sha256": "940113be4b422766f172e5e866b13df6e7fb84309f66c72078f3f2bbbcf1a75a",
+      "sha256": "c9314a28c06b21d483e46566f7a0dc3f3a19616680f7957421184bdbd2832002",
       "source": "N5/personas/registry.json"
     },
     "N5/personas/researcher.md": {
@@ -497,7 +512,7 @@
     },
     "N5/prefs/operations/zo-ask-model.md": {
       "mode": 420,
-      "sha256": "0366bcbf59a02b1489bdb518cc24174526cb14fef7f54c8b5c534c229193ad7e",
+      "sha256": "2e50b1912ecc93641f7991e10a29d7759de8a0db4c539e8338ad9ddf28dd9b4e",
       "source": "N5/prefs/operations/zo-ask-model.md"
     },
     "N5/prefs/prefs.md": {
@@ -702,7 +717,7 @@
     },
     "N5/prefs/principles/prompt-engineering.md": {
       "mode": 420,
-      "sha256": "a63d318bda29f910184118c5fb9462a887a160f2b5f840c81c4218794a5b302c",
+      "sha256": "b65697a5a84b13c21a330aa4c81680d1acacdb03c3669fa9d199e4008eac6217",
       "source": "N5/prefs/principles/prompt-engineering.md"
     },
     "N5/prefs/principles/prompt-lint-quick-ref.md": {
@@ -712,7 +727,7 @@
     },
     "N5/prefs/principles/watts_principles.md": {
       "mode": 420,
-      "sha256": "0275645ed35ec934ea63d5627387fcb9d5936626f17851ce0e55bbb0917d03d2",
+      "sha256": "2249516eec77f081891954870722c320bca80c7935801e049c4c8f94229002ee",
       "source": "N5/prefs/principles/watts_principles.md"
     },
     "N5/prefs/protocols/task_routing_protocol.md": {
@@ -812,7 +827,7 @@
     },
     "N5/prefs/system/persona_routing_contract.md": {
       "mode": 420,
-      "sha256": "f771b8d24af915ddd02a2fe0690a2ce9134674ed81da5fe2880dd40006a9a6bc",
+      "sha256": "a8add1523eeadfc802fc06566e75f2f4a0938bb70143bb3d8063b7dbd95cf84d",
       "source": "N5/prefs/system/persona_routing_contract.md"
     },
     "N5/prefs/system/preservation-policy.md": {
@@ -1237,7 +1252,7 @@
     },
     "Skills/close/scripts/index.ts": {
       "mode": 420,
-      "sha256": "aa736f55d0567ff5bf20e7bba4c01d32d4371757bb9fdba8e6b115f8ac2669de",
+      "sha256": "53b2ac1aa753a6a32a0ba29e3bc3a9250d57356360f1abae4a4bbf8edde565c8",
       "source": "Skills/close/scripts/index.ts"
     },
     "Skills/close/scripts/package.json": {
@@ -1597,17 +1612,17 @@
     },
     "Skills/pulse/SKILL.md": {
       "mode": 420,
-      "sha256": "769e856e2b3ea85c8566ae4dfd0faac87b9c4df25d923627b26819ae386a1b11",
+      "sha256": "81fa1764bf94398eb2a38fbd658dc09ec58dc49120be7adb2cfede615b0ab447",
       "source": "Skills/pulse/SKILL.md"
     },
     "Skills/pulse/config/pulse_v2_config.json": {
       "mode": 420,
-      "sha256": "c805555d829827647048b76d5de228cbde8ea43808ab70bc469abc23a254310f",
+      "sha256": "b873171f417713097fb203634e3f542795a5b555399a7ce86d7a56fdc7a3f67c",
       "source": "Skills/pulse/config/pulse_v2_config.json"
     },
     "Skills/pulse/drops/checkpoint-template.md": {
       "mode": 420,
-      "sha256": "f2294d9aefeff357f7c3429a135233e40aafd6d15ad84d881bfd73c92a68239a",
+      "sha256": "53193cda3cd3ff788a6f93ca45aae939f36f68fcc473712f3fbda5cccfbace16",
       "source": "Skills/pulse/drops/checkpoint-template.md"
     },
     "Skills/pulse/drops/tidying/cleanup.md": {
@@ -1637,103 +1652,83 @@
     },
     "Skills/pulse/references/decisions-template.md": {
       "mode": 420,
-      "sha256": "88fbc85cb36dd706b0fb0644e04d034e54f1b3819d096f41c66a674cbde1a1f6",
+      "sha256": "6b66b1b1a981298b5f0e9428b5310ce05358a166569e55b34571c2ed153577d9",
       "source": "Skills/pulse/references/decisions-template.md"
     },
     "Skills/pulse/references/delegate-only-mode.md": {
       "mode": 420,
-      "sha256": "6ea4bfe07bc72965271d04b5b2f7893ecd9bc745cfcdd0bde4b9cd0738b1a11a",
+      "sha256": "38364453c7bf79c125168758ef50f395eb3f947503f266f1bda0fd9e325f7c1d",
       "source": "Skills/pulse/references/delegate-only-mode.md"
     },
     "Skills/pulse/references/drop-brief-template.md": {
       "mode": 420,
-      "sha256": "dc017d4feab85baedcf599eb4ceb0ed98a91ee2cfa152a91f3fc1c640feb4d7a",
+      "sha256": "f971ae50cc814b9cc088d279f78ec1f59de4c659fb3c04299e4ad1f36e0051da",
       "source": "Skills/pulse/references/drop-brief-template.md"
     },
     "Skills/pulse/references/escalation-protocol.md": {
       "mode": 420,
-      "sha256": "16797a0670f264ea84df0da16738281f17e523cac396f08140c16e1d8c780d18",
+      "sha256": "971abccb52e6d9f2b1c3c57ecd451b2c64041ec43bfd76741f7958b5b0f04dc5",
       "source": "Skills/pulse/references/escalation-protocol.md"
     },
     "Skills/pulse/references/filter-criteria.md": {
       "mode": 420,
-      "sha256": "c96d57b7f16f3a16cee83ed9a0e0926a449cea8721d3bf16e928e8e6863be324",
+      "sha256": "3ce0d1bfd6087f634a35135a442206ad75fc79172ecd8c01feb7cfb1030372be",
       "source": "Skills/pulse/references/filter-criteria.md"
+    },
+    "Skills/pulse/references/helper-review-protocol.md": {
+      "mode": 420,
+      "sha256": "803f4bac456c9cd2f2c7a832f473638c297a8892a44b1c26d39e4bc033512dfc",
+      "source": "Skills/pulse/references/helper-review-protocol.md"
     },
     "Skills/pulse/references/holdout-scenarios-template.md": {
       "mode": 420,
-      "sha256": "b4755dc8c51caced1579c571416d8744968866a65b688449001b49b73656360a",
+      "sha256": "36307a5969081e7ef119e4e2e1488f299643ea26cccce9f6a0a30b90df5ddc81",
       "source": "Skills/pulse/references/holdout-scenarios-template.md"
     },
     "Skills/pulse/references/interview-protocol.md": {
       "mode": 420,
-      "sha256": "a07c6936ba6c3fcc9c5a07e9c5450b2ae6e4bbc73a5d27b386fdf0b6ec88b9a4",
+      "sha256": "126999f001052f199fe5639d39109615f84b60c9ba8f5b69f832f3fa236923d1",
       "source": "Skills/pulse/references/interview-protocol.md"
     },
     "Skills/pulse/references/learning-drop-template.md": {
       "mode": 420,
-      "sha256": "f9b1cd0ee26c7190bac0fe9669a631e2d918ffc33000213396098947d315dc77",
+      "sha256": "7b699ea0a92ec74fcc4b5f37fe86f51c778754b65f0a57b7a8e6da1f720e3539",
       "source": "Skills/pulse/references/learning-drop-template.md"
     },
     "Skills/pulse/references/pyramid-summary-template.md": {
       "mode": 420,
-      "sha256": "134f5a8003701b17d8edd2fc0ef64b149a4ad28774a9736e2f5bfe1bbdd2878b",
+      "sha256": "336ad9e24a40b83d420059ba62b4239aae6a8e81d77ae9f5a651cafe4e8ec40d",
       "source": "Skills/pulse/references/pyramid-summary-template.md"
-    },
-    "Skills/pulse/scripts/process_learning_review.py": {
-      "mode": 420,
-      "sha256": "cd00858d817cb5fe9fb16e282b4d6b25d4075935c2062dc7990d1c451dc3762e",
-      "source": "Skills/pulse/scripts/process_learning_review.py"
     },
     "Skills/pulse/scripts/pulse.py": {
       "mode": 420,
-      "sha256": "58f71f45b798b95bac6ea1fbbf48809e5c03ebc325ce248168f139aa93178b91",
+      "sha256": "a577703d33b9c8c19a32a94a55af1a62de2b5104e6d8a06834611733a954e46d",
       "source": "Skills/pulse/scripts/pulse.py"
-    },
-    "Skills/pulse/scripts/pulse_agent_mail_adapter.py": {
-      "mode": 493,
-      "sha256": "b33daeafb8707c85962a02feb4ce01dc2c4b8b1c0b15ce61870ea4487ce13b84",
-      "source": "Skills/pulse/scripts/pulse_agent_mail_adapter.py"
-    },
-    "Skills/pulse/scripts/pulse_baml_adapter.py": {
-      "mode": 493,
-      "sha256": "ee890c2a1dc520b3b1cb3e5f7c25c7131b5304d4c9bec925a3523d7b860a24b1",
-      "source": "Skills/pulse/scripts/pulse_baml_adapter.py"
     },
     "Skills/pulse/scripts/pulse_cc.py": {
       "mode": 420,
-      "sha256": "485975d9e2530c562f512a907fd1ce4a9e727e03da2a7679986e90f76e0a4c28",
+      "sha256": "035a0604fa6bc5842c4be3f6c8dd6aaa5f1d0008dd8c9a66a1a15349ff8b6a12",
       "source": "Skills/pulse/scripts/pulse_cc.py"
     },
     "Skills/pulse/scripts/pulse_code_validator.py": {
       "mode": 420,
-      "sha256": "ad9630b580d5e3f088025decfa04a08022b326ade299a888986b2e843e74dcef",
+      "sha256": "4e20ea2ab147987df1dbd722b048400936c235c65afaf82e2a9b4c04f637330b",
       "source": "Skills/pulse/scripts/pulse_code_validator.py"
     },
     "Skills/pulse/scripts/pulse_common.py": {
       "mode": 420,
-      "sha256": "0db1b732a776e219da51f763ff32eaf5776a097e1a02df6eeb900cb4f0e06e56",
+      "sha256": "7ba59430bbc40535ece4b10e0613d876ef8c4f9a9e9cb5618b3b66fe7c27956b",
       "source": "Skills/pulse/scripts/pulse_common.py"
-    },
-    "Skills/pulse/scripts/pulse_dashboard_sync.py": {
-      "mode": 420,
-      "sha256": "3acf893c860bca5ea9ff0cf1db698af116b1c8da4c5d82f54a2569fa72e6d4b4",
-      "source": "Skills/pulse/scripts/pulse_dashboard_sync.py"
-    },
-    "Skills/pulse/scripts/pulse_file_routing.py": {
-      "mode": 420,
-      "sha256": "c7896043f24604121f37cb9e979b509d14a5d67d57d5850f637d467f2acc1640",
-      "source": "Skills/pulse/scripts/pulse_file_routing.py"
     },
     "Skills/pulse/scripts/pulse_grill.py": {
       "mode": 420,
-      "sha256": "873c9a45d8b7a1cac906bcfe10bf55cbd7e3f1b6c66f1084db933761a2105503",
+      "sha256": "9dfdded732cffbd6a1742a7ce8be6c1f7cff678c69982046346b9452244d9bd7",
       "source": "Skills/pulse/scripts/pulse_grill.py"
     },
-    "Skills/pulse/scripts/pulse_humanlayer_adapter.py": {
-      "mode": 493,
-      "sha256": "95391965b92d4f16da23472201fe9dd013bc030e888dd27c8c909973fec0e596",
-      "source": "Skills/pulse/scripts/pulse_humanlayer_adapter.py"
+    "Skills/pulse/scripts/pulse_helpers.py": {
+      "mode": 420,
+      "sha256": "4dd6c3c31e122d76d0be321be256701b4d7f61195c0215b1b27fc4204554426a",
+      "source": "Skills/pulse/scripts/pulse_helpers.py"
     },
     "Skills/pulse/scripts/pulse_implementation_notes.py": {
       "mode": 420,
@@ -1745,80 +1740,105 @@
       "sha256": "d85207286e12bcc1daefbc56e77d00297f509b3243d9234c1805b3b927003ea5",
       "source": "Skills/pulse/scripts/pulse_integration_test.py"
     },
-    "Skills/pulse/scripts/pulse_learnings.py": {
-      "mode": 420,
-      "sha256": "9225bbe9ab206d36aea7c5e6f17742c6549287e27db5188842afe20c58aaaff4",
-      "source": "Skills/pulse/scripts/pulse_learnings.py"
-    },
-    "Skills/pulse/scripts/pulse_llm_filter.py": {
-      "mode": 420,
-      "sha256": "4ecf02c0fb1b977bda3eca30632caf84c5a06f0caf5c39ea0c856d29d7594858",
-      "source": "Skills/pulse/scripts/pulse_llm_filter.py"
-    },
     "Skills/pulse/scripts/pulse_plan_validator.py": {
       "mode": 420,
-      "sha256": "6983cd65116ca35e5c810981ac6efb531007384146cc5525240bad5c93dc6cff",
+      "sha256": "1d32e8f71d3a30ae36a22cabbfb47928c1ede35883de74410ef4a31544c8ca8c",
       "source": "Skills/pulse/scripts/pulse_plan_validator.py"
     },
     "Skills/pulse/scripts/pulse_safety.py": {
       "mode": 420,
-      "sha256": "95dbe611f64e8f0f2394f64d2137643795a4e623150320c9042132b2293339fe",
+      "sha256": "961c0215c9eb87c52c5dee32dc83a8928e82cca772bc9ef9550215c84502794f",
       "source": "Skills/pulse/scripts/pulse_safety.py"
-    },
-    "Skills/pulse/scripts/pulse_upstream_bootstrap.py": {
-      "mode": 420,
-      "sha256": "6b65f6d198b6761e4f21a1442e41434e3b301e9c6fd133c25ddea8d8f201773e",
-      "source": "Skills/pulse/scripts/pulse_upstream_bootstrap.py"
     },
     "Skills/pulse/scripts/sentinel.py": {
       "mode": 420,
-      "sha256": "8aa7228dc96835557014aed22bd910a354675b65be86f49f1deb85cb54931dbf",
+      "sha256": "ba2ebf95b112c45fe893a9bdc49542ab47dd82015b684d60a1ddb39f59840f22",
       "source": "Skills/pulse/scripts/sentinel.py"
     },
-    "Skills/pulse/scripts/skill_evolution.py": {
-      "mode": 493,
-      "sha256": "fa3cd7154fe2f16dde0cd9755c8af881b0c812b5891f4e791a7d46cac4c56be6",
-      "source": "Skills/pulse/scripts/skill_evolution.py"
-    },
-    "Skills/pulse/scripts/skill_extractor.py": {
-      "mode": 493,
-      "sha256": "8d7e8f55553a8a52ee0d090f065144303a6fde874c02d3f786b847dcac61e57f",
-      "source": "Skills/pulse/scripts/skill_extractor.py"
-    },
-    "Skills/pulse/scripts/skill_usage.py": {
-      "mode": 493,
-      "sha256": "21ec7c3dc419b6abd9989f019d40b7788ce8d1995db0a97e9f080088acaa6bc5",
-      "source": "Skills/pulse/scripts/skill_usage.py"
-    },
-    "Skills/pulse/scripts/test_deposit_bell_wiring.py": {
+    "Skills/pulse/scripts/test_adversarial_recovery_integration.py": {
       "mode": 420,
-      "sha256": "8abbff2e6397b1c2fa80b4c0801d975588149816062dfa2b751795b4ef604956",
-      "source": "Skills/pulse/scripts/test_deposit_bell_wiring.py"
+      "sha256": "fe0c92e9cf6518e75a790a7ddb282781f98ab076ecd3fa12acc6ce097102564b",
+      "source": "Skills/pulse/scripts/test_adversarial_recovery_integration.py"
     },
-    "Skills/pulse/scripts/test_spawn_timeout_wiring.py": {
+    "Skills/pulse/scripts/test_code_validator.py": {
       "mode": 420,
-      "sha256": "06cdcf04bf0fad9562fcb5bd421be03b551d3ed097115144f82844106b65fc01",
-      "source": "Skills/pulse/scripts/test_spawn_timeout_wiring.py"
+      "sha256": "e0a7834b9a2a081e0b310ecc50b1dfb7faaa8ae6af3b48f4559a7693f22e8b6c",
+      "source": "Skills/pulse/scripts/test_code_validator.py"
     },
-    "Skills/pulse/scripts/test_spend_guards.py": {
+    "Skills/pulse/scripts/test_deposit_completion_race.py": {
       "mode": 420,
-      "sha256": "9b4c71e5e8c72e2e0332c935be5b7bb0dee5e804066b7c16089db8e145ca5848",
-      "source": "Skills/pulse/scripts/test_spend_guards.py"
+      "sha256": "4903364690a19bb3685645af0fb7f75a786f54eba44cd28f4a7e4a98af9782fa",
+      "source": "Skills/pulse/scripts/test_deposit_completion_race.py"
     },
-    "Skills/pulse/scripts/test_tick_recovery_wiring.py": {
+    "Skills/pulse/scripts/test_grill_full_inputs.py": {
       "mode": 420,
-      "sha256": "6c0f2f4db11cdb0036a41685b745aa8b05a6b2d6f4ac662ee05451b125523d8a",
-      "source": "Skills/pulse/scripts/test_tick_recovery_wiring.py"
+      "sha256": "0e8b184488bd785521947686365386e580de01c394248b23b235f124c411d3a9",
+      "source": "Skills/pulse/scripts/test_grill_full_inputs.py"
+    },
+    "Skills/pulse/scripts/test_heartbeat.py": {
+      "mode": 420,
+      "sha256": "02671aca1aa236a861752fd02b6ca09464208f5306d0501fbd2119186be50fdf",
+      "source": "Skills/pulse/scripts/test_heartbeat.py"
+    },
+    "Skills/pulse/scripts/test_helper_review.py": {
+      "mode": 420,
+      "sha256": "d2da37196fb71eced8c42a54a78619ad9f35cdadaf7a363678ad01c48dde8e63",
+      "source": "Skills/pulse/scripts/test_helper_review.py"
+    },
+    "Skills/pulse/scripts/test_launch_controls.py": {
+      "mode": 420,
+      "sha256": "642e5bbe2baae61489759cbf2f4d3e46b3e33ba8807c20332c7334ea407ba71b",
+      "source": "Skills/pulse/scripts/test_launch_controls.py"
+    },
+    "Skills/pulse/scripts/test_model_policy.py": {
+      "mode": 420,
+      "sha256": "01b5339f0341d4355399a6be1318ffc35643d23f8ed21900240c1cd32890177d",
+      "source": "Skills/pulse/scripts/test_model_policy.py"
+    },
+    "Skills/pulse/scripts/test_reconcile_deposits.py": {
+      "mode": 420,
+      "sha256": "edb81b9deaab933ce4cf10713f4ce16a298152913d5aec81b2a927718cba1380",
+      "source": "Skills/pulse/scripts/test_reconcile_deposits.py"
+    },
+    "Skills/pulse/scripts/test_recovery_dry_run.py": {
+      "mode": 420,
+      "sha256": "08260081ab754ee75e63e41d5e79ab5de6e4049bb82bcc9fdd6b9273bd9537cd",
+      "source": "Skills/pulse/scripts/test_recovery_dry_run.py"
+    },
+    "Skills/pulse/scripts/test_recovery_log_dedup.py": {
+      "mode": 420,
+      "sha256": "ae6f60e5dd8f24817fab32b29b154ee66139efaf4616fd1ff8dcc566263aab0e",
+      "source": "Skills/pulse/scripts/test_recovery_log_dedup.py"
+    },
+    "Skills/pulse/scripts/test_retry_wave_rewind.py": {
+      "mode": 420,
+      "sha256": "65d1f872ccd1691b70fc1a906255611af84ddd3c5ee72380fd60ac4bdedce312",
+      "source": "Skills/pulse/scripts/test_retry_wave_rewind.py"
+    },
+    "Skills/pulse/scripts/test_spawn_state_machine.py": {
+      "mode": 420,
+      "sha256": "21ef91db923c14dc4c623f254e9362dee26737da676ab3fe3f2a402a82f19292",
+      "source": "Skills/pulse/scripts/test_spawn_state_machine.py"
+    },
+    "Skills/pulse/scripts/test_tick_recovery_regression.py": {
+      "mode": 420,
+      "sha256": "50c560461dc183313e4448843475f97e0512bc3b33067da35621b82d65bbe41c",
+      "source": "Skills/pulse/scripts/test_tick_recovery_regression.py"
     },
     "Skills/pulse/scripts/test_validator_wiring.py": {
       "mode": 420,
-      "sha256": "7028d8c2c6a5d07ee01de46f7e96fef3590638fe7372e803c7227321c3de556a",
+      "sha256": "87e4672760e4dff1e1d5a5dacce816cfa23cd0112477bb84463009073702f2c7",
       "source": "Skills/pulse/scripts/test_validator_wiring.py"
     },
-    "Skills/pulse/scripts/triage_learnings.py": {
+    "Skills/pulse/scripts/test_wave_parallel_ready.py": {
       "mode": 420,
-      "sha256": "ac19e760e8c7e182da1c5fad368e7fa76b676ca4ba902d8258581b1b6c831e83",
-      "source": "Skills/pulse/scripts/triage_learnings.py"
+      "sha256": "cde53dae419f3a8130d6a4c12a26d35e113ff3534604fb328d781b6b4c182390",
+      "source": "Skills/pulse/scripts/test_wave_parallel_ready.py"
+    },
+    "Skills/pulse/scripts/test_zero_test_evidence.py": {
+      "mode": 420,
+      "sha256": "854bd38452baaa794329d06c51adb609243bac60c7289392a60f90dba29a238d",
+      "source": "Skills/pulse/scripts/test_zero_test_evidence.py"
     },
     "Skills/recommend-skill-chain/SKILL.md": {
       "mode": 420,
@@ -2067,7 +2087,7 @@
     },
     "Skills/thread-close/scripts/index.ts": {
       "mode": 420,
-      "sha256": "7ddadd3e00cacf5edb12db2be9cac443a99d100f14ba33a54e3b86f4c0eea1b4",
+      "sha256": "cfe1974193cacb8120e76ba592739461b392d6e7db523c5b08cb32698b06ea25",
       "source": "Skills/thread-close/scripts/index.ts"
     },
     "Skills/thread-close/scripts/package.json": {
@@ -2132,7 +2152,7 @@
     },
     "docs/CONVERSATION_END.md": {
       "mode": 420,
-      "sha256": "4a4eb21f908c277ac1f972b8c75e1283acc27385acb77f7a1828c94a6c51890a",
+      "sha256": "faad3889dd5085cc4311860e6d742c5ac5535090f5586ce2831aa4cfaf690412",
       "source": "docs/CONVERSATION_END.md"
     },
     "docs/CONVERSATION_REGISTRY.md": {

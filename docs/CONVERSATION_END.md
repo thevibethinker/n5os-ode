@@ -21,6 +21,6 @@ N5OS closes work through one skill, `Skills/close/SKILL.md`, with three modes:
 3. **Preview, then apply**: the same router with `--manifest <manifest.json> --dry-run`, then `--apply`.
 4. **Check**: `python3 N5/scripts/close_contract_check.py --checklist <request>/close-checklist.json --json`. Only a passing version 2 result is a complete close.
 
-The library lives in `N5/lib/close/` (`cli.py` is the entry point; `engine.py` executes the manifest; `git_ops.py` makes the local commit and the optional, separately approved push). Tests live in `N5/lib/tests/`. `thread-close`, `drop-close` and `build-close` remain as compatibility aliases for older callers.
+The library lives in `N5/lib/close/` (`N5/lib/close/cli.py` is the entry point; `N5/lib/close/engine.py` executes the manifest; `N5/lib/close/git_ops.py` makes the local commit and the optional, separately approved push). Tests live in `N5/lib/tests/`. `thread-close`, `drop-close` and `build-close` remain as compatibility aliases for older callers.
 
 Titles follow `N5/prefs/operations/thread-titling.md`.
