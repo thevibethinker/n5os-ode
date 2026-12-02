@@ -38,6 +38,18 @@
         "kind": "template",
         "reason": "Required filename inside each N5/builds/<slug>/, not a root document."
       }
+    },
+    "CLAUDE.md": {
+      "SESSION_STATE.md": {
+        "kind": "template",
+        "reason": "Conversation-local file created only when the session-state policy requires it."
+      }
+    },
+    "N5/HARNESS_CONTRACT.md": {
+      "DEBUG_LOG.jsonl": {
+        "kind": "template",
+        "reason": "Conversation-local debug log; exists only during debugging."
+      }
     }
   }
 }
