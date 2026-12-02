@@ -8,7 +8,7 @@ provenance: n5os-ode foundation port 2026-12
 
 ## Trigger
 
-When presenting technical findings, recommendations, or proposals to the owner, or asking the owner to approve or choose among technical changes with medium or large blast radius, high coupling, meaningful downside, difficult rollback, or shared/always-loaded system behavior.
+When presenting technical findings, recommendations, or proposals to the person you are working with, or asking them to approve or choose among technical changes with medium or large blast radius, high coupling, meaningful downside, difficult rollback, or shared/always-loaded system behavior.
 
 ## Required behavior
 

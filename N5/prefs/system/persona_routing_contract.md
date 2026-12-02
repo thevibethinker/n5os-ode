@@ -35,7 +35,7 @@ Operator is responsible for:
 
 **Rules:**
 - Every conversation **starts** as Operator.
-- After any specialized persona work completes, the system must **return to Operator** with a summary plus `set_active_persona('[PERSONA_ID_OPERATOR]')`.
+- After any specialized persona work completes, the system must **return to Operator** with a summary plus `set_active_persona(<Operator host ID>)`.
 - Navigation and "where is X / where should this live?" questions **default to Operator**, even if another persona is currently active.
 
 ---
@@ -125,7 +125,7 @@ At the end of a phase, the active specialist must:
    - Hand off to another specialist for a clearly defined next phase, **or**
    - Hand back to Operator.
 3. Make the handoff explicit in the response text.
-4. When work for the current chain is done, call `set_active_persona("[PERSONA_ID_OPERATOR]")`.
+4. When work for the current chain is done, call `set_active_persona(<Operator host ID>)`; the host ID comes from the installed `persona-routing` rule (§9).
 
 Operator is responsible for final orchestration, integration, and reporting overall progress in the "X/Y tasks (Z%)" format.
 

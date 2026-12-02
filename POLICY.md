@@ -27,9 +27,12 @@ Only the folders and files below belong at the workspace root. Anything else is 
 | `Sites/` | Canonical website and web app projects | all |
 | `Skills/` | Reusable workflows and local integrations | all |
 | `Trash/` | Items removed but kept for recovery | all |
-| `Personal/` | The owner's personal files and records | personal only |
+| `Personal/` | The owner's personal files and records | personal |
+| `docs/` | Ode reference documentation installed with the release | all |
+| `scripts/` | Ode utility scripts installed with the release | all |
+| `.ode/` | Installer state: installed manifest, receipts and stamps (do not edit by hand) | all |
 
-A company install has no `Personal/` folder. Company material lives under `Documents/`, `Projects/` and `Records/`, and every member who can use the machine can read it.
+`Personal/` belongs to a personal installation. On a shared company machine, keep company material under `Documents/`, `Projects/` and `Records/`; every member who can use the machine can read it.
 
 ## Allowed Top-Level Files
 
@@ -42,6 +45,10 @@ A company install has no `Personal/` folder. Company material lives under `Docum
 | `WORKSPACE_MAP.md` | Fast navigation index |
 | `SOUL.md` | Workspace identity and tone, filled in during personalization |
 | `README.md` | Repository readme |
+| `CHANGELOG.md` | Ode release notes |
+| `BOOTLOADER.prompt.md` | Ode setup prompt |
+| `PERSONALIZE.prompt.md` | Ode personalization prompt |
+| `WALKTHROUGH.prompt.md` | Ode guided tour |
 | `LICENSE` | Repository license |
 | `.n5protected` | Protection marker |
 | `.gitignore` | Git ignore rules |

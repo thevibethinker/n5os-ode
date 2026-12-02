@@ -19,8 +19,8 @@ The sidebar shows about 22 characters, so the emojis plus the first word of Enti
 
 ```bash
 python3 -m N5.lib.close.title compose --state complete --content repair \
-  --entity "Food Log" --outcome "dashboard + diary shipped"
-# ✅ 🛠️ Food Log: dashboard + diary shipped · 2026-10-13
+  --entity "Recipe Box" --outcome "dashboard + diary shipped"
+# ✅ 🛠️ Recipe Box: dashboard + diary shipped · 2026-10-13
 python3 -m N5.lib.close.title validate "<title>"
 python3 -m N5.lib.close.title legend
 ```
@@ -41,13 +41,13 @@ A continuous thread (tutor course, long-running project room) never closes. Each
 
 ## Sentence construction
 
-- **Entity** (≤24 chars): stable project name, the same every time — `Food Log`, `Garden Planner`, `Task Capture`. Pulse orchestrators/workers use the build title from `N5/builds/<slug>/meta.json`; research threads use the Research category or item name. 🔗 series end the entity with `#N`.
+- **Entity** (≤24 chars): stable project name, the same every time — `Recipe Box`, `Garden Planner`, `Inbox Parser`. Pulse orchestrators/workers use the build title from `N5/builds/<slug>/meta.json`; research threads use the Research category or item name. 🔗 series end the entity with `#N`.
 - **Outcome** (≤48 chars): what changed in the work, as a short phrase — `diary shipped, live checks pending`. Describe the work, never the close: words like close/closed/closure/reverified/receipt/checker are rejected.
 
 | Drifted | Composed |
 |---|---|
-| `2026-10-13 \| ✅ 🛠️ 🍽️ Food Log closure reverified` | `✅ 🛠️ Food Log: impl done, live checks pending · 2026-10-13` |
-| `2026-10-13 \| 🚧 🛠️ 📋 Task capture recovery, task list streamlining and cap raise` | `🚧 🛠️ Task Capture: recovery, list cleanup, cap raise · 2026-10-13` |
+| `2026-10-13 \| ✅ 🛠️ 🍽️ Recipe Box closure reverified` | `✅ 🛠️ Recipe Box: impl done, live checks pending · 2026-10-13` |
+| `2026-10-13 \| 🚧 🛠️ 📋 Inbox parser recovery, inbox streamlining and cap raise` | `🚧 🛠️ Inbox Parser: recovery, list cleanup, cap raise · 2026-10-13` |
 | `Oct 13 \| ✅ 🔧 🤖 Pulse In-Worker Helper Review` | `✅ 🏗️ Pulse: in-worker helper review · 2026-10-13` |
 
 ## Reply requirement

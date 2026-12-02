@@ -63,9 +63,6 @@ Run the commands above to find all candidates. Fast and comprehensive.
 For each candidate, use `/zo/ask` to assess severity and intent:
 
 ```python
-import requests
-import os
-
 def judge_stub(file_path, line_num, content, context_lines, stub_type):
     """Use LLM to judge stub severity and intent."""
     prompt = f"""You are a code completeness judge. Assess this potential stub/incomplete code.
@@ -102,15 +99,9 @@ Respond with JSON:
 }}
 """
     
-    response = requests.post(
-        "https://api.zo.computer/zo/ask",
-        headers={
-            "authorization": os.environ["ZO_CLIENT_IDENTITY_TOKEN"],
-            "content-type": "application/json"
-        },
-        json={"input": prompt}
-    )
-    return response.json()["output"]
+    # Every scripted child session goes through the shared admission ledger.
+    from N5.lib.zo_ask import ask
+    return ask(prompt, caller="pulse.tidying")
 ```
 
 ### Judgment Matrix

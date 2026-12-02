@@ -8,27 +8,27 @@ from N5.lib.close.title import TitleError
 
 
 def test_standalone_omits_pin_and_puts_date_last():
-    assert title.compose('complete', 'normal', 'repair', 'Food Log', 'diary shipped', '2026-10-13') == \
-        '✅ 🛠️ Food Log: diary shipped · 2026-10-13'
+    assert title.compose('complete', 'normal', 'repair', 'Recipe Box', 'diary shipped', '2026-10-13') == \
+        '✅ 🛠️ Recipe Box: diary shipped · 2026-10-13'
 
 
 def test_evergreen_and_worker_render_type():
-    assert title.compose('in_progress', 'evergreen', 'reflection', 'Cortex', 'quality pass', '2026-10-13') == \
-        '🚧 🌲 🪞 Cortex: quality pass · 2026-10-13'
-    assert title.validate('✅ 👷🏽‍♂️ 🏗️ Task Capture: parser drop · 2026-10-13')['type'] == 'worker'
+    assert title.compose('in_progress', 'evergreen', 'reflection', 'Reading Notes', 'quality pass', '2026-10-13') == \
+        '🚧 🌲 🪞 Reading Notes: quality pass · 2026-10-13'
+    assert title.validate('✅ 👷🏽‍♂️ 🏗️ Inbox Parser: parser drop · 2026-10-13')['type'] == 'worker'
 
 
 @pytest.mark.parametrize('bad', [
-    '2026-10-13 | ✅ 🛠️ 🍽️ Food Log closure reverified',
+    '2026-10-13 | ✅ 🛠️ 🍽️ Recipe Box closure reverified',
     'Oct 13 | ✅ 🔧 🤖 Pulse In-Worker Helper Review',
-    '✅ 📌 🛠️ Food Log: diary shipped · 2026-10-13',
-    '✅ 🛠️ 🍽️ Food Log: diary shipped · 2026-10-13',
-    '✅ 🛠️ Food Log diary shipped · 2026-10-13',
-    '✅ 🛠️ Food Log: diary shipped · Oct 13',
-    '✅ 🛠️ Food Log: closure reverified · 2026-10-13',
-    '✅ 🌲 🪞 Cortex: quality pass · 2026-10-13',
+    '✅ 📌 🛠️ Recipe Box: diary shipped · 2026-10-13',
+    '✅ 🛠️ 🍽️ Recipe Box: diary shipped · 2026-10-13',
+    '✅ 🛠️ Recipe Box diary shipped · 2026-10-13',
+    '✅ 🛠️ Recipe Box: diary shipped · Oct 13',
+    '✅ 🛠️ Recipe Box: closure reverified · 2026-10-13',
+    '✅ 🌲 🪞 Reading Notes: quality pass · 2026-10-13',
     '✅ 🔗 🏗️ CRM Refactor: parser moved · 2026-10-13',
-    '✅ 🛠️ Task capture recovery and Google Tasks: x · 2026-10-13',
+    '✅ 🛠️ Inbox parser recovery and calendar sync: x · 2026-10-13',
 ])
 def test_drift_rejected(bad):
     with pytest.raises(TitleError):
@@ -50,7 +50,7 @@ def test_entity_colon_rejected():
 
 
 @pytest.mark.parametrize('project,force_type,expected', [
-    ('Food Log 🍽️', None, '✅ 🏗️ Food Log: needs title · 2026-10-13'),
+    ('Recipe Box 🍽️', None, '✅ 🏗️ Recipe Box: needs title · 2026-10-13'),
     ('Pulse: build', None, '✅ 🏗️ Pulse build: needs title · 2026-10-13'),
     ('Series', 'linked', '✅ 🏗️ Series: needs title · 2026-10-13'),
     ('Series #3', 'linked', '✅ 🔗 🏗️ Series #3: needs title · 2026-10-13'),

@@ -88,12 +88,14 @@ def _configured_model(key: str) -> str | None:
 
 
 def resolve_spawn_model(model: str | None) -> str | None:
-    """Explicit override, else ZO_ASK_MODEL_NAME, else the configured execution model,
-    else ZO_ASK_DEFAULT_MODEL, else None (inherit the account default)."""
-    candidate = (model or os.environ.get("ZO_ASK_MODEL_NAME") or "").strip()
-    if candidate.lower() in INHERIT_MODEL_TOKENS:
-        return resolve_model(_configured_model("execution_model"))
-    return candidate
+    """First concrete value of: the explicit or build model, ZO_ASK_MODEL_NAME, the configured
+    execution model, ZO_ASK_DEFAULT_MODEL. An inherit token at any level falls through to the
+    next source; None means the request omits model_name (account default)."""
+    for candidate in (model, os.environ.get("ZO_ASK_MODEL_NAME"), _configured_model("execution_model")):
+        value = (candidate or "").strip()
+        if value.lower() not in INHERIT_MODEL_TOKENS:
+            return value
+    return resolve_model(None)
 
 
 def _post_zo_ask(body: dict, token: str, timeout: int) -> dict:
@@ -1289,6 +1291,7 @@ TRANSIENT_SPAWN_SIGNALS = (
     "connection reset",
     "connection refused",
     "server disconnected",
+    "remote end closed connection",
     "temporarily unavailable",
 )
 

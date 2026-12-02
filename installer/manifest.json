@@ -17,7 +17,7 @@
     },
     "CHANGELOG.md": {
       "mode": 420,
-      "sha256": "4431bc9abab0ce8d0dc3df4e3d04dbb01b51ba95ce5645081c4e92d43ec45738",
+      "sha256": "eaccffdada685a8e70117f0595f133225aefe92cfad9125f7174a28d45c3cb57",
       "source": "CHANGELOG.md"
     },
     "CLAUDE.md": {
@@ -117,7 +117,7 @@
     },
     "N5/config/emoji-legend.json": {
       "mode": 420,
-      "sha256": "88973dd79433686a855e197495e33bebdce3f221c314d499a7990f213e94255e",
+      "sha256": "ba7efc66a13b4dea81e22e6bc7b9cce64cda2878cb8d0360c84c4c99c9ead4bb",
       "source": "N5/config/emoji-legend.json"
     },
     "N5/config/safety_exceptions.json": {
@@ -297,7 +297,7 @@
     },
     "N5/lib/tests/test_close_title.py": {
       "mode": 420,
-      "sha256": "831cb3ed0539aca0e22e819e9aec7203a063f383847ec82bf956a07e512b27eb",
+      "sha256": "012ffab784e1d9ee3a7ca5b3b37fab78531eef8254e5a7e10e18f57769967413",
       "source": "N5/lib/tests/test_close_title.py"
     },
     "N5/lib/tests/test_unified_close.py": {
@@ -507,7 +507,7 @@
     },
     "N5/prefs/operations/thread-titling.md": {
       "mode": 420,
-      "sha256": "eb99a8039ece3e0b48ffc5b276d781a63cb7825f9d4d54d72117de2cca40e875",
+      "sha256": "3bbb39cf0c422bd64b49cfc106fa00a3bd038fe65a11e30ccbd7f4c1fa46aae2",
       "source": "N5/prefs/operations/thread-titling.md"
     },
     "N5/prefs/operations/zo-ask-model.md": {
@@ -737,7 +737,7 @@
     },
     "N5/prefs/rule-details/communication.md": {
       "mode": 420,
-      "sha256": "0b48c3eb61fcd52b935f3f2b24596daa59626c1b2642894e8ab88af0923aadbe",
+      "sha256": "cd334a406572eca64403d7f2a2d9c1f36ba8d47d45e2ea52a27719fe5fb5cd68",
       "source": "N5/prefs/rule-details/communication.md"
     },
     "N5/prefs/rule-details/completion.md": {
@@ -767,7 +767,7 @@
     },
     "N5/prefs/rule-details/ingress.md": {
       "mode": 420,
-      "sha256": "6d01eb9b744554b8a911b6899704ddfb9b4c2f9b717a32bf3611e6772bbf540a",
+      "sha256": "03ab7f62e07aceee86b4986b87a7f109640db088606d0dabdc8ce3f8aa3ffeae",
       "source": "N5/prefs/rule-details/ingress.md"
     },
     "N5/prefs/rule-details/markdown.md": {
@@ -827,7 +827,7 @@
     },
     "N5/prefs/system/persona_routing_contract.md": {
       "mode": 420,
-      "sha256": "a8add1523eeadfc802fc06566e75f2f4a0938bb70143bb3d8063b7dbd95cf84d",
+      "sha256": "0169fcb99b62e80b40f052b9e8b573f036c04b35644e5c978f028a40441e50df",
       "source": "N5/prefs/system/persona_routing_contract.md"
     },
     "N5/prefs/system/preservation-policy.md": {
@@ -1092,7 +1092,7 @@
     },
     "POLICY.md": {
       "mode": 420,
-      "sha256": "a61132349e4b700e17e08780d3f4394b69836a24bf6dd6a73e278f5187e9d40a",
+      "sha256": "95e3dce630a16b1000ede5636a230cb1f87bb5a4fbb5728d9f32da614c2d79bc",
       "source": "POLICY.md"
     },
     "Personal/Inbox/README.md": {
@@ -1627,7 +1627,7 @@
     },
     "Skills/pulse/drops/tidying/cleanup.md": {
       "mode": 420,
-      "sha256": "45e61f2f031b7aa359380bb809a2c7fd81828bfec46ea58f14c54d414c95f443",
+      "sha256": "816ffe82d34c3e680a2da0f4d5379c4383f803dc99584ce13249fedb5115ae4b",
       "source": "Skills/pulse/drops/tidying/cleanup.md"
     },
     "Skills/pulse/drops/tidying/dedup.md": {
@@ -1647,7 +1647,7 @@
     },
     "Skills/pulse/drops/tidying/stub_scan.md": {
       "mode": 420,
-      "sha256": "8714980a315d4f749355fe2b063bf4ae9b762200d0634888c4f9a15d2c2a3e34",
+      "sha256": "5ddd816a7808042bce1b104c6432e0c96bc1608a0dd0aceaadd7f9068c7e5e53",
       "source": "Skills/pulse/drops/tidying/stub_scan.md"
     },
     "Skills/pulse/references/decisions-template.md": {
@@ -1702,7 +1702,7 @@
     },
     "Skills/pulse/scripts/pulse.py": {
       "mode": 420,
-      "sha256": "a577703d33b9c8c19a32a94a55af1a62de2b5104e6d8a06834611733a954e46d",
+      "sha256": "50fa57da99698a4e5af3ebebfb97f2884727f5fcf8801c63db168cb919a28364",
       "source": "Skills/pulse/scripts/pulse.py"
     },
     "Skills/pulse/scripts/pulse_cc.py": {
@@ -1727,7 +1727,7 @@
     },
     "Skills/pulse/scripts/pulse_helpers.py": {
       "mode": 420,
-      "sha256": "4dd6c3c31e122d76d0be321be256701b4d7f61195c0215b1b27fc4204554426a",
+      "sha256": "2a673c6962856564727ef19560e37782730b3c9db23dc7ca16ab1e0cb0ff37da",
       "source": "Skills/pulse/scripts/pulse_helpers.py"
     },
     "Skills/pulse/scripts/pulse_implementation_notes.py": {
@@ -1787,12 +1787,12 @@
     },
     "Skills/pulse/scripts/test_launch_controls.py": {
       "mode": 420,
-      "sha256": "642e5bbe2baae61489759cbf2f4d3e46b3e33ba8807c20332c7334ea407ba71b",
+      "sha256": "aba7c052e3d7deb17cc543bea46549e5139a50dce9b4d1003eab8667d30ee74a",
       "source": "Skills/pulse/scripts/test_launch_controls.py"
     },
     "Skills/pulse/scripts/test_model_policy.py": {
       "mode": 420,
-      "sha256": "01b5339f0341d4355399a6be1318ffc35643d23f8ed21900240c1cd32890177d",
+      "sha256": "a46cdbb9943aba53df5120c3583bcebaa8c7a7c67a49ae37fd0a84bc9cc276b8",
       "source": "Skills/pulse/scripts/test_model_policy.py"
     },
     "Skills/pulse/scripts/test_reconcile_deposits.py": {
@@ -2261,7 +2261,7 @@
       "source": "scripts/style_guide_manager.py"
     }
   },
-  "rules_sha256": "cf21a997098534bef600b0524150805da445e783fdb1d4cbfdcfc576c18349d3",
+  "rules_sha256": "80869f4cfc1f9352af52f93a77e8e4e3f240e3de26dd050b1bb621d1160aeef7",
   "schema": 1,
   "version": "2026.12.02-d41"
 }

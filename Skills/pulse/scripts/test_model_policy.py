@@ -48,6 +48,14 @@ def test_configured_execution_model_then_installation_default(monkeypatch) -> No
     assert pulse.build_zo_ask_body("hello")["model_name"] == "byok:installation"
 
 
+def test_env_override_applies_when_build_model_is_inherit(monkeypatch) -> None:
+    _no_env(monkeypatch)
+    _config(monkeypatch, execution_model="inherit")
+    monkeypatch.setenv("ZO_ASK_MODEL_NAME", "byok:env-model")
+    assert pulse.effective_build_model({"execution_model": "inherit"}) == "byok:env-model"
+    assert pulse.build_zo_ask_body("hello", "inherit")["model_name"] == "byok:env-model"
+
+
 def test_effective_build_model_inherits_without_meta_override(monkeypatch) -> None:
     _no_env(monkeypatch)
     _config(monkeypatch, execution_model="inherit")

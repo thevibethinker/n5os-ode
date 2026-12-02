@@ -73,3 +73,45 @@ def test_claude_code_handoff_preserves_pending_and_uses_guarded_runner(monkeypat
     assert "build_contract_check.py fixture" in output
     assert "pulse.py start fixture" in output
     assert "Task subagents" not in output
+
+
+class _Reply:
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def test_stdlib_transport_posts_json_and_parses_reply(monkeypatch):
+    seen = {}
+
+    def urlopen(request, timeout):
+        seen.update(url=request.full_url, method=request.get_method(), timeout=timeout,
+                    auth=request.get_header("Authorization"), body=json.loads(request.data))
+        return _Reply(b'{"output": "done", "conversation_id": "c1"}')
+
+    monkeypatch.setattr(pulse.urllib.request, "urlopen", urlopen)
+    assert pulse._post_zo_ask({"input": "x"}, "tok", 7) == {"output": "done", "conversation_id": "c1"}
+    assert seen == {"url": pulse.ZO_API_URL, "method": "POST", "timeout": 7, "auth": "tok", "body": {"input": "x"}}
+
+
+def test_stdlib_transport_raises_on_http_error_and_non_json(monkeypatch):
+    import io
+    import urllib.error
+
+    def refused(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 402, "Payment Required", {}, io.BytesIO(b"add credits"))
+
+    monkeypatch.setattr(pulse.urllib.request, "urlopen", refused)
+    with pytest.raises(RuntimeError, match="API returned 402: add credits"):
+        pulse._post_zo_ask({"input": "x"}, "tok", 7)
+    monkeypatch.setattr(pulse.urllib.request, "urlopen", lambda request, timeout: _Reply(b"<html>"))
+    with pytest.raises(RuntimeError, match="non-JSON"):
+        pulse._post_zo_ask({"input": "x"}, "tok", 7)

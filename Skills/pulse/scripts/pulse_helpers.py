@@ -332,7 +332,8 @@ def summary_text(slug: str, result: dict) -> Optional[str]:
 def send_telegram(message: str) -> None:
     """Send to the owner via Zo's send_telegram_message tool; raise unless delivery is confirmed.
 
-    No recipient is named: the tool delivers to the account owner's connected Telegram."""
+    No recipient is named; the tool documents that an empty recipient delivers to the account's
+    own connected Telegram. Unverified against a live account in this distribution."""
     import requests
     token = (os.environ.get("ZO_CLIENT_IDENTITY_TOKEN") or "").strip()
     if not token:

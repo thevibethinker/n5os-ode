@@ -28,7 +28,8 @@ All notable changes to n5OS-Ode are documented here.
   tracking, dashboard sync, file routing, external-adapter shims and four legacy executable test scripts.
   `N5/learnings/` is gone; lessons travel in deposits and the build's after-action review.
 - Optional live integrations not shipped with Pulse: the design-council gate, Stitch visual references and the
-  evidence quality-gate adapter. Pulse keeps fail-closed behavior if a build asks for them.
+  evidence quality-gate adapter. If a build asks for one anyway, a design-council stamp fails the Drop,
+  quality-gate `enforce` holds every completion, and `shadow` records an observe error and lets completions through.
 
 ## [2.3.1] - 2026-09-03
 

@@ -78,9 +78,6 @@ Run the commands above to generate a candidates list. This is fast and cheap.
 For each candidate, use `/zo/ask` to make the judgment call:
 
 ```python
-import requests
-import os
-
 def judge_candidate(file_path, line_num, content, context_lines):
     """Use LLM to judge if this is debug code or intentional."""
     prompt = f"""You are a code hygiene judge. Determine if this line is debug code that should be removed, or intentional output that should stay.
@@ -102,15 +99,9 @@ Respond with JSON:
 {"verdict": "remove" | "keep", "confidence": 0.0-1.0, "reason": "..."}
 """
     
-    response = requests.post(
-        "https://api.zo.computer/zo/ask",
-        headers={
-            "authorization": os.environ["ZO_CLIENT_IDENTITY_TOKEN"],
-            "content-type": "application/json"
-        },
-        json={"input": prompt}
-    )
-    return response.json()["output"]
+    # Every scripted child session goes through the shared admission ledger.
+    from N5.lib.zo_ask import ask
+    return ask(prompt, caller="pulse.tidying")
 ```
 
 ### When to Use Each Phase

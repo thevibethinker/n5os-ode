@@ -4,8 +4,8 @@
   "description": "The 3-slot emoji system for thread titles: State | Type | Content. Titles are composed by N5/lib/close/title.py; never hand-write them.",
   "format": {
     "pattern": "{state} {type} {content} {Entity}: {outcome} · {YYYY-MM-DD}",
-    "example": "✅ 🛠️ Food Log: dashboard + diary shipped · 2026-10-13",
-    "evergreen_example": "🚧 🌲 🪞 Journal Practice: answer-quality pass · 2026-10-13",
+    "example": "✅ 🛠️ Recipe Box: dashboard + diary shipped · 2026-10-13",
+    "evergreen_example": "🚧 🌲 🪞 Writing Practice: answer-quality pass · 2026-10-13",
     "slots": 3,
     "notes": "Sidebar shows ~22 chars, so the first words must identify the thread. Type 📌 (standalone) is implied and omitted to save width; every other type is shown. Date goes last (latest checkpoint date). Entity is a stable project name: the Pulse build title or Research category when one applies."
   },
