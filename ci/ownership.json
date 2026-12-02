@@ -1620,14 +1620,6 @@
       "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
-      "target": "package.json",
-      "sources": [
-        "docs/SITES.md"
-      ],
-      "category": "optional_input",
-      "reason": "Manifest of the separately created target Site; the core distribution is not itself a Site project."
-    },
-    {
       "target": "path/to/auth.py",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
@@ -2002,14 +1994,6 @@
       ],
       "category": "historical",
       "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
-    },
-    {
-      "target": "zosite.json",
-      "sources": [
-        "docs/SITES.md"
-      ],
-      "category": "optional_input",
-      "reason": "Manifest of the separately created target Site; the core distribution is not itself a Site project."
     },
     {
       "target": "{completion_file.relative_to(WORKSPACE)}",
