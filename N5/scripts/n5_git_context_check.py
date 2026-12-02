@@ -36,7 +36,6 @@ MAIN_OK_PREFIXES = (
 RUNTIME_PREFIXES = (
     "N5/data/",
     "Skills/codebase-graph/data/",
-    "Skills/sentience-sync/data/",
 )
 
 

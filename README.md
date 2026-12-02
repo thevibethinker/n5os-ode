@@ -207,7 +207,6 @@ Core executable workflows:
 | **meeting-ingestion** | Pull transcripts from Google Drive, generate intelligence blocks, and track processing state |
 | **pulse** | Build orchestration: planning, contract checks, worker Drops, snapshots, validation, learning capture |
 | **codebase-graph** | Static dependency graph for blast-radius review across N5, Skills, Prompts, and integrations |
-| **sentience-sync** | Source-only Sentience API sync package with PII scrubbing, idempotency, local state, and tests |
 | **close / thread-close / build-close / drop-close** | Conversation, worker, build, and drop close workflows |
 | **visual-design-review** | Multi-viewport screenshot and DOM telemetry capture for UI review |
 | **recommend-skill-chain** | Recommends ordered design-skill chains from a visual spec |
@@ -349,7 +348,6 @@ workspace/
 │   ├── frontend-design/     # Flagship frontend/design guidance
 │   ├── meeting-ingestion/   # Meeting transcript processing
 │   ├── pulse/               # Build orchestration
-│   ├── sentience-sync/      # Sentience API sync package
 │   └── ...                  # Additional generation, design, close, and compatibility skills
 ├── BOOTLOADER.prompt.md     # Installation script
 └── PERSONALIZE.prompt.md    # Configuration wizard
