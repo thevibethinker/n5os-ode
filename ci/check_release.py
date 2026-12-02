@@ -80,8 +80,11 @@ def dead_refs(root, paths, config):
     actual = set(references(root, paths))
     listed = set()
     for item in config["reference_exceptions"]:
-        if not item["reason"].strip():
+        reason = item["reason"].strip()
+        if not reason:
             yield f"missing reason for {item['target']}"
+        if re.search(r"unresolved|baseline release|\b(?:TODO|TBD|unknown)\b|review pending|needs review", reason, re.I):
+            yield f"unreviewed exception for {item['target']}"
         for source in item["sources"]:
             listed.add((source, item["target"]))
     for source, ref in sorted(actual - listed):

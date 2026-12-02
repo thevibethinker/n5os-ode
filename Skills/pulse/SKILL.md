@@ -10,6 +10,10 @@ metadata:
   last_edited: 2026-12-02
   version: 2.3
   provenance: n5os-ode foundation port 2026-12
+created: 2026-12-02
+last_edited: 2026-12-02
+version: 1.1
+provenance: ode-core generic reference repair
 ---
 
 # Pulse: Automated Build Orchestration
@@ -229,7 +233,7 @@ For builds with frontend/design work, the validator checks for `.impeccable.md` 
 4. Reports a recommendation in the `🎨 Design Context` section of the validation output
 
 **If `.impeccable.md` is missing:**
-Run `/teach-impeccable` on the target project before briefing design Drops. This captures brand personality, aesthetic direction, and design principles in a persistent file that can be injected into Drop briefs.
+Run `Skills/teach-impeccable/SKILL.md` on the target project before briefing design Drops. This captures brand personality, aesthetic direction, and design principles in a persistent file that can be injected into Drop briefs.
 
 **If `.impeccable.md` exists:**
 Inject its content into design-related Drop briefs as shared context so all workers have the same aesthetic guardrails.

@@ -107,7 +107,7 @@ Apply `N5/prefs/system/preservation-policy.md` before cleanup, moves, or deletio
    ```
 5. Run the Git audit before committing:
    ```bash
-   python3 N5/scripts/n5_git_check.py --dry-run
+   git diff --check
    ```
 6. Stage only the coherent unit being committed.
 7. Commit only when the owner has explicitly authorized the commit or the active workflow already includes commit authorization.
@@ -216,7 +216,7 @@ Only touch indexes that are out of date. Do not reorganize already-coherent inde
 
 Close remains the final safety net:
 
-- `N5/scripts/n5_git_check.py --dry-run` is the Git audit gate.
+- Review `git status --short`, the scoped diff, ownership and `git diff --check` before a commit; no separate Git audit launcher ships.
 - build-close runs structural audits before synthesis.
 - close reports whether the worktree is clean, safe to commit, needs confirmation, or blocked.
 

@@ -54,16 +54,11 @@ provenance: {{CONVO_ID}}
 
 ---
 
-## Build Lesson Ledger
+## Shared findings
 
-**Read lessons from all Drops:**
-```bash
-python3 N5/scripts/build_lesson_ledger.py read {{SLUG}}
-```
-
-Lessons are logged by Drops in real-time to `BUILD_LESSONS.json`. Review after each wave completion and incorporate relevant insights into subsequent Drop briefs.
-
-**Current lesson count:** _Check via command above_
+Review each Drop deposit's learnings, decisions and unresolved concerns before
+advancing the next wave. The parent updates the plan and dependent briefs.
+Use `Skills/pulse/SKILL.md` for current deposit and review handling.
 
 ---
 

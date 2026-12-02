@@ -1,6 +1,6 @@
 ---
 created: 2026-04-23
-last_edited: 2026-04-23
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -61,9 +61,7 @@ High-sensitivity consumers include:
 - `N5/lib/close/guards.py`
 - `Skills/thread-close/scripts/router.py`
 - `Skills/drop-close/scripts/close.py`
-- `N5/scripts/n5_thread_export.py`
-- `N5/scripts/auto_init_conversation.py`
-- registry/closure/telemetry/struggle tracking flows
+- the installed conversation registry and current close workflow
 
 ## Operational Guidance
 - When session state is required, prefer the conversation-local file in `/home/.z/workspaces/<convo-id>/SESSION_STATE.md`

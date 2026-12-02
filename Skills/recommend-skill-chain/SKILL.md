@@ -9,7 +9,7 @@ metadata:
   author: n5os-ode
   version: "1.0.0"
 created: 2026-06-10
-last_edited: 2026-06-10
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -32,6 +32,6 @@ Use when a visual specification needs a chain of atomic skills.
 
 ## Outputs
 
-- `chain.json`
+- A JSON result on stdout; the caller may save it to an explicitly chosen path
 - optional clarification prompt
 - optional director delegation

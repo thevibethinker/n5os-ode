@@ -405,1839 +405,1691 @@
   "reference_exceptions": [
     {
       "target": ".impeccable.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
-        "Skills/frontend-design/SKILL.md",
-        "Skills/pulse/SKILL.md",
+        "Skills/frontend-design/SKILL.md"
+      ],
+      "category": "optional_input",
+      "reason": "Project-local design context created by teach-impeccable; consumers explicitly check existence before reading."
+    },
+    {
+      "target": ".impeccable.md",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "optional_input",
+      "reason": "Project-local design context created by teach-impeccable; consumers explicitly check existence before reading."
+    },
+    {
+      "target": ".impeccable.md",
+      "sources": [
         "Skills/teach-impeccable/SKILL.md"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Project-local design context created by teach-impeccable; consumers explicitly check existence before reading."
     },
     {
       "target": ".n5-deletions.json",
-      "reason": "Cleanup receipt or approval manifest the owner creates when a maintenance removal is approved; absent until then.",
       "sources": [
         "N5/prefs/system/preservation-policy.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Owner-approved preservation receipt created only for an authorized removal; preservation gates refuse absent evidence."
     },
     {
       "target": ".ode/manifest.json",
       "sources": [
         "BOOTLOADER.prompt.md"
       ],
-      "reason": "Private installation receipt generated under the chosen target; deliberately absent from the public source checkout."
+      "category": "generated",
+      "reason": "Target-local installation ownership receipt written by the installer; private runtime state is excluded from source."
     },
     {
       "target": ".ode/manifest.json",
       "sources": [
         "README.md"
       ],
-      "reason": "Private installation receipt generated under the chosen target; deliberately absent from the public source checkout."
+      "category": "generated",
+      "reason": "Target-local installation ownership receipt written by the installer; private runtime state is excluded from source."
     },
     {
       "target": ".prompt.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
-    },
-    {
-      "target": "/close-conversation",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "/home/workspace/N5/scripts/auto_init_conversation.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/conversation-initialization.md"
-      ]
-    },
-    {
-      "target": "/home/workspace/N5/scripts/cleanup_root.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "/home/workspace/N5/scripts/meeting_processor.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "/home/workspace/N5/scripts/script_name.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "/home/workspace/N5/scripts/validate_file_path.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "/teach-impeccable",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "Skills/pulse/SKILL.md"
-      ]
+      ],
+      "category": "parser_fragment",
+      "reason": "Filename extension fragment in folder naming examples; the sample prompt names are illustrative."
     },
     {
       "target": "2026-01-15-meeting-notes.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative filename in the naming convention table; no bundled content or executable is claimed."
     },
     {
       "target": "BUILD.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "docs/BUILD_ORCHESTRATOR.md"
-      ]
-    },
-    {
-      "target": "BUILD_LESSONS.json",
-      "reason": "Names an individual build artifact outside the distribution.",
-      "sources": [
-        "N5/templates/build/BUILD_template.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "C1.3-auth.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example Drop or holdout filename in the brief template naming convention; replace it with the actual build identifier."
     },
     {
       "target": "CLOSE_OUTPUT.md",
-      "reason": "Runtime close output created under N5/runtime/close/<session>/<request>/.",
       "sources": [
         "Skills/close/references/implementation.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Close output emitted under the current request directory by the close engine; source distribution carries no completed close receipts."
     },
     {
       "target": "CLOSE_TITLE.txt",
-      "reason": "Runtime close output created under N5/runtime/close/<session>/<request>/.",
       "sources": [
         "Skills/close/references/implementation.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Close output emitted under the current request directory by the close engine; source distribution carries no completed close receipts."
     },
     {
       "target": "D1.1-schema.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example Drop or holdout filename in the brief template naming convention; replace it with the actual build identifier."
     },
     {
       "target": "D1.1_holdouts.yaml",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/references/holdout-scenarios-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example Drop or holdout filename in the brief template naming convention; replace it with the actual build identifier."
     },
     {
       "target": "D1.2-api.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example Drop or holdout filename in the brief template naming convention; replace it with the actual build identifier."
     },
     {
       "target": "D2.1-frontend.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example Drop or holdout filename in the brief template naming convention; replace it with the actual build identifier."
     },
     {
       "target": "DECISIONS.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
-        "Skills/pulse/SKILL.md",
-        "Skills/pulse/references/decisions-template.md"
-      ]
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
-      "target": "Documents/N5.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "target": "DECISIONS.md",
       "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md",
-        "N5/prefs/operations/file-creation-protocol.md",
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
+        "Skills/pulse/references/decisions-template.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "Documents/System/Build-Orchestrator-System.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "N5/scripts/docs_drift_check.py"
-      ]
-    },
-    {
-      "target": "Documents/analysis_report.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "Documents/quarterly_review.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "Documents/report.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md",
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
+      ],
+      "category": "guarded_probe",
+      "reason": "Drift detector checks whether this obsolete reference appears in a document and reports its absence; it never loads that document as a dependency."
     },
     {
       "target": "FINALIZATION.json",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/close/SKILL.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "IMPLEMENTATION_NOTES.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "Skills/pulse/SKILL.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "INTEGRATION_TESTS.json",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/drops/tidying/integration_test.md"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Build-specific integration test specification; the tidying template checks existence and reports skipped when the file is absent."
     },
     {
       "target": "Knowledge/POLICY.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "N5/prefs/system/folder-policy.md"
-      ]
-    },
-    {
-      "target": "Knowledge/architectural/architectural_principles.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "Knowledge/architectural/planning_prompt.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/refactoring-protocol.md"
-      ]
-    },
-    {
-      "target": "Knowledge/architectural/principles/core.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "Knowledge/architectural/principles/quality.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "Knowledge/architectural/principles/safety.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "Knowledge/concepts/topic.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "Knowledge/content-library/personal/psychographic-portrait.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/context_manifest.yaml"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Folder-policy example explicitly proposes creating a local Knowledge policy if needed; it is not a mandatory pre-existing dependency."
     },
     {
       "target": "Knowledge/engineering/database-design.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Knowledge/README.md"
-      ]
-    },
-    {
-      "target": "Knowledge/learning-log.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/config/commit_targets.json"
-      ]
-    },
-    {
-      "target": "Knowledge/positions.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/config/commit_targets.json"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Knowledge/saved-from-web/article-12345.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Knowledge/README.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Knowledge/technical/my-notes.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Knowledge/README.md"
-      ]
-    },
-    {
-      "target": "Knowledge/topic/new_concept.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Lists/follow-ups.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Lists/README.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Lists/ideas.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Lists/README.md"
-      ]
-    },
-    {
-      "target": "Lists/project_tasks.jsonl",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Lists/reading.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Lists/README.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Lists/someday.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Lists/README.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "Lists/tools.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "Lists/README.md"
-      ]
-    },
-    {
-      "target": "N5/[location]/[pattern]-{today}.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative user-authored file in a directory or CLI usage guide; create/select the actual local input before invoking its example command."
     },
     {
       "target": "N5/builds/fixture/FINALIZATION.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/builds/fixture/INTEGRATION_RESULTS.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_close_final_gates.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/builds/fixture/deposits/D1.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/builds/fixture/meta.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/builds/my-build/deposits/D1.2.json",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/SKILL.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Hypothetical build and Drop used to demonstrate a complete launch brief; not a pre-existing installed build."
     },
     {
       "target": "N5/builds/my-build/drops/D1.2-voice-sensitive-task.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
         "Skills/pulse/SKILL.md"
-      ]
-    },
-    {
-      "target": "N5/builds/vibe-arg/CORE_ELEMENTS_LOCKDOWN.md",
-      "reason": "Names an individual build artifact outside the distribution.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/builds/vibe-arg/PLAN.md",
-      "reason": "Names an individual build artifact outside the distribution.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Hypothetical build and Drop used to demonstrate a complete launch brief; not a pre-existing installed build."
     },
     {
       "target": "N5/builds/x/D2.1.md",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_helper_review.py"
-      ]
-    },
-    {
-      "target": "N5/builds/{project}/DESIGN.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/scripts/build_orchestrator_v2.py"
-      ]
-    },
-    {
-      "target": "N5/builds/{project}/PLAN.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/scripts/build_orchestrator_v2.py"
-      ]
-    },
-    {
-      "target": "N5/builds/{project}/STATUS.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/scripts/build_orchestrator_v2.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/builds/{slug}/deposits/{drop_id}.json",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/scripts/pulse.py"
-      ]
+      ],
+      "category": "template",
+      "reason": "Runtime interpolation operand resolves to the current build, Drop, completion or persona; literal braces are not a source filename."
     },
     {
       "target": "N5/builds/{slug}/drops/{brief_path.name}",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/scripts/pulse.py"
-      ]
+      ],
+      "category": "template",
+      "reason": "Runtime interpolation operand resolves to the current build, Drop, completion or persona; literal braces are not a source filename."
     },
     {
       "target": "N5/cognition/brain.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "N5/cognition/n5_memory_client.py",
+        "N5/cognition/n5_memory_client.py"
+      ],
+      "category": "runtime",
+      "reason": "Local cognition database initialized by n5_memory_client using the shipped schema; no records ship in the public tree."
+    },
+    {
+      "target": "N5/cognition/brain.db",
+      "sources": [
         "docs/SEMANTIC_MEMORY.md"
-      ]
-    },
-    {
-      "target": "N5/commands/[digest-name].md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/commands/conversation-end.md",
-      "reason": "Legacy command document is absent at the named path.",
-      "sources": [
-        "N5/prefs/operations/thread-closure-triggers.md"
-      ]
-    },
-    {
-      "target": "N5/commands/meeting-prep-digest.md",
-      "reason": "Legacy command document is absent at the named path.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/commands/thread-export.md",
-      "reason": "Legacy command document is absent at the named path.",
-      "sources": [
-        "N5/prefs/operations/thread-closure-triggers.md"
-      ]
-    },
-    {
-      "target": "N5/config/backpressure_rules.yaml",
-      "reason": "Legacy consumer names installation configuration absent at this path.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
+      ],
+      "category": "runtime",
+      "reason": "Local cognition database initialized by n5_memory_client using the shipped schema; no records ship in the public tree."
     },
     {
       "target": "N5/config/commands.jsonl",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md",
-        "Skills/codebase-graph/scripts/parsers.py",
+        "Skills/codebase-graph/scripts/parsers.py"
+      ],
+      "category": "optional_input",
+      "reason": "Optional installation command index: graph parsers/query test existence and return an empty entry set when it is absent."
+    },
+    {
+      "target": "N5/config/commands.jsonl",
+      "sources": [
         "Skills/codebase-graph/scripts/query.py"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Optional installation command index: graph parsers/query test existence and return an empty entry set when it is absent."
     },
     {
       "target": "N5/config/drive_locations.yaml",
       "sources": [
         "installer/manifest.json"
       ],
-      "reason": "Explicit installed destination rendered by the installer from shipped N5/templates/configs/drive_locations.yaml.template; not a source-tree file."
-    },
-    {
-      "target": "N5/config/meeting-processing-blocks.json",
-      "reason": "Legacy consumer names installation configuration absent at this path.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
+      "category": "generated",
+      "reason": "Installed configuration destination rendered from the shipped drive_locations.yaml.template; not a source-tree file."
     },
     {
       "target": "N5/config/pulse_control.json",
-      "reason": "Legacy consumer names installation configuration absent at this path.",
       "sources": [
         "Skills/pulse/scripts/sentinel.py"
-      ]
+      ],
+      "category": "runtime",
+      "reason": "Sentinel get_control_state creates the local control file on first authorized run; no pre-existing control file is required."
     },
     {
       "target": "N5/config/x.json",
-      "reason": "Illustrative path inside a token-pattern comment.",
       "sources": [
         "N5/scripts/tech_comm_acceptance.py"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative token-pattern input in a technical-communication parser comment; not an executed or loaded dependency."
     },
     {
       "target": "N5/data/content_library.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "N5/scripts/content_library.py",
+        "N5/scripts/content_library.py"
+      ],
+      "category": "runtime",
+      "reason": "Local database initialized by ContentLibrary on authorized use; no content records ship."
+    },
+    {
+      "target": "N5/data/content_library.db",
+      "sources": [
         "docs/content-library-quick-reference.md"
-      ]
+      ],
+      "category": "runtime",
+      "reason": "Local database initialized by ContentLibrary on authorized use; no content records ship."
     },
     {
       "target": "N5/data/conversations.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "N5/prefs/operations/conversation-initialization.md",
-        "N5/scripts/conversation_registry.py",
-        "N5/scripts/conversation_sync.py",
-        "N5/scripts/session_state_manager.py",
-        "docs/CONVERSATION_REGISTRY.md"
-      ]
+        "N5/scripts/conversation_registry.py"
+      ],
+      "category": "runtime",
+      "reason": "Conversation registry database created locally by the registry API; the public tree carries its code, not conversation records."
     },
     {
-      "target": "N5/data/executables.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "target": "N5/data/conversations.db",
       "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md",
-        "N5/prefs/operations/thread-closure-triggers.md"
-      ]
+        "N5/scripts/conversation_sync.py"
+      ],
+      "category": "runtime",
+      "reason": "Conversation registry database created locally by the registry API; the public tree carries its code, not conversation records."
+    },
+    {
+      "target": "N5/data/conversations.db",
+      "sources": [
+        "N5/scripts/session_state_manager.py"
+      ],
+      "category": "runtime",
+      "reason": "Conversation registry database created locally by the registry API; the public tree carries its code, not conversation records."
+    },
+    {
+      "target": "N5/data/conversations.db",
+      "sources": [
+        "docs/CONVERSATION_REGISTRY.md"
+      ],
+      "category": "runtime",
+      "reason": "Conversation registry database created locally by the registry API; the public tree carries its code, not conversation records."
     },
     {
       "target": "N5/data/meeting_registry.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
         "N5/scripts/meeting_config.py"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Overrideable registry path constant for separately configured meeting integrations; this module does not read or create a registry during import."
     },
     {
       "target": "N5/data/preservation/cleanup-approvals.json",
-      "reason": "Cleanup receipt or approval manifest the owner creates when a maintenance removal is approved; absent until then.",
       "sources": [
-        "N5/prefs/system/preservation-policy.md",
-        "N5/scripts/preservation_gate.py"
-      ]
+        "N5/prefs/system/preservation-policy.md"
+      ],
+      "category": "generated",
+      "reason": "Owner-approved preservation receipt created only for an authorized removal; preservation gates refuse absent evidence."
     },
     {
-      "target": "N5/digests/daily-meeting-prep-YYYY-MM-DD.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
+      "target": "N5/data/preservation/cleanup-approvals.json",
       "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
+        "N5/scripts/preservation_gate.py"
+      ],
+      "category": "generated",
+      "reason": "Owner-approved preservation receipt created only for an authorized removal; preservation gates refuse absent evidence."
     },
     {
       "target": "N5/existing_complete_filename.py",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_grill_full_inputs.py"
-      ]
-    },
-    {
-      "target": "N5/knowledge/digests/YYYY-MM-DD.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/lib/close/templates/build-aar.md",
       "sources": [
         "installer/manifest.json"
       ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+      "category": "parser_fragment",
+      "reason": "Static scanner stops at the Markdown/YAML extension inside a shipped .tpl or .template path; the complete manifest source exists."
     },
     {
       "target": "N5/lib/close/templates/tier1.md",
       "sources": [
         "installer/manifest.json"
       ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+      "category": "parser_fragment",
+      "reason": "Static scanner stops at the Markdown/YAML extension inside a shipped .tpl or .template path; the complete manifest source exists."
     },
     {
       "target": "N5/lib/close/templates/tier3-aar.md",
       "sources": [
         "installer/manifest.json"
       ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+      "category": "parser_fragment",
+      "reason": "Static scanner stops at the Markdown/YAML extension inside a shipped .tpl or .template path; the complete manifest source exists."
     },
     {
       "target": "N5/other.py",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_helper_review.py"
-      ]
-    },
-    {
-      "target": "N5/prefs/operations/orchestrator-protocol.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/prefs/operations/scheduling.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/prefs/system/git-governance.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "N5/scripts/persona_sync.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Literal in persona_sync extraction self-test and expected assertion; the test parses text and never reads that policy path."
     },
     {
       "target": "N5/records/meetings/2025-10-12_file1.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "N5/prefs/operations/refactoring-protocol.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative before/after meeting file names in a hash-verification example; use the actual approved files when applying the protocol."
     },
     {
       "target": "N5/runtime/action.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/close/con_example/REQUEST/close-checklist.json",
-      "reason": "Runtime close-session file created under N5/runtime/close/ when the documented example runs.",
       "sources": [
         "Skills/close/SKILL.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example close request scope/manifest/checklist path; the owning session must prepare the actual bound request before applying it."
     },
     {
       "target": "N5/runtime/close/con_example/manifest.json",
-      "reason": "Runtime close-session file created under N5/runtime/close/ when the documented example runs.",
       "sources": [
         "Skills/close/SKILL.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example close request scope/manifest/checklist path; the owning session must prepare the actual bound request before applying it."
     },
     {
       "target": "N5/runtime/close/con_example/scope.json",
-      "reason": "Runtime close-session file created under N5/runtime/close/ when the documented example runs.",
       "sources": [
         "Skills/close/SKILL.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Example close request scope/manifest/checklist path; the owning session must prepare the actual bound request before applying it."
     },
     {
       "target": "N5/runtime/close/con_fixture/previous/commit.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/interrupted.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/move.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_close_boundaries.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/push.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
-        "N5/lib/tests/test_close_final_gates.py",
+        "N5/lib/tests/test_close_final_gates.py"
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
+    },
+    {
+      "target": "N5/runtime/push.json",
+      "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/record-action.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_close_final_gates.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/record.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_unified_close.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/runtime/scope.json",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "N5/lib/tests/test_close_boundaries.py"
-      ]
-    },
-    {
-      "target": "N5/schemas/auth.sql",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/[digest_name].py",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/operations/digest-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/auto_init_conversation.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/SESSION_STATE_POLICY.md",
-        "N5/prefs/operations/conversation-initialization.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/backpressure.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/backup_manager.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/build_dashboard.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/build_lesson_ledger.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/templates/build/BUILD_template.md",
-        "N5/templates/build/worker_brief_template.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/cleanup_root.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/scripts/crm_cli.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/codebase-graph/scripts/graph_builder.py"
-      ]
+      ],
+      "category": "example",
+      "reason": "Fictional source and target names in the graph edge dictionary contract docstring; parser behavior does not require either file."
     },
     {
       "target": "N5/scripts/db_paths.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/codebase-graph/SKILL.md",
         "Skills/codebase-graph/scripts/graph_builder.py"
-      ]
-    },
-    {
-      "target": "N5/scripts/foo.py",
-      "reason": "Fictional --path operand used to illustrate the artifact placement command.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/loop_runner.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/meeting_processor.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/n5_conversation_end.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/thread-closure-triggers.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/n5_git_check.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Documents/System/Maintainer-Playbook.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/n5_secrets.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/P34_secrets_management.yaml"
-      ]
-    },
-    {
-      "target": "N5/scripts/n5_thread_export.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/SESSION_STATE_POLICY.md",
-        "N5/prefs/operations/thread-closure-triggers.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/new_tool.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md",
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/ode_sync_check.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "docs/CONTRIBUTING.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Fictional source and target names in the graph edge dictionary contract docstring; parser behavior does not require either file."
     },
     {
       "target": "N5/scripts/plateau_detector.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "N5/prefs/principles/prompt-engineering.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/prompt_lint.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/prompt-lint-quick-ref.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/script_name.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/recipe-execution-guide.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/struggle_detector.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/validate_file_path.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/validate_worker_launch.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/templates/build/worker_brief_template.md"
-      ]
-    },
-    {
-      "target": "N5/services/auth/README.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/services/auth/schema.sql",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Future-tool specification explicitly headed Create Detector Script; demonstrates measurable requirements and does not claim an installed detector."
     },
     {
       "target": "N5/templates/configs/drive_locations.yaml",
       "sources": [
         "installer/manifest.json"
       ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+      "category": "parser_fragment",
+      "reason": "Static scanner stops at the Markdown/YAML extension inside a shipped .tpl or .template path; the complete manifest source exists."
     },
     {
       "target": "N5/zz_missing.py",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_grill_full_inputs.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "Name.prompt.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative filename in the naming convention table; no bundled content or executable is claimed."
     },
     {
       "target": "P45_api_design_first.yaml",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
         "docs/PRINCIPLES.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Proposed principle filename used to illustrate authoring a new principle; not a required existing rule."
     },
     {
       "target": "PLAN.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
-        "AGENTS.md",
-        "Documents/System/Maintainer-Playbook.md",
-        "N5/prefs/workflows/architect_workflow.md",
-        "Skills/pulse/SKILL.md",
-        "docs/BUILD_ORCHESTRATOR.md",
+        "AGENTS.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "PLAN.md",
+      "sources": [
+        "Documents/System/Maintainer-Playbook.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "PLAN.md",
+      "sources": [
+        "N5/prefs/workflows/architect_workflow.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "PLAN.md",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "PLAN.md",
+      "sources": [
+        "docs/BUILD_ORCHESTRATOR.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "PLAN.md",
+      "sources": [
         "docs/BUILD_PLANNING.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "Personal/Knowledge/CRM/db/crm.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
         "N5/lib/paths.py"
-      ]
-    },
-    {
-      "target": "Personal/Learning/my-learning-profile.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "N5/prefs/workflows/teacher_workflow.md"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Explicitly deprecated legacy CRM path constant for compatibility; active aliases use N5_CORE_DB and no personal records ship."
     },
     {
       "target": "Personal/Meetings/test.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "tests/voice_library/test_schema.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "Prompts/drive_meeting_ingestion.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
-        "N5/prefs/operations/debug-logging-auto-behavior.md",
+        "N5/prefs/operations/debug-logging-auto-behavior.md"
+      ],
+      "category": "example",
+      "reason": "Quoted diagnostic action text in a logging example; the logger stores the text rather than loading the named prompt."
+    },
+    {
+      "target": "Prompts/drive_meeting_ingestion.md",
+      "sources": [
         "docs/DEBUG_SYSTEM.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Quoted diagnostic action text in a logging example; the logger stores the text rather than loading the named prompt."
     },
     {
       "target": "Records/sample-walkthrough-transcript.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "WALKTHROUGH.prompt.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Walkthrough explicitly creates this fictional transcript before using it; no real meeting is included."
     },
     {
       "target": "SESSION_STATE.md",
-      "reason": "Host or user-managed document referenced by the historical workflow.",
       "sources": [
-        "CLAUDE.md",
-        "Knowledge/architectural/building_fundamentals.md",
-        "N5/SESSION_STATE_POLICY.md",
-        "N5/prefs/operations/conversation-initialization.md",
+        "CLAUDE.md"
+      ],
+      "category": "runtime",
+      "reason": "Conversation-local state exists only when the conditional session-state policy requires it; bare name is not a public source file."
+    },
+    {
+      "target": "SESSION_STATE.md",
+      "sources": [
+        "Knowledge/architectural/building_fundamentals.md"
+      ],
+      "category": "runtime",
+      "reason": "Conversation-local state exists only when the conditional session-state policy requires it; bare name is not a public source file."
+    },
+    {
+      "target": "SESSION_STATE.md",
+      "sources": [
+        "N5/SESSION_STATE_POLICY.md"
+      ],
+      "category": "runtime",
+      "reason": "Conversation-local state exists only when the conditional session-state policy requires it; bare name is not a public source file."
+    },
+    {
+      "target": "SESSION_STATE.md",
+      "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "runtime",
+      "reason": "Conversation-local state exists only when the conditional session-state policy requires it; bare name is not a public source file."
     },
     {
       "target": "STATUS.md",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
-        "Documents/System/Maintainer-Playbook.md",
-        "Knowledge/architectural/building_fundamentals.md",
-        "Skills/pulse/SKILL.md",
-        "Skills/pulse/references/escalation-protocol.md",
+        "Documents/System/Maintainer-Playbook.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "STATUS.md",
+      "sources": [
+        "Knowledge/architectural/building_fundamentals.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "STATUS.md",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "STATUS.md",
+      "sources": [
+        "Skills/pulse/references/escalation-protocol.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "STATUS.md",
+      "sources": [
         "docs/BUILD_ORCHESTRATOR.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "Sites/calendar-v2/src/db/migrations/001_initial.sql",
-      "reason": "Names a separate site or integration outside the distribution.",
       "sources": [
         "docs/BUILD_ORCHESTRATOR.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Hypothetical site/schema path in build or integration-test configuration examples; actual project artifacts must be supplied by the caller."
     },
     {
       "target": "Sites/calendar-v2/src/db/schema.ts",
-      "reason": "Names a separate site or integration outside the distribution.",
       "sources": [
         "docs/BUILD_ORCHESTRATOR.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Hypothetical site/schema path in build or integration-test configuration examples; actual project artifacts must be supplied by the caller."
     },
     {
       "target": "Sites/mysite/package.json",
-      "reason": "Names a separate site or integration outside the distribution.",
       "sources": [
         "Skills/pulse/scripts/pulse_integration_test.py"
-      ]
+      ],
+      "category": "example",
+      "reason": "Hypothetical site/schema path in build or integration-test configuration examples; actual project artifacts must be supplied by the caller."
     },
     {
       "target": "Skills/foo/bar.py",
-      "reason": "Illustrative path inside a token-pattern comment.",
       "sources": [
         "N5/scripts/tech_comm_acceptance.py"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative token-pattern input in a technical-communication parser comment; not an executed or loaded dependency."
     },
     {
       "target": "Skills/pulse/scripts/test_spend_guards.py",
-      "reason": "Historical changelog entry names a file removed in a later release.",
       "sources": [
         "CHANGELOG.md"
-      ]
-    },
-    {
-      "target": "WORKER_XXX_completion.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
-    },
-    {
-      "target": "WORKER_XXX_status.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "YYYY-MM-DD-description.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative filename in the naming convention table; no bundled content or executable is claimed."
     },
     {
       "target": "agent_conflict_gate.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "CHANGELOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "akiflow_push.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
-    },
-    {
-      "target": "analyze_data.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "architect_workflow.md",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/architect_workflow.md.",
       "sources": [
         "CHANGELOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "auth/middleware.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
-    },
-    {
-      "target": "auto_init_conversation.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/conversation-initialization.md"
-      ]
-    },
-    {
-      "target": "backpressure.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "backpressure.yaml",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "build_contract_check.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/build_contract_check.py.",
       "sources": [
         "N5/README.md"
-      ]
-    },
-    {
-      "target": "chain.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Skills/recommend-skill-chain/SKILL.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/build_contract_check.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "close_contract_check.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/close_contract_check.py.",
       "sources": [
         "N5/README.md"
-      ]
-    },
-    {
-      "target": "condition-based-waiting.md",
-      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/condition-based-waiting.md.",
-      "sources": [
-        "Skills/systematic-debugging/SKILL.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/close_contract_check.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "config.yaml",
-      "reason": "The document names a file by basename. Its repository location is N5/cognition/config.yaml.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "config/settings.yaml",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "content_ingest.py",
-      "reason": "The document names a file by basename. Its repository location is scripts/content_ingest.py.",
       "sources": [
-        "N5/prefs/prefs.md",
-        "docs/DEPENDENCIES.md",
+        "N5/prefs/prefs.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/content_ingest.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "content_ingest.py",
+      "sources": [
+        "docs/DEPENDENCIES.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/content_ingest.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "content_ingest.py",
+      "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Historical sanitization record describes the ingester before its move to N5/scripts; not a runtime dependency."
     },
     {
       "target": "context_manifest.yaml",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/context_manifest.yaml.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
-    },
-    {
-      "target": "contradiction_detector.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/watts_principles.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "debug_logger.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/debug_logger.py.",
       "sources": [
-        "N5/prefs/prefs.md",
-        "docs/SANITIZATION_LOG.md"
-      ]
+        "N5/prefs/prefs.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes shipped N5/scripts/debug_logger.py in the tool table."
     },
     {
-      "target": "defense-in-depth.md",
-      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/defense-in-depth.md.",
+      "target": "debug_logger.py",
       "sources": [
-        "Skills/systematic-debugging/SKILL.md"
-      ]
+        "docs/SANITIZATION_LOG.md"
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "docs/absent.py",
-      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
       "sources": [
         "ci/test_checks.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "docs/guide.md",
-      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
       "sources": [
         "ci/test_checks.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "docs/readme.md",
-      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
       "sources": [
         "ci/test_checks.py"
-      ]
-    },
-    {
-      "target": "impossibility_audit.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/watts_principles.md"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "init_build.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/init_build.py.",
       "sources": [
-        "N5/README.md",
-        "N5/templates/build/README.md",
+        "N5/README.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/init_build.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "init_build.py",
+      "sources": [
+        "N5/templates/build/README.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/init_build.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "init_build.py",
+      "sources": [
         "docs/BUILD_PLANNING.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/init_build.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "librarian_workflow.md",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/librarian_workflow.md.",
       "sources": [
         "CHANGELOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "lowercase-with-hyphens.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
-    },
-    {
-      "target": "mece_validator.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/backpressure-protocol.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative filename in the naming convention table; no bundled content or executable is claimed."
     },
     {
       "target": "meta.json",
-      "reason": "Names an individual build artifact outside the distribution.",
       "sources": [
-        "Documents/System/Maintainer-Playbook.md",
-        "N5/prefs/operations/zo-ask-model.md",
-        "N5/prefs/workflows/architect_workflow.md",
-        "Skills/pulse-interview/SKILL.md",
-        "Skills/pulse/SKILL.md",
-        "Skills/pulse/references/delegate-only-mode.md",
-        "Skills/pulse/references/drop-brief-template.md",
-        "Skills/pulse/references/interview-protocol.md",
+        "Documents/System/Maintainer-Playbook.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "N5/prefs/operations/zo-ask-model.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "N5/prefs/workflows/architect_workflow.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "Skills/pulse-interview/SKILL.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "Skills/pulse/references/delegate-only-mode.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
+        "Skills/pulse/references/interview-protocol.md"
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
+    },
+    {
+      "target": "meta.json",
+      "sources": [
         "docs/BUILD_ORCHESTRATOR.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "my-document.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative filename in the naming convention table; no bundled content or executable is claimed."
     },
     {
       "target": "n5_load_context.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_load_context.py.",
       "sources": [
-        "N5/README.md",
-        "N5/prefs/prefs.md",
-        "docs/DEPENDENCIES.md",
+        "N5/README.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_load_context.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "n5_load_context.py",
+      "sources": [
+        "N5/prefs/prefs.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_load_context.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "n5_load_context.py",
+      "sources": [
+        "docs/DEPENDENCIES.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_load_context.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "n5_load_context.py",
+      "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_load_context.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "n5_memory_client.py",
-      "reason": "The document names a file by basename. Its repository location is N5/cognition/n5_memory_client.py.",
       "sources": [
-        "docs/SANITIZATION_LOG.md",
+        "docs/SANITIZATION_LOG.md"
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
+    },
+    {
+      "target": "n5_memory_client.py",
+      "sources": [
         "docs/SEMANTIC_MEMORY.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes shipped N5/cognition/n5_memory_client.py in the configuration guidance."
     },
     {
       "target": "n5_protect.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_protect.py.",
       "sources": [
-        "N5/README.md",
-        "N5/prefs/operations/artifact-placement.md",
-        "N5/prefs/prefs.md",
+        "N5/README.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_protect.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "n5_protect.py",
+      "sources": [
+        "N5/prefs/prefs.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_protect.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "n5_protect.py",
+      "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_protect.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "n5_safety.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/n5_safety.py.",
       "sources": [
         "N5/README.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/n5_safety.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "n5_user_services.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "overview.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "Skills/pulse/references/pyramid-summary-template.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Build-local planning, context, review or close artifact prepared by the owning build workflow; source templates are not completed build records."
     },
     {
       "target": "package.json",
-      "reason": "The package manifest belongs to the user's generated site project.",
       "sources": [
         "docs/SITES.md"
-      ]
-    },
-    {
-      "target": "path/to/another/file",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Manifest of the separately created target Site; the core distribution is not itself a Site project."
     },
     {
       "target": "path/to/auth.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/config.yaml",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/existing.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/existing/implementation.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/file",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "N5/prefs/communication/style-guide.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/file.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
-        "N5/templates/build/plan_template.md",
+        "N5/templates/build/plan_template.md"
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
+    },
+    {
+      "target": "path/to/file.py",
+      "sources": [
         "docs/BUILD_PLANNING.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/new.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/other.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "N5/templates/build/plan_template.md"
-      ]
-    },
-    {
-      "target": "path/to/relevant/file",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "Prompts/Advanced/Spawn Worker.prompt.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/routes.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/schema.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "path/to/similar.py",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "Skills/pulse/references/drop-brief-template.md"
-      ]
+      ],
+      "category": "template",
+      "reason": "Illustrative path operand in a format/brief template; the completed brief must replace it with a verified owned path."
     },
     {
       "target": "persona_sync.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/persona_sync.py.",
       "sources": [
         "N5/README.md"
-      ]
-    },
-    {
-      "target": "plan.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
-    },
-    {
-      "target": "planning_notes.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "plateau_detector.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/watts_principles.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/persona_sync.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "prefs.md",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/prefs.md.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
-    },
-    {
-      "target": "prefs/context_manifest.yaml",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "docs/FOLDER_STRUCTURE.md"
-      ]
-    },
-    {
-      "target": "prefs/prefs.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "docs/FOLDER_STRUCTURE.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "principles_index.yaml",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/principles/principles_index.yaml.",
       "sources": [
         "docs/PRINCIPLES.md"
-      ]
-    },
-    {
-      "target": "promote_site.sh",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "docs/SITES.md"
-      ]
-    },
-    {
-      "target": "prompt_lint.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/principles/prompt-lint-quick-ref.md",
-        "N5/prefs/principles/watts_principles.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/prefs/principles/principles_index.yaml; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "pulse.py",
-      "reason": "The document names a file by basename. Its repository location is Skills/pulse/scripts/pulse.py.",
       "sources": [
-        "Skills/pulse/SKILL.md",
-        "Skills/pulse/references/delegate-only-mode.md"
-      ]
+        "Skills/pulse/SKILL.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped Skills/pulse/scripts/pulse.py; reference is descriptive shorthand, not a missing executable."
     },
     {
-      "target": "pulse_control.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "target": "pulse.py",
       "sources": [
-        "Skills/pulse/references/filter-criteria.md"
-      ]
+        "Skills/pulse/references/delegate-only-mode.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped Skills/pulse/scripts/pulse.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "result.json",
-      "reason": "Runtime close output created under N5/runtime/close/<session>/<request>/.",
       "sources": [
         "Skills/close/references/implementation.md"
-      ]
-    },
-    {
-      "target": "root-cause-tracing.md",
-      "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/root-cause-tracing.md.",
-      "sources": [
-        "Skills/systematic-debugging/SKILL.md"
-      ]
-    },
-    {
-      "target": "sandbox_enforcer.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md",
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
+      ],
+      "category": "generated",
+      "reason": "Close output emitted under the current request directory by the close engine; source distribution carries no completed close receipts."
     },
     {
       "target": "schema.sql",
-      "reason": "The document names a file by basename. Its repository location is N5/cognition/schema.sql.",
       "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "script.py",
-      "reason": "Illustrative file name in an example of a precise finding.",
       "sources": [
         "N5/personas/debugger.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative script name in a precise-finding or scenario pattern example; no installed executable is claimed."
     },
     {
       "target": "script.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/spec-writing/references/scenario-patterns.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Illustrative script name in a precise-finding or scenario pattern example; no installed executable is claimed."
     },
     {
       "target": "scripts/a.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/pulse/drops/tidying/dedup.md",
+        "Skills/pulse/drops/tidying/dedup.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/a.py",
+      "sources": [
         "Skills/pulse/drops/tidying/integration_test.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/api.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/pulse/drops/tidying/cleanup.md",
+        "Skills/pulse/drops/tidying/cleanup.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/api.py",
+      "sources": [
         "Skills/pulse/drops/tidying/stub_scan.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/b.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/pulse/drops/tidying/dedup.md",
-        "Skills/pulse/drops/tidying/integration_test.md"
-      ]
+        "Skills/pulse/drops/tidying/dedup.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
-      "target": "scripts/close.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "target": "scripts/b.py",
       "sources": [
-        "N5/lib/close/core.py"
-      ]
+        "Skills/pulse/drops/tidying/integration_test.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/close_contract_check.py",
-      "reason": "Runtime path join from N5/; the static parser sees only this fragment of N5/scripts/close_contract_check.py.",
       "sources": [
         "N5/lib/tests/test_close_boundaries.py"
-      ]
+      ],
+      "category": "parser_fragment",
+      "reason": "Path fragment joined with N5 in the close test; resulting N5/scripts/close_contract_check.py is shipped."
     },
     {
       "target": "scripts/config.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/pulse/drops/tidying/cleanup.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/handlers.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/pulse/drops/tidying/stub_scan.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/helpers.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/pulse/drops/tidying/dedup.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/init_build.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "CHANGELOG.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "scripts/main.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/pulse/drops/tidying/cleanup.md",
-        "Skills/pulse/drops/tidying/integration_test.md",
-        "Skills/pulse/drops/tidying/reference_check.md",
+        "Skills/pulse/drops/tidying/cleanup.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/main.py",
+      "sources": [
+        "Skills/pulse/drops/tidying/integration_test.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/main.py",
+      "sources": [
+        "Skills/pulse/drops/tidying/reference_check.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/main.py",
+      "sources": [
         "Skills/pulse/drops/tidying/stub_scan.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/old_run.py",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_helper_review.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "scripts/run.py",
-      "reason": "Synthetic path in test data; the test creates it in its temporary workspace or asserts it is absent.",
       "sources": [
         "Skills/pulse/scripts/test_helper_review.py"
-      ]
+      ],
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "scripts/shared/validators.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "Skills/pulse/drops/tidying/dedup.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/utils.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "Skills/pulse/drops/tidying/cleanup.md",
+        "Skills/pulse/drops/tidying/cleanup.md"
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
+    },
+    {
+      "target": "scripts/utils.py",
+      "sources": [
         "Skills/pulse/drops/tidying/dedup.md"
-      ]
+      ],
+      "category": "example",
+      "reason": "Synthetic project file in the tidying template input/output JSON examples; actual scan targets come from the selected project."
     },
     {
       "target": "scripts/validate_repo.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "CHANGELOG.md",
-        "N5/scripts/validate_repo.py"
-      ]
-    },
-    {
-      "target": "search_results.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
+        "CHANGELOG.md"
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "session_state_manager.py",
-      "reason": "The document names a file by basename. Its repository location is N5/scripts/session_state_manager.py.",
       "sources": [
-        "N5/README.md",
-        "N5/prefs/operations/file-creation-protocol.md",
-        "N5/prefs/prefs.md",
-        "docs/DEPENDENCIES.md",
+        "N5/README.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/session_state_manager.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "session_state_manager.py",
+      "sources": [
+        "N5/prefs/prefs.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/session_state_manager.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "session_state_manager.py",
+      "sources": [
+        "docs/DEPENDENCIES.md"
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/session_state_manager.py; reference is descriptive shorthand, not a missing executable."
+    },
+    {
+      "target": "session_state_manager.py",
+      "sources": [
         "docs/SANITIZATION_LOG.md"
-      ]
-    },
-    {
-      "target": "spawn_worker_v2.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
-    },
-    {
-      "target": "spawn_workers.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Prompts/Advanced/Build Review.prompt.md"
-      ]
+      ],
+      "category": "canonical_alias",
+      "reason": "Basename denotes the shipped N5/scripts/session_state_manager.py; reference is descriptive shorthand, not a missing executable."
     },
     {
       "target": "teacher_workflow.md",
-      "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/teacher_workflow.md.",
       "sources": [
         "CHANGELOG.md"
-      ]
-    },
-    {
-      "target": "temp_output.txt",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "N5/prefs/operations/artifact-placement.md"
-      ]
-    },
-    {
-      "target": "templates/build/README.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "docs/BUILD_PLANNING.md"
-      ]
-    },
-    {
-      "target": "templates/build/plan_template.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "docs/BUILD_PLANNING.md"
-      ]
-    },
-    {
-      "target": "templates/build/status_template.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "docs/BUILD_PLANNING.md"
-      ]
-    },
-    {
-      "target": "validate_file_path.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/operations/file-creation-protocol.md"
-      ]
+      ],
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "zosite.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
       "sources": [
         "docs/SITES.md"
-      ]
+      ],
+      "category": "optional_input",
+      "reason": "Manifest of the separately created target Site; the core distribution is not itself a Site project."
     },
     {
       "target": "{completion_file.relative_to(WORKSPACE)}",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "N5/scripts/update_build.py"
-      ]
+      ],
+      "category": "template",
+      "reason": "Runtime interpolation operand resolves to the current build, Drop, completion or persona; literal braces are not a source filename."
     },
     {
       "target": "{f}",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "N5/scripts/build_orchestrator_v2.py"
-      ]
+      ],
+      "category": "template",
+      "reason": "Runtime interpolation operand resolves to the current build, Drop, completion or persona; literal braces are not a source filename."
     },
     {
       "target": "{slug}.md",
-      "reason": "Template operand supplied when the documented workflow is used.",
       "sources": [
         "N5/scripts/persona_sync.py"
-      ]
+      ],
+      "category": "template",
+      "reason": "Runtime interpolation operand resolves to the current build, Drop, completion or persona; literal braces are not a source filename."
     },
     {
       "target": "N5/scripts/positions.py",
       "sources": [
         "CHANGELOG.md"
       ],
-      "reason": "Historical changelog names the retired positions tool; not an executable instruction."
+      "category": "historical",
+      "reason": "Changelog or sanitization history records a former filename; the cited historical passage is not an instruction to run or load it."
     },
     {
       "target": "N5/data/content_library.db",
       "sources": [
         "N5/scripts/content_ingest.py"
       ],
-      "reason": "Runtime database created on an authorized ingest; no data ships."
+      "category": "runtime",
+      "reason": "Local database initialized by ContentLibrary on authorized use; no content records ship."
     },
     {
       "target": "N5/data/content_library.db",
       "sources": [
         "tests/test_cleanup_runtime.py"
       ],
-      "reason": "Synthetic database created within the test temporary directory."
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/lib/target.py",
       "sources": [
         "tests/test_cleanup_runtime.py"
       ],
-      "reason": "Synthetic graph fixture created in the temporary directory."
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
     },
     {
       "target": "N5/scripts/source.py",
       "sources": [
         "tests/test_cleanup_runtime.py"
       ],
-      "reason": "Synthetic graph fixture created in the temporary directory."
+      "category": "fixture",
+      "reason": "Synthetic path created or deliberately asserted absent by the named test in its disposable workspace; no production dependency."
+    },
+    {
+      "target": "N5/builds/{project}/README.md",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ],
+      "category": "generated",
+      "reason": "Legacy project initializer writes this exact build-local plan or overview before generating worker instructions; no static example file is required."
+    },
+    {
+      "target": "N5/builds/{project}/plan.json",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ],
+      "category": "generated",
+      "reason": "Legacy project initializer writes this exact build-local plan or overview before generating worker instructions; no static example file is required."
     }
   ]
 }

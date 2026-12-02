@@ -1,6 +1,6 @@
 ---
 created: 2026-01-15
-last_edited: 2026-06-10
+last_edited: 2026-12-02
 version: 1.1
 provenance: n5os-ode-v1
 ---
@@ -59,8 +59,8 @@ N5/
 ```
 
 **Key Files**:
-- `prefs/prefs.md` — Your personalization settings (name, preferences, bio)
-- `prefs/context_manifest.yaml` — Rules for what context loads when
+- `N5/prefs/prefs.md` — Your personalization settings (name, preferences, bio)
+- `N5/prefs/context_manifest.yaml` — Rules for what context loads when
 - `scripts/` — Utility scripts used by personas and rules
 
 **Convention**: Don't manually edit scripts unless you know what you're doing. Preferences are safe to modify.

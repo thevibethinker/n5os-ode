@@ -1,6 +1,6 @@
 ---
 created: 2026-01-18
-last_edited: 2026-01-18
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode-v1
 ---
@@ -142,23 +142,13 @@ Promotion updates production code to match staging.
 3. **Restart Production Service**
    - Restart the user service labeled `<slug>` so it picks up the new code.
 
-### Helper Script Pattern
+### Deployment tooling
 
-For convenience, use a helper script for promotion:
-
-```bash
-# Dry-run to see what would change
-bash promote_site.sh <slug> --dry-run
-
-# Actual promotion (staging → prod)
-bash promote_site.sh <slug>
-```
-
-**Expected behavior:**
-- Syncs `Sites/<slug>-staging/` → `Sites/<slug>/` using rsync
-- Excludes `node_modules/`
-- Supports `--dry-run` to preview changes
-- Prints a reminder to restart the `<slug>` service afterwards
+No promotion helper is included in this distribution. For a Zo-managed Site,
+inspect the current platform tool schema and use its publish operation only with
+explicit authorization. For a separately managed service, follow that project's
+reviewed deployment and rollback procedure. Do not infer permission to copy,
+delete production files or restart a service from a staging change.
 
 ---
 
@@ -214,5 +204,5 @@ Git tools can then summarize changes before promotion:
 | **Naming** | Kebab-case slugs with `-staging` suffix for dev |
 | **Source of Truth** | Staging is where you edit |
 | **Production** | Deployment output, never edited directly |
-| **Promotion** | Use `promote_site.sh` to sync staging → prod |
+| **Promotion** | Use the project’s reviewed deployment tooling with explicit approval |
 | **Protection** | Sites tree is protected from accidental moves/deletes |

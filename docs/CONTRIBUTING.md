@@ -1,6 +1,6 @@
 ---
 created: 2026-01-18
-last_edited: 2026-01-18
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -44,32 +44,17 @@ Types:
 3. Run `python3 N5/scripts/validate_repo.py`
 4. Submit PR with description
 
-## Sync Protocol
+## Synchronization and publication
 
-Before starting any work on N5OS Ode:
+Inspect the current branch, remote state and local diff before integrating
+changes. Do not pull over conflicting local work. Run the release checks:
 
-1. **Always pull first:**
-   ```bash
-   cd n5os-ode
-   git pull origin main
-   ```
+```bash
+python3 ci/check_release.py all
+python3 ci/test_checks.py
+```
 
-2. **Before pushing, run sync check:**
-   ```bash
-   python3 N5/scripts/ode_sync_check.py
-   ```
-
-3. **Never force push** unless restoring from a known good state.
-
-4. **If working from multiple machines** (local, Devin, etc.), designate one as source of truth.
-
-### Recovery
-
-If history is accidentally lost:
-1. Check for backup branches: `git branch -r | grep backup`
-2. Restore: `git reset --hard origin/backup-<name>`
-3. Force push the restored history: `git push --force-with-lease origin main`
-
-## Questions?
-
-Open an issue on GitHub.
+A passing gate does not authorize a public push. Review the scoped diff and
+configured identity, and obtain any required publication approval. Do not rewrite
+history or reset local work as routine recovery; preserve evidence and use an
+explicitly approved recovery plan.

@@ -33,7 +33,7 @@
     },
     "Documents/System/Maintainer-Playbook.md": {
       "mode": 420,
-      "sha256": "b4324b21bf07e993bae966e7711dd754a7701520097d8276e7e5e1d1826a8646",
+      "sha256": "42070466b93322ce95a7f6ca99112f17e5daaeb920a12e2b47f6d58c8cd198a6",
       "source": "Documents/System/Maintainer-Playbook.md"
     },
     "Knowledge/README.md": {
@@ -78,7 +78,7 @@
     },
     "N5/SESSION_STATE_POLICY.md": {
       "mode": 420,
-      "sha256": "9ab518867a05ca71d785a524f4452dcc3305c8a7adfad4dedef26f0d17c8919f",
+      "sha256": "bcd01ae961bf79c483e49df406b336f27d637db8d78b0a672d4ba404fd9bb669",
       "source": "N5/SESSION_STATE_POLICY.md"
     },
     "N5/cognition/config.yaml": {
@@ -103,7 +103,7 @@
     },
     "N5/config/commit_targets.json": {
       "mode": 420,
-      "sha256": "5e5cad98d3a48685e28f32ae1713ce582c1fa920722e7a51f6b36ada1a8fd945",
+      "sha256": "0ba13550eb7db21ef23d06c35f26efe15b1f7db7fd4b4357c1e0cdb6fe15aa93",
       "source": "N5/config/commit_targets.json"
     },
     "N5/config/confidence_thresholds.json": {
@@ -203,7 +203,7 @@
     },
     "N5/lib/close/core.py": {
       "mode": 420,
-      "sha256": "356f2674a6a68c51d6c06f420c96b3f7d125a89cc017a740b6882126aa342270",
+      "sha256": "772e477425615e8d5ef601fb1b3886a25a662b93d5a37c2bf37e39e089566dcc",
       "source": "N5/lib/close/core.py"
     },
     "N5/lib/close/emoji.py": {
@@ -413,17 +413,17 @@
     },
     "N5/prefs/context_manifest.yaml": {
       "mode": 420,
-      "sha256": "3cf42cd220dca01da9f10d6b0e1e31fadc1699d577508ac95c13e89ca191c32e",
+      "sha256": "83b7f4e88f3a0f5cd948133b033ae0067e3e036e39d2c753130cf5b99972daf3",
       "source": "N5/prefs/context_manifest.yaml"
     },
     "N5/prefs/operations/artifact-placement.md": {
       "mode": 420,
-      "sha256": "d02f6a3d29824dd1be88cace4ae866e10231d42acb7071a903cda7c79611aa8a",
+      "sha256": "bdc03eee8b4056a2ffe3dd8df207d9cfb4961119b7026f0c8c509189f0f10a6d",
       "source": "N5/prefs/operations/artifact-placement.md"
     },
     "N5/prefs/operations/backpressure-protocol.md": {
       "mode": 420,
-      "sha256": "130f726c76d4007bd750cf6cee4474fe6284b24a6e799755df6963e8a40bad0f",
+      "sha256": "eeac42de505c2d758f7aea32dfb5df1785d6d4d93ebabf06ba296db17943537e",
       "source": "N5/prefs/operations/backpressure-protocol.md"
     },
     "N5/prefs/operations/conversation-end-v5.md": {
@@ -433,7 +433,7 @@
     },
     "N5/prefs/operations/conversation-initialization.md": {
       "mode": 420,
-      "sha256": "32e7608ee0612d506ade4baedf2fd3137ebbfae749b919eb877e1041ec574203",
+      "sha256": "44e2c567b9080c31a4d1502e60e8cf0047c5eaa28f3b6d373decd4ab116b1320",
       "source": "N5/prefs/operations/conversation-initialization.md"
     },
     "N5/prefs/operations/debug-logging-auto-behavior.md": {
@@ -448,7 +448,7 @@
     },
     "N5/prefs/operations/digest-creation-protocol.md": {
       "mode": 420,
-      "sha256": "6fc67844a6f6895dd064a4a67826f983a6d8f006a64bba0684968e0154daa30f",
+      "sha256": "b352212a45dc1d67e76934e3b1e1193527eba60445b846a5b6b9d33e32ffe735",
       "source": "N5/prefs/operations/digest-creation-protocol.md"
     },
     "N5/prefs/operations/external-action-routing.md": {
@@ -458,7 +458,7 @@
     },
     "N5/prefs/operations/file-creation-protocol.md": {
       "mode": 420,
-      "sha256": "20cc326a68276c0d955f3b7f82effc8ff47158f8ed09ac506443530c13b4077c",
+      "sha256": "705564d6bfdd67bbee8f09b8661cf8ef9f0217b5f7452fedffeba43c876c3667",
       "source": "N5/prefs/operations/file-creation-protocol.md"
     },
     "N5/prefs/operations/mece-worker-framework.md": {
@@ -473,12 +473,12 @@
     },
     "N5/prefs/operations/recipe-execution-guide.md": {
       "mode": 420,
-      "sha256": "9bdf22218d5f25ee524ee299ca5a4df1a881d51a417fa31f131b7965cea91e48",
+      "sha256": "29e2cbd1192f31a60cfeb97fe87557a5eedbb04bbc1ad071834b493065859d9a",
       "source": "N5/prefs/operations/recipe-execution-guide.md"
     },
     "N5/prefs/operations/refactoring-protocol.md": {
       "mode": 420,
-      "sha256": "4f7e7750f643c432dbd47550ae519422a07a3b7787ade946b12be54511572069",
+      "sha256": "437a8ded5be236f7885d18d3c6606ca608efb784342c24d5a8e9b0669c4f6a8b",
       "source": "N5/prefs/operations/refactoring-protocol.md"
     },
     "N5/prefs/operations/scheduled-task-protocol.md": {
@@ -488,7 +488,7 @@
     },
     "N5/prefs/operations/thread-closure-triggers.md": {
       "mode": 420,
-      "sha256": "309d7a4d49b7cbf4239c3eb2d01c040025b2b9ce1de5702525be0608bc8d0994",
+      "sha256": "657acb2cc9a6fbef4c0606e411c7dbb20ea3c1974c468215e7dd0931d4fabdba",
       "source": "N5/prefs/operations/thread-closure-triggers.md"
     },
     "N5/prefs/operations/thread-titling.md": {
@@ -673,7 +673,7 @@
     },
     "N5/prefs/principles/P34_secrets_management.yaml": {
       "mode": 420,
-      "sha256": "18decd59dd504ee21bdd2c6ae01dc0d323367b51a12ddb488ac93978bc389742",
+      "sha256": "10034a6631bdc0ff6a2a25b93025c9e2a711bcd252c1e08b182a88ba3d417f0d",
       "source": "N5/prefs/principles/P34_secrets_management.yaml"
     },
     "N5/prefs/principles/P35_data_format_selection.yaml": {
@@ -708,12 +708,12 @@
     },
     "N5/prefs/principles/prompt-lint-quick-ref.md": {
       "mode": 420,
-      "sha256": "465ac463b23adae3c8524aade839f4e951c0ee26741760eb9a6db14152057b5f",
+      "sha256": "a1a28aba9009832335b3a2e74fff759364b3870a0336c5aa2db849b02afa2453",
       "source": "N5/prefs/principles/prompt-lint-quick-ref.md"
     },
     "N5/prefs/principles/watts_principles.md": {
       "mode": 420,
-      "sha256": "2249516eec77f081891954870722c320bca80c7935801e049c4c8f94229002ee",
+      "sha256": "65c7366a06b6d4d334b8b29d1abc10ec6df4f233ce32fdc278f75590eafbc016",
       "source": "N5/prefs/principles/watts_principles.md"
     },
     "N5/prefs/rule-details/communication.md": {
@@ -853,7 +853,7 @@
     },
     "N5/prefs/workflows/teacher_workflow.md": {
       "mode": 420,
-      "sha256": "e008a5e273c06da142ec8c9a92a45dfb6064cc836365427a4dce57e9e9a3bbdf",
+      "sha256": "15b8981e3ff933bdffa560f5acb412ae82ed6e274660569eb6d6f85c29d5a2d1",
       "source": "N5/prefs/workflows/teacher_workflow.md"
     },
     "N5/prefs/workflows/writer_workflow.md": {
@@ -878,7 +878,7 @@
     },
     "N5/scripts/build_orchestrator_v2.py": {
       "mode": 420,
-      "sha256": "468ab280e93bc08b69bdd32c8c1d8c9c791db5275ac95a5113ad75e80b40019d",
+      "sha256": "7b658c302e9a50293929367c825867c2eb01cadeb97d8890d7aa5f55d2082ed4",
       "source": "N5/scripts/build_orchestrator_v2.py"
     },
     "N5/scripts/build_status.py": {
@@ -1018,12 +1018,12 @@
     },
     "N5/scripts/validate_repo.py": {
       "mode": 420,
-      "sha256": "b9f1217ce2b7a30268fc1848e66b11b37be6e4cbf0b9e1f1c7d219a4982af238",
+      "sha256": "2a19412f344bf7e07f1ccd94ad380812cca8334dd3bed3a16f0542cf2ead8247",
       "source": "N5/scripts/validate_repo.py"
     },
     "N5/templates/build/BUILD_template.md": {
       "mode": 420,
-      "sha256": "1509c378a997cdafb8649ca4dee695e95797b0bf1dab0277e66ff8c14617fd2a",
+      "sha256": "61567cb198c32f05b2f534c311668cfd1d73a0a71eb216cd49c78ba21a50e678",
       "source": "N5/templates/build/BUILD_template.md"
     },
     "N5/templates/build/README.md": {
@@ -1048,7 +1048,7 @@
     },
     "N5/templates/build/worker_brief_template.md": {
       "mode": 420,
-      "sha256": "e4e2c3f4c0fac4506e0bef55be89b7d687005ac544b8cc940437972f39b86c35",
+      "sha256": "72a90ee91c5a0ffd69e72cfd2ddbdb818399f0786416852d1b0f35ad53e44f5f",
       "source": "N5/templates/build/worker_brief_template.md"
     },
     "N5/templates/configs/drive_locations.yaml.template": {
@@ -1083,12 +1083,12 @@
     },
     "Prompts/Advanced/Build Review.prompt.md": {
       "mode": 420,
-      "sha256": "b18c53c9ad67d99ae8b9546fd1107f26877c0911e56e8cec14cb1159452c324b",
+      "sha256": "eb465e7d2eab384de7a7806851f8cb8956f7317f88e7e024ea8a8974505fb84f",
       "source": "Prompts/Advanced/Build Review.prompt.md"
     },
     "Prompts/Advanced/Spawn Worker.prompt.md": {
       "mode": 420,
-      "sha256": "85757886e19b3d93150dc07d617cb83fe77576c38a73891c79ab631bde521ea9",
+      "sha256": "9825bc201879fb2489430e222e7eac88b1163468a3c654522a9b75b9c9f7aa9f",
       "source": "Prompts/Advanced/Spawn Worker.prompt.md"
     },
     "Prompts/Close Conversation.prompt.md": {
@@ -1203,7 +1203,7 @@
     },
     "Skills/codebase-graph/SKILL.md": {
       "mode": 420,
-      "sha256": "7f0868540fa1c9438e892f59e19f4f1c787e13139b879496bdfff9d2d9c99a3e",
+      "sha256": "1623b3b6215999e348794dc37312290b1ea49d43da5391af24be31fc129d82e2",
       "source": "Skills/codebase-graph/SKILL.md"
     },
     "Skills/codebase-graph/data/.gitkeep": {
@@ -1338,7 +1338,7 @@
     },
     "Skills/pulse/SKILL.md": {
       "mode": 420,
-      "sha256": "81fa1764bf94398eb2a38fbd658dc09ec58dc49120be7adb2cfede615b0ab447",
+      "sha256": "60b979eb577e10aafce8168fe59af58eb99ca879f63047d8edd436ef975f4f60",
       "source": "Skills/pulse/SKILL.md"
     },
     "Skills/pulse/config/pulse_v2_config.json": {
@@ -1398,7 +1398,7 @@
     },
     "Skills/pulse/references/filter-criteria.md": {
       "mode": 420,
-      "sha256": "3ce0d1bfd6087f634a35135a442206ad75fc79172ecd8c01feb7cfb1030372be",
+      "sha256": "cd97bde16d267cc69661b0511ce4500c10f5c3f802138b5cdbdce6345942ff9c",
       "source": "Skills/pulse/references/filter-criteria.md"
     },
     "Skills/pulse/references/helper-review-protocol.md": {
@@ -1568,7 +1568,7 @@
     },
     "Skills/recommend-skill-chain/SKILL.md": {
       "mode": 420,
-      "sha256": "18ca708dc8569ed4fc9934bd9a72c3e74dd6ac1de4b1f2918f2ace8d81d7111e",
+      "sha256": "d04f5438215cf1f33275eb0045d447c1debf52483fff035de81cd88040670170",
       "source": "Skills/recommend-skill-chain/SKILL.md"
     },
     "Skills/recommend-skill-chain/scripts/load_catalog.py": {
@@ -1593,7 +1593,7 @@
     },
     "Skills/systematic-debugging/SKILL.md": {
       "mode": 420,
-      "sha256": "5f7ea65c77e705d13eff44145ce6516e4fba835fbc76b0ed8ce47aa7b887d1ca",
+      "sha256": "e62f37888ebcba0ff1a27c5496e1cdd3e0947ad2fd220d3d1863325af1e096d6",
       "source": "Skills/systematic-debugging/SKILL.md"
     },
     "Skills/systematic-debugging/references/condition-based-waiting.md": {
@@ -1693,7 +1693,7 @@
     },
     "docs/BUILD_PLANNING.md": {
       "mode": 420,
-      "sha256": "fc51b7af273ef799ea37e1addf5d0b0256fbba3762100e38d4fd842c955d0117",
+      "sha256": "06b9316f1eb25db5148240156ee0c6f71dc83e87c8c447fdf5fe99b2ab2997e9",
       "source": "docs/BUILD_PLANNING.md"
     },
     "docs/CONTEXT_LOADING.md": {
@@ -1703,7 +1703,7 @@
     },
     "docs/CONTRIBUTING.md": {
       "mode": 420,
-      "sha256": "d1fae771118113ba2e02b119a67654a4ff5320c367c90218f73fce2212ae6cf5",
+      "sha256": "97fb6da03d4adbdedb712bde0dd9e54ca3ea29cb5ddcfbc0694a50bbcaf43fa2",
       "source": "docs/CONTRIBUTING.md"
     },
     "docs/CONVERSATION_END.md": {
@@ -1728,7 +1728,7 @@
     },
     "docs/FOLDER_STRUCTURE.md": {
       "mode": 420,
-      "sha256": "0e0da12f4d235f037ef0ce723c6dce5c0e5f49913dc64b5148cec8a4732c4c11",
+      "sha256": "543f3ab5e3f437628d7d8f9afe2c276daa55cdc75e2fa0c48b756495e0bb82df",
       "source": "docs/FOLDER_STRUCTURE.md"
     },
     "docs/NUANCE_MANIFEST.md": {
@@ -1783,7 +1783,7 @@
     },
     "docs/SITES.md": {
       "mode": 420,
-      "sha256": "02a3487ea0a4941007c5c41f6d7b9380680027733b87ab2163a002c68b21016a",
+      "sha256": "f3597d928244e8d07bcf72bcb8a9f6fd58d19bbb7afd80cc4ffc561ec55b4600",
       "source": "docs/SITES.md"
     },
     "docs/THIRD_PARTY_NOTICES.md": {

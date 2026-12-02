@@ -8,7 +8,7 @@ SKILL.md instructions — the LLM reads this module's output and does
 the semantic analysis.
 
 Flow:
-1. Skill wrapper (e.g. thread-close/scripts/close.py) validates context
+1. Skill wrapper (e.g. Skills/thread-close/scripts/router.py) validates context
 2. This module gathers raw data (files, state, deposits)
 3. LLM (following SKILL.md) does semantic analysis on that data
 4. This module writes final outputs

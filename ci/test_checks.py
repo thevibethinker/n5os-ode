@@ -57,6 +57,19 @@ class ReleaseTests(unittest.TestCase):
         self.put("other.md", cmd)
         self.gate("references", False, "other.md")
 
+    def test_unreviewed_reference_exceptions_fail(self):
+        self.put("readme.md", "python3 " + "absent.py")
+        item = {"target": "absent.py", "sources": ["readme.md"], "reason": ""}
+        self.config["reference_exceptions"] = [item]
+        for reason in ["dependency remains unresolved", "the link remains unresolved",
+                       "Named workflow input is absent at this path in the baseline release.",
+                       "TODO", "review pending", "unknown"]:
+            with self.subTest(reason=reason):
+                item["reason"] = reason
+                self.gate("references", False, "unreviewed exception")
+        item["reason"] = "Synthetic external executable name in a disposable reference-gate fixture."
+        self.gate("references", True)
+
     def test_flagged_script_and_unrelated_basename(self):
         self.put("docs/readme.md", "python3 -u " + "./absent.py")
         self.gate("references", False, "missing ./absent.py")

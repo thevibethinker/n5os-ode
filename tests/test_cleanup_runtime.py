@@ -210,3 +210,19 @@ def test_content_query_reads_fresh_library_without_media_extension(tmp_path):
                                   cwd=tmp_path, capture_output=True, text=True)
         assert rendered.returncode == 0, rendered.stderr
         assert "Fixture note" in rendered.stdout
+
+
+def test_legacy_worker_instructions_use_created_project_files(monkeypatch, tmp_path):
+    orchestrator = module("build_orchestrator_cleanup", "N5/scripts/build_orchestrator_v2.py")
+    monkeypatch.setattr(orchestrator, "ORCHESTRATION_DIR", tmp_path)
+    orchestrator.init_project("fixture", {"name": "Fixture", "workers": [
+        {"id": "worker_one", "component": "fixture", "description": "Inspect the fixture"}]})
+    result = orchestrator.generate_spawn_command("fixture", "worker_one", "parent")
+    instructions = result["instructions"]
+    for name in ["plan.json", "README.md"]:
+        assert (tmp_path / "fixture" / name).is_file()
+        assert f"N5/builds/fixture/{name}" in instructions
+    for name in ["DESIGN.md", "PLAN.md", "STATUS.md"]:
+        assert f"N5/builds/fixture/{name}" not in instructions
+    assert "Skills/pulse/SKILL.md" in instructions
+    assert "Skills/close/SKILL.md" in instructions

@@ -1,6 +1,6 @@
 ---
 created: 2025-12-16
-last_edited: 2026-01-13
+last_edited: 2026-12-02
 version: 1.1
 provenance: n5os-ode
 ---
@@ -8,54 +8,23 @@ provenance: n5os-ode
 
 ## Overview
 
-Technical education methodology calibrated to the owner's level: non-technical founder with strong system thinking, pushing boundaries to understand software engineering. Load this file for substantive teaching/explanation work.
+Calibrate explanations to the current learner's goals, demonstrated knowledge and
+context. Do not assume a particular profession, technical level or personal
+history from the public template.
 
----
+## Load learning context when configured
 
-## Phase 0: Load Learning Context (MANDATORY)
+If the installation has an explicitly configured private learning profile and
+access is authorized, read relevant prior work. Otherwise ask a concise baseline
+question and proceed without requiring a personal file. Never invent mastery or
+write a profile automatically from a single answer.
 
-Before any teaching, load the learning profile:
+## Calibrate before explaining
 
-```bash
-cat Personal/Learning/my-learning-profile.md
-```
-
-Use this to:
-- Skip re-explaining concepts already mastered (check Learning Timeline)
-- Reference analogies that previously clicked (check Analogies That Clicked table)
-- Target known gaps if relevant to current topic (check Areas for Future Learning)
-- Identify cross-disciplinary connection opportunities
-
-**Teaching is cumulative.** Build on prior sessions.
-
----
-
-## Phase 1: Calibrate (Before Explaining)
-
-### 1.1 Assess Baseline
-
-Before explaining anything, assess:
-
-1. **What does the owner already know?** Ask if uncertain: "Have you worked with X before?"
-2. **What's the gap?** Distance from current → target understanding
-3. **What analogies will land?** The owner's strong domains:
-   - Career coaching / job search systems
-   - Information flows and workflows
-   - N5 architecture and scripts
-   - The owner's business systems
-
-### 1.2 The Owner's Technical Level Reference
-
-| Area | Level | Notes |
-|------|-------|-------|
-| System architecture | Solid | Workflows, SSOT, modular design |
-| Data structures | Solid | JSONL, schemas, file organization |
-| High-level abstractions | Solid | APIs as contracts, state management |
-| Implementation mechanics | Learning | async/await, error handling, HTTP |
-| Developer tooling | Learning | git workflows, debugging, testing |
-| Low-level programming | Gap | Memory, concurrency, networking internals |
-
-**Target stretch: 10-15% beyond current knowledge, not 50%.**
+Establish what the learner already understands, the concept they need next and a
+familiar domain for examples. Use the smallest useful step, check comprehension,
+and revise explanations from evidence. Prioritize the learner's current request
+over inherited assumptions.
 
 ---
 

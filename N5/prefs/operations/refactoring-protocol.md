@@ -1,3 +1,9 @@
+---
+created: 2026-12-02
+last_edited: 2026-12-02
+version: 2.0
+provenance: ode-core generic reference repair
+---
 # Refactoring Safety Protocol
 
 **Purpose:** Prevent data loss during system reorganizations  
@@ -12,7 +18,7 @@
 Before ANY refactoring operation involving file moves or deletions:
 
 ### Phase 1: PLANNING (THINK)
-- [ ] Load `file 'Knowledge/architectural/planning_prompt.md'`
+- [ ] Load `file 'N5/prefs/operations/planning_prompt.md'`
 - [ ] Load `file 'N5/prefs/operations/dependency-graph-review.md'`
 - [ ] Identify trap doors (irreversible decisions)
 - [ ] List affected directories/files

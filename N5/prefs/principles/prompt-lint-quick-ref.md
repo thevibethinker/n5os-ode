@@ -1,6 +1,6 @@
 ---
 created: 2026-01-26
-last_edited: 2026-01-26
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -104,39 +104,17 @@ One-page reference for writing high-leverage Drop briefs and prompts.
 ✅ Improved error handling
 ```
 
-## Lint Score Thresholds
+## Review before launch
 
-| Score | Status | Action |
-|--------|--------|--------|
-| 90+ | 🟢 Ready | No action needed |
-| 70-89 | 🟡 Acceptable | Consider fixes |
-| 50-69 | 🟠 Needs Attention | Fix high-severity issues |
-| < 50 | 🔴 Rewrite | Rewrite recommended |
-
-## Running the Linter
+The examples above are a manual clarity checklist, not a numeric scoring system.
+The public distribution does not provide a separate prompt-lint CLI. Use
+`Skills/pulse/references/drop-brief-template.md` and the current checks:
 
 ```bash
-# Lint a single file
-python3 N5/scripts/prompt_lint.py file path/to/brief.md
-
-# Lint all briefs in a build
-python3 N5/scripts/prompt_lint.py build watts-principles
-
-# Get JSON output
-python3 N5/scripts/prompt_lint.py file brief.md --format json
+python3 N5/scripts/build_contract_check.py <build-slug>
+python3 Skills/pulse/scripts/pulse.py validate <build-slug>
+python3 Skills/pulse/scripts/pulse.py grill <build-slug>
 ```
 
-## Pre-Build Gate
-
-Pulse runs `prompt_lint.py` on all Drop briefs before starting a build:
-- Score < 70 → **BLOCKED** (high-severity issues must be fixed)
-- Score 70-89 → **WARNINGS** shown, build proceeds
-- Score ≥ 90 → No issues detected
-
-## Remember: 100x Leverage
-
-Every word in a prompt is executed by potentially hundreds of agents.
-- A vague "try to" becomes hundreds of failed attempts
-- A clear "X" becomes hundreds of successful executions
-
-Invest time in your prompts. It pays dividends at scale.
+Read their actual output and resolve failures. Passing structure checks does not
+replace reviewing assumptions, ambiguity, dependencies and acceptance scenarios.

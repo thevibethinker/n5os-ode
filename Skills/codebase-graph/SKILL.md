@@ -10,6 +10,10 @@ metadata:
   author: <YOUR_HANDLE>.zo.computer
   version: "1.0"
   created: "2026-03-15"
+created: 2026-12-02
+last_edited: 2026-12-02
+version: 1.1
+provenance: ode-core generic reference repair
 ---
 
 # Codebase Graph
@@ -66,7 +70,7 @@ Run this at the start of any qualifying refactor/debugging task so decisions are
 ### 2. Review the target
 
 ```bash
-python3 Skills/codebase-graph/scripts/query.py review N5/scripts/db_paths.py
+python3 Skills/codebase-graph/scripts/query.py review N5/lib/paths.py
 ```
 
 This summarizes:
@@ -81,9 +85,9 @@ This summarizes:
 If the target is high risk or the coupling pattern is unclear:
 
 ```bash
-python3 Skills/codebase-graph/scripts/query.py rdeps N5/scripts/db_paths.py
-python3 Skills/codebase-graph/scripts/query.py deps N5/scripts/db_paths.py
-python3 Skills/codebase-graph/scripts/query.py info N5/scripts/db_paths.py
+python3 Skills/codebase-graph/scripts/query.py rdeps N5/lib/paths.py
+python3 Skills/codebase-graph/scripts/query.py deps N5/lib/paths.py
+python3 Skills/codebase-graph/scripts/query.py info N5/lib/paths.py
 python3 Skills/codebase-graph/scripts/query.py cluster n5-core
 ```
 

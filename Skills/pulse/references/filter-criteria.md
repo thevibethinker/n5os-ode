@@ -53,7 +53,7 @@ Verdicts are determined by the `satisfaction` score — the weighted average of 
 | 0.7 - 0.89 | **WARN** | Mark complete, log concerns, advance with noted gaps |
 | < 0.7 | **FAIL** | Auto-retry with scenario-specific feedback injected into brief |
 
-Thresholds are configurable in `pulse_control.json` under `filter_thresholds`.
+These numeric thresholds are a proposed review rubric, not implemented runtime configuration. The current runner does not read filter thresholds from a control file; use actual test results and independent review before accepting work.
 
 **Scoring:**
 - Each scenario scored 0.0 - 1.0

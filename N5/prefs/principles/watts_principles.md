@@ -89,119 +89,24 @@ Every Drop brief must have these sections:
   - Must preserve existing learnings migration
   ```
 
-## Contamination Prevention
+## Review uncertain assumptions
 
-### Never Document "Impossible" Without Human Review
-- Ceiling beliefs ("this is impossible", "can't be done") are dangerous
-- They block exploration of valid approaches
-- Use `impossibility_audit.py` to scan for these before builds
+Treat prior learnings as evidence with source and date, not immutable truth.
+Before carrying a conclusion forward, inspect whether new evidence contradicts
+it. Preserve both claims and escalate consequential ambiguity. There is no
+bundled automatic expiration or contradiction-scoring service.
 
-### Learnings Expire
-- System learnings expire after 30 days if not validated
-- Stale learnings are marked as `expired` automatically
+## Respond to stalled work
 
-### Contradictions Are Flagged, Not Silently Overwritten
-- Adding a learning that contradicts existing ones requires review
-- `contradiction_detector.py` checks before adding
-- Use `--force` only after verifying which is correct
+When repeated attempts make no progress, stop automatic retries. Inspect the
+failure, instrument where useful, and reassess the approach with
+`Skills/systematic-debugging/SKILL.md`. Notify the owning orchestrator through
+the approved build channel; this policy does not authorize SMS or extra workers.
 
-### Fresh Context When Inherited Beliefs May Be Wrong
-- System context evolves (APIs change, patterns shift)
-- Learnings with high confidence may still be wrong in new contexts
-- Always inject relevant learnings as "context to consider", not "absolute truth"
+## Current build checks
 
-## Plateau Response
-
-When a Drop is stuck (making repeated similar attempts without progress):
-1. **DO NOT** just retry with the same approach
-2. **CHANGE THE TOOLING**:
-   - Add instrumentation/logging to identify bottleneck
-   - Try a different algorithm, library, or method
-   - Expand search space or adjust parameters
-   - Reframe the problem entirely
-
-The `plateau_detector.py` monitors for:
-- Spinning in task attempts (high similarity between attempts)
-- No meaningful progress in deposit submissions
-- Error loops (same error repeatedly)
-
-When plateaued, it suggests specific tooling changes via SMS.
-
-## Lint Scores
-
-The `prompt_lint.py` CLI enforces these principles:
-
-| Score | Threshold | Meaning |
-|--------|-----------|---------|
-| 90-100 | ready | Ready to use, no issues |
-| 70-89 | acceptable | Minor issues, consider fixes |
-| 50-69 | needs_attention | High-severity issues present |
-| 0-49 | rewrite | Rewrite recommended |
-
-Severity levels:
-- **High**: Blocks spawn (score penalty: 15 points each)
-  - "try to", "if possible", vague improvements
-- **Medium**: Warnings (score penalty: 5 points each)
-  - Passive voice, weak requirements, subjective terms
-- **Low**: Suggestions (score penalty: 1 point each)
-  - Long sentences, minor style issues
-
-## Safety Checks (Pre-Build)
-
-Before any build starts, Pulse runs:
-
-1. **Impossibility Audit** (`impossibility_audit.py`)
-   - Scans recorded learnings for ceiling beliefs
-   - Scans deposits and BUILD_LESSONS for impossibility claims
-   - High-severity findings **block** the build
-
-2. **Prompt Lint** (`prompt_lint.py`)
-   - Lints all Drop briefs
-   - Score < 70 **blocks** the build
-   - Scores 70-89 show warnings
-
-If safety checks fail:
-- Build status set to `blocked`
-- SMS sent to the owner with blockers
-- Build does not proceed until resolved
-
-## Sentinel Monitoring (During Build)
-
-While Drops are running, Sentinel checks:
-
-1. **Dead Drops**: No deposit for 15 minutes → SMS escalation
-2. **Plateaued Drops**: Spinning without progress → SMS with tooling suggestions
-   - Only alerts once per Drop per 10 minutes (no spam)
-   - Suggests: retry/skip/reframe with specific tooling advice
-
-## Learning Addition Flow
-
-When adding a learning:
-
-1. **Contradiction Check** (`contradiction_detector.py`)
-   - Scans existing system learnings
-   - High similarity + contradiction signals → blocks addition
-   - Medium confidence → warns and requests review
-
-2. **If blocked**:
-   - Shows conflicting learnings
-   - Shows similarity scores and contradiction confidence
-   - Requires `--force` to override (after verifying)
-
-## Quick Reference
-
-For Drop briefs:
-- ✅ Do: Use definitive language, measurable criteria
-- ❌ Don't: Use tentative language, vague targets
-
-For learning additions:
-- ✅ Do: Check for contradictions before adding
-- ❌ Don't: Overwrite existing learnings blindly
-
-For stuck Drops:
-- ✅ Do: Change tooling, add instrumentation
-- ❌ Don't: Just retry with same approach
-
-For builds:
-- ✅ Do: Run pre-build safety checks
-- ❌ Don't: Start with contaminated state
+Use `Skills/pulse/SKILL.md`, the build contract and Pulse validate/grill commands.
+Review prompt clarity, assumptions and acceptance criteria as part of the brief.
+Do not claim numeric prompt-lint scores or a running detector when no such
+capability is installed. Record lessons in the Drop deposit and build decisions,
+with evidence and unresolved contradictions visible to later work.

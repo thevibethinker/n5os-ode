@@ -1,6 +1,6 @@
 ---
 created: 2026-01-18
-last_edited: 2026-01-18
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode-v1
 ---
@@ -80,7 +80,7 @@ Once approved, Builder executes autonomously:
 
 ## Plan Template Structure
 
-The plan template (`templates/build/plan_template.md`) follows Ben Guo's Velocity Coding approach:
+The plan template (`N5/templates/build/plan_template.md`) follows Ben Guo's Velocity Coding approach:
 
 ### Frontmatter
 ```yaml
@@ -164,7 +164,7 @@ Document divergent thinking input:
 
 ## Status Tracking
 
-The status file (`templates/build/status_template.md`) provides real-time progress visibility:
+The status file (`N5/templates/build/status_template.md`) provides real-time progress visibility:
 
 ### Quick Status Table
 | Metric | Value |
@@ -395,9 +395,9 @@ Include rollback steps in risky phases:
 
 - **Ben Guo's planning prompt**: https://www.zo.computer/prompts/plan-code-changes
 - **Velocity Coding article**: https://0thernet.substack.com/p/velocity-coding
-- **Plan template**: `templates/build/plan_template.md`
-- **Status template**: `templates/build/status_template.md`
-- **Templates README**: `templates/build/README.md`
+- **Plan template**: `N5/templates/build/plan_template.md`
+- **Status template**: `N5/templates/build/status_template.md`
+- **Templates README**: `N5/templates/build/README.md`
 
 ---
 

@@ -37,8 +37,6 @@ groups:
     description: "Content creation, writing, polished communication"
     files:
       - "N5/prefs/communication/style-guide.md"
-      # Optional: Add your own psychographic portrait after personalization
-      # - "Knowledge/content-library/personal/psychographic-portrait.md"
 
   research:
     description: "Deep dive, analysis, web research"

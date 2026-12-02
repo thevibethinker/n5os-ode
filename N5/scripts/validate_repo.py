@@ -3,7 +3,7 @@
 Validate n5OS-Ode repo for completeness and consistency.
 
 Usage:
-  python3 scripts/validate_repo.py [--verbose] [--scope broad|pr]
+  python3 N5/scripts/validate_repo.py [--verbose] [--scope broad|pr]
 """
 import sys
 import re

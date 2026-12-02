@@ -282,7 +282,7 @@ def generate_spawn_command(project: str, worker_id: str, parent_id: str) -> dict
     relevant_files = worker.get("relevant_files", plan.get("relevant_files", []))
     dependencies = worker.get("dependencies", [])
     
-    files_list = "\n".join(f"- `file '{f}'`" for f in relevant_files) if relevant_files else "- See DESIGN.md"
+    files_list = "\n".join(f"- `file '{f}'`" for f in relevant_files) if relevant_files else "- See the stored plan and overview"
     deps_note = f"Dependencies: {', '.join(dependencies)}" if dependencies else "No dependencies"
     
     instructions = f"""Execute Worker {worker_num} ({component}):
@@ -298,15 +298,16 @@ Relevant files:
 {files_list}
 
 INSTRUCTIONS:
-- Read: `file 'N5/builds/{project}/DESIGN.md'`
-- Read: `file 'N5/builds/{project}/PLAN.md'`
+- Read: `file 'N5/builds/{project}/plan.json'`
+- Read: `file 'N5/builds/{project}/README.md'`
+- Follow the current Skills/pulse/SKILL.md build gates before execution.
 
 DELIVERABLES:
 {description}
 
 When complete:
-1. Update `file 'N5/builds/{project}/STATUS.md'` with results
-2. Run close conversation workflow (will auto-notify orchestrator)
+1. Return verified outputs, tests and unresolved work to the owning orchestrator.
+2. Follow Skills/close/SKILL.md; do not assume notification delivery or mark the parent complete.
 """
     
     return {

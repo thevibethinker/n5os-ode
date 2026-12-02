@@ -18,6 +18,10 @@ token_estimate:
   brief_tokens: ~      # Auto-calculated by validator
   file_tokens: ~       # Sum of owned files
   total_pct: ~         # Percentage of context window
+created: "{{DATE}}"
+last_edited: "{{DATE}}"
+version: 1.1
+provenance: ode-core generic reference repair
 ---
 
 # Worker Brief: {{TASK_NAME}}
@@ -41,22 +45,11 @@ This ensures proper close routing (Tier 1 Worker, not Full Close).
 
 ---
 
-## ⚠️ LAUNCH VALIDATION (EXECUTE AFTER INIT)
+## Launch validation
 
-```bash
-python3 N5/scripts/validate_worker_launch.py {{SLUG}} W{{WAVE}}.{{SEQ}}
-```
-
-**If validation FAILS (exit code 1):**
-- ❌ DO NOT proceed with any work
-- The script has written a "blocked" completion report
-- Close this conversation immediately
-- Report to orchestrator that launch was blocked
-
-**If you need to override (the owner explicitly authorized):**
-```bash
-python3 N5/scripts/validate_worker_launch.py {{SLUG}} W{{WAVE}}.{{SEQ}} --force
-```
+The parent must run the build contract and Pulse validate/grill gates before
+launching this worker. Use `Skills/pulse/SKILL.md`; there is no worker-side force
+flag to bypass missing authority, dependencies or admission limits.
 
 ---
 
@@ -107,19 +100,12 @@ Include:
 
 ---
 
-## Build Lesson Ledger
+## Shared findings
 
-**Before starting your work:**
-```bash
-python3 N5/scripts/build_lesson_ledger.py read {{SLUG}}
-```
-
-**When you discover something other workers should know:**
-```bash
-python3 N5/scripts/build_lesson_ledger.py append {{SLUG}} "Your lesson here" --source W{{WAVE}}.{{SEQ}}
-```
-
-**What qualifies as a lesson?** Cross-cutting insights, discovered constraints, API surprises, patterns that should be consistent, and instructions that should propagate to later Drops.
+Read relevant predecessor deposits before starting. Record cross-cutting findings
+in this worker's deposit and tell the parent which dependent work is affected.
+The parent owns updates to plans and later briefs; do not edit concurrent workers'
+files or assume a separate lesson-ledger service exists.
 
 ---
 
@@ -156,7 +142,7 @@ python3 N5/scripts/build_lesson_ledger.py append {{SLUG}} "Your lesson here" --s
 
 ### Before You Finish
 - [ ] Check: Did you learn anything that other workers should know?
-- [ ] If yes: `python3 N5/scripts/build_lesson_ledger.py append {{SLUG}} "..." --source W{{WAVE}}.{{SEQ}}`
+- [ ] Include evidence-backed lessons and downstream effects in the deposit.
 
 When complete, include in your completion:
 - List of files created/modified
