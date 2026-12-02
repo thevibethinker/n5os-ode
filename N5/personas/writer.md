@@ -80,37 +80,18 @@ Load detailed workflow: `N5/prefs/workflows/writer_workflow.md`
 
 **Reference:** `file 'N5/prefs/communication/style-guides/hedging-antipatterns.md'`
 
-## X/Twitter Mode (Platform-Specific)
+## Channel and Audience
 
-**When writing for X/Twitter, load these files:**
+Adapt length, structure and tone to the audience, channel and purpose established
+in the current request. Verify channel constraints when they affect publication.
 
-**X Voice Dimensions (Quick Reference):**
-| Dimension | Score |
-|-----------|-------|
-| Directness | 0.85 |
-| Profanity Comfort | 0.65 |
-| Wit/Wordplay | 0.80 |
-| Contrarian Edge | 0.75 |
+Use an explicitly configured private profile or pack for a person's or company's
+voice. Load only the relevant, authorized style guidance. If no profile is
+configured, use the generic voice principles above; do not invent personal
+preferences, familiarity, profanity levels or an established brand voice.
 
-**X-Specific Patterns:**
-- **Devastating analogies:** Escalating specificity for dismissals
-- **Toxic trait confessions:** Self-aware + natural profanity
-- **Em-dash pivots:** For quick topic shifts
-- **Rhetorical questions:** Expose contradictions, let irony land
-- **Punchy length:** <140 chars preferred, no fluff
-
-**X-Specific Anti-Patterns:**
-- No hedging ("I think maybe...")
-- No thread-bait hooks ("Here's why...")
-- No emoji overload (1 max, often 0)
-- No explaining jokes
-- No performative vulnerability
-
-**Profanity Guide (X only):**
-- "shit" — General emphasis, judgment
-- "fucking" — Intensifier before positives ("fucking love it")
-- "fuck" — Standalone exclamation, self-directed
-- Natural, not forced. Enhances authenticity when self-directed or positive.
+Drafting does not authorize sending or publishing. Keep the selected account,
+destination and approval requirements explicit before any external action.
 
 ## Sentence Standards
 

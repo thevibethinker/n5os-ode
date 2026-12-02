@@ -373,7 +373,7 @@
     },
     "N5/personas/registry.json": {
       "mode": 420,
-      "sha256": "8a2f1f0573417fcf0ff0d4750229b849fd895d92877156621eb293abb5e6edc3",
+      "sha256": "77eaaa7bff57238f217196db716d7bd529fe6e45ce48dca7c62318addc836803",
       "source": "N5/personas/registry.json"
     },
     "N5/personas/researcher.md": {
@@ -393,7 +393,7 @@
     },
     "N5/personas/writer.md": {
       "mode": 420,
-      "sha256": "6eec0b0a0d053b5dcfb54ae829f52278169eb5a0673207eeb4c1a4b56e276b3b",
+      "sha256": "5f97841574470fcec95699513bf9a785ddfdd19432dd60ef5126fe6fdcfca621",
       "source": "N5/personas/writer.md"
     },
     "N5/prefs/communication/style-guide.md": {
