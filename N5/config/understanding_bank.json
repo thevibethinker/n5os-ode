@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "created": "2026-12-02",
+  "last_updated": "2026-12-02",
+  "meta": {
+    "description": "Concept levels for learning-engaged Pulse builds. The Architect reads this at plan time; learning Drops and the build after-action review update it. Starts empty on a new installation.",
+    "shape": "domains: {<domain>: {level, notes}}; concepts: [{term, precise_name, level, owner_description, first_encountered, last_engaged}]"
+  },
+  "levels": [
+    "unknown",
+    "encountered",
+    "familiar",
+    "solid"
+  ],
+  "domains": {},
+  "concepts": []
+}

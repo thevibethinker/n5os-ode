@@ -79,6 +79,12 @@ class ReleaseTests(unittest.TestCase):
         (self.root / "module.py").write_text("import sys")
         self.gate("imports", True)
 
+    def test_test_module_may_import_its_runner(self):
+        self.put("test_runner_dep.py", "import pytest\ndef test_ok(): assert True")
+        self.gate("imports", True)
+        (self.root / "test_runner_dep.py").write_text("import pytest\nimport deliberately_absent_package")
+        self.gate("imports", False, "test_runner_dep.py: import failed")
+
     def test_typescript_import(self):
         self.put("module.ts", 'import "absent-dependency-for-release-test";')
         self.gate("imports", False, "module.ts: import failed")

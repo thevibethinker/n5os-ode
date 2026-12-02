@@ -17,7 +17,7 @@ from typing import Any
 from pulse_common import PATHS, load_meta
 
 
-def read_text(path: Path, limit: int = 12000) -> str:
+def read_text(path: Path, limit: int | None = None) -> str:
     if not path.exists():
         return ""
     text = path.read_text(errors="replace")
@@ -51,13 +51,13 @@ def build_context(slug: str) -> dict[str, Any]:
     plan = read_text(build_dir / "PLAN.md")
     meta = load_meta(slug) or {}
     drop_files = sorted((build_dir / "drops").glob("*.md")) if (build_dir / "drops").exists() else []
-    drops = [{"name": path.name, "text": read_text(path, 4000)} for path in drop_files]
+    drops = [{"name": path.name, "text": read_text(path)} for path in drop_files]
     combined = "\n".join([plan, json.dumps(meta), *[item["text"] for item in drops]])
     paths = extract_path_mentions(combined)
     existing = []
     missing = []
     future_optional = []
-    for value in paths[:80]:
+    for value in paths:
         path = PATHS.WORKSPACE / value
         if path.exists():
             existing.append(value)
@@ -77,6 +77,7 @@ def build_context(slug: str) -> dict[str, Any]:
         "mentioned_paths_future_optional": future_optional,
         "meta": meta,
         "plan_excerpt": plan[:4000],
+        "plan_text": plan,
     }
 
 
@@ -183,7 +184,7 @@ def analyze(slug: str) -> dict[str, Any]:
             "evidence": context["mentioned_paths_future_optional"][:12],
         })
 
-    plan_lower = context["plan_excerpt"].lower()
+    plan_lower = context["plan_text"].lower()
     if "success criteria" not in plan_lower and "acceptance" not in plan_lower:
         unresolved.append({
             "question": "What concrete success criteria should Drops optimize for?",
@@ -191,7 +192,7 @@ def analyze(slug: str) -> dict[str, Any]:
             "reason": "Workers need objective completion checks, not just task descriptions.",
         })
 
-    if has_unresolved_open_questions(context["plan_excerpt"]):
+    if has_unresolved_open_questions(context["plan_text"]):
         unresolved.append({
             "question": "Which open questions must be resolved before auto-spawn?",
             "recommendation": "Resolve authority, priority, and irreversible scope questions centrally; leave only execution details to Drops.",

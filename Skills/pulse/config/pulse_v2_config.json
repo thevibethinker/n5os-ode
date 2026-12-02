@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "default_build_model": "anthropic:claude-opus-4-5-20251101",
+  "model_policy": "session_planning_guarded_runner_execution",
   "task_types": [
     "code_build",
     "research",
@@ -12,40 +12,35 @@
     "seeded_threshold": 0.8,
     "max_fragments": 50,
     "channels": [
-      "sms",
       "email",
       "chat"
     ]
   },
   "availability": {
     "deep_work_marker": "[DW]",
-    "check_calendar": true,
+    "check_calendar": false,
     "quiet_hours": {
       "start": "22:00",
       "end": "07:00"
     },
-    "timezone": "America/New_York"
+    "timezone": "UTC"
   },
   "validation": {
     "enabled": true,
     "code_validator_enabled": true,
-    "llm_filter_enabled": true,
+    "llm_filter_enabled": false,
     "llm_filter_timeout_seconds": 120,
     "code_validator_timeout_seconds": 60,
     "auto_pass_on_validator_error": true,
-    "auto_reject_on_critical": true
+    "auto_reject_on_critical": true,
+    "llm_filter_in_tick": false
   },
   "thresholds": {
     "dead_threshold_seconds": 900,
     "poll_interval_seconds": 180
   },
-  "notifications": {
-    "sms_on_failure": true,
-    "sms_on_completion": true,
-    "sms_on_dead_drop": true
-  },
   "tidying_swarm": {
-    "enabled": true,
+    "enabled": false,
     "auto_fix_threshold": 0.9,
     "drops": [
       "integration_test",
@@ -54,10 +49,6 @@
       "dedup",
       "cleanup"
     ]
-  },
-  "google_drive": {
-    "outpost_folder": "Zo/Pulse Builds",
-    "email": ""
   },
   "lifecycle": {
     "enabled": true,
@@ -84,5 +75,16 @@
       "full": "manual spawn, decision points, wave reviews, learning drops, pedagogical AAR"
     },
     "default_friction": "standard"
+  },
+  "planning_model": "inherit",
+  "execution_model": "inherit",
+  "sentinel": {
+    "auto_create": false
+  },
+  "helper_review": {
+    "enabled": true,
+    "max_helpers": 3,
+    "notify": false,
+    "_doc": "In-worker helpers + required independent review + plan reconciliation. See references/helper-review-protocol.md. notify sends the owner one Telegram summary per Drop that changed the plan."
   }
 }

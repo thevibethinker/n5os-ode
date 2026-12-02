@@ -19,14 +19,30 @@ from datetime import datetime
 
 from pulse_common import PATHS, WORKSPACE
 
+BINARY_EXTENSIONS = {
+    '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico',
+    '.woff', '.woff2', '.ttf', '.otf', '.eot',
+    '.mp4', '.webm', '.mp3', '.wav',
+    '.pdf', '.zip', '.gz', '.tar', '.db', '.sqlite', '.duckdb',
+    '.pyc', '.wasm',
+    '.xlsx', '.xls', '.docx', '.pptx', '.parquet',
+}
 # Patterns that indicate non-functional code
+# NOTE (2026-07-22): patterns must not match legitimate identifiers.
+# - stub_marker is case-sensitive whole-word STUB (uppercase marker convention);
+#   previously the case-insensitive substring match flagged test fixtures like
+#   `zo_stub` / `memory_stub` (13 false criticals on meeting-batch-core-defect D1.1).
+# - empty_pass only fires when `pass` is the sole body statement right after a
+#   def/class signature; bare `pass` inside `with`/`except` blocks is valid.
 CRITICAL_PATTERNS = [
-    (r'^\s*pass\s*$', 'empty_pass', 'Function body is just `pass`'),
     (r'^\s*\.\.\.\s*$', 'ellipsis_stub', 'Function body is just `...`'),
     (r'raise NotImplementedError', 'not_implemented', 'Raises NotImplementedError'),
     (r'TODO:\s*implement', 'todo_implement', 'TODO: implement marker'),
-    (r'STUB', 'stub_marker', 'STUB marker in code'),
     (r'FIXME:\s*critical', 'fixme_critical', 'Critical FIXME'),
+]
+
+CRITICAL_PATTERNS_CASE_SENSITIVE = [
+    (r'\bSTUB\b', 'stub_marker', 'STUB marker in code'),
 ]
 
 # Patterns that are warnings but not blockers
@@ -54,6 +70,9 @@ def scan_file(filepath: Path) -> Dict:
     if not filepath.exists():
         return issues
     
+    if filepath.suffix.lower() in BINARY_EXTENSIONS:
+        return issues
+
     try:
         content = filepath.read_text()
         lines = content.split('\n')
@@ -77,6 +96,15 @@ def scan_file(filepath: Path) -> Dict:
                     'line': i,
                     'content': line.strip()[:100]
                 })
+
+        for pattern, issue_type, message in CRITICAL_PATTERNS_CASE_SENSITIVE:
+            if re.search(pattern, line):
+                issues['critical'].append({
+                    'type': issue_type,
+                    'message': message,
+                    'line': i,
+                    'content': line.strip()[:100]
+                })
         
         # Warning patterns
         for pattern, issue_type, message in WARNING_PATTERNS:
@@ -88,28 +116,73 @@ def scan_file(filepath: Path) -> Dict:
                     'content': line.strip()[:100]
                 })
     
-    # Check for empty functions (Python)
+    # Check for empty functions (Python) — AST-based so `pass` inside
+    # with/except/if bodies is never flagged; only a def whose entire body
+    # is `pass`/`...` (docstring allowed) counts.
+    # NOTE (2026-07-30): declaration-only defs are legitimate and skipped —
+    # methods of `typing.Protocol` classes, `@abstractmethod`, `@overload`
+    # (health-tech-event-radar W2.3 false positive).
     if filepath.suffix == '.py':
-        func_pattern = r'^(async\s+)?def\s+\w+\([^)]*\):'
-        in_function = False
-        func_start = 0
-        func_indent = 0
-        
-        for i, line in enumerate(lines, 1):
-            if re.match(func_pattern, line.strip()):
-                issues['stats']['functions'] += 1
-                in_function = True
-                func_start = i
-                func_indent = len(line) - len(line.lstrip())
-            elif in_function:
-                stripped = line.strip()
-                if stripped and not stripped.startswith('#'):
-                    current_indent = len(line) - len(line.lstrip())
-                    if current_indent <= func_indent and stripped:
-                        in_function = False
-                    elif stripped in ['pass', '...']:
-                        # Check if this is the only statement
+        import ast
+
+        def _ref_name(expr):
+            if isinstance(expr, ast.Name):
+                return expr.id
+            if isinstance(expr, ast.Attribute):
+                return expr.attr
+            if isinstance(expr, ast.Call):
+                return _ref_name(expr.func)
+            if isinstance(expr, ast.Subscript):
+                return _ref_name(expr.value)
+            return None
+
+        def _is_declaration_only(func, parent_class):
+            if parent_class is not None and any(
+                _ref_name(base) == 'Protocol' for base in parent_class.bases
+            ):
+                return True
+            return any(
+                _ref_name(dec) in ('abstractmethod', 'overload')
+                for dec in func.decorator_list
+            )
+
+        try:
+            tree = ast.parse(content)
+        except SyntaxError:
+            tree = None
+        if tree is not None:
+            parent_class_of = {}
+            for cls in ast.walk(tree):
+                if isinstance(cls, ast.ClassDef):
+                    for child in cls.body:
+                        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            parent_class_of[child] = cls
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    issues['stats']['functions'] += 1
+                    if _is_declaration_only(node, parent_class_of.get(node)):
+                        continue
+                    body = list(node.body)
+                    if body and isinstance(body[0], ast.Expr) and isinstance(
+                        getattr(body[0], 'value', None), ast.Constant
+                    ) and isinstance(body[0].value.value, str):
+                        body = body[1:]
+                    is_empty = len(body) == 1 and (
+                        isinstance(body[0], ast.Pass)
+                        or (
+                            isinstance(body[0], ast.Expr)
+                            and isinstance(getattr(body[0], 'value', None), ast.Constant)
+                            and body[0].value.value is Ellipsis
+                        )
+                    )
+                    if is_empty:
                         issues['stats']['empty_functions'] += 1
+                        issues['critical'].append({
+                            'type': 'empty_pass',
+                            'message': f'Function `{node.name}` body is empty (pass/...)',
+                            'line': node.lineno,
+                            'content': f'def {node.name}(...)',
+                        })
     
     return issues
 
@@ -153,9 +226,20 @@ def check_drop_artifacts(slug: str, drop_id: str) -> Tuple[bool, Dict]:
     }
     
     for artifact in artifacts:
+        if isinstance(artifact, str) and artifact.startswith(("http://", "https://", "zo.space route ")):
+            report.setdefault('external', []).append(artifact)
+            continue
         artifact_path = Path(artifact)
         if not artifact_path.is_absolute():
             artifact_path = PATHS.WORKSPACE / artifact
+
+        if not artifact_path.exists():
+            report['critical_count'] += 1
+            report['issues'][str(artifact_path)] = {
+                'critical': [{'type': 'missing_artifact', 'message': 'Declared artifact does not exist', 'line': 0}],
+                'warnings': [],
+            }
+            continue
         
         if artifact_path.exists() and artifact_path.is_file():
             issues = scan_file(artifact_path)
@@ -176,24 +260,8 @@ def check_drop_artifacts(slug: str, drop_id: str) -> Tuple[bool, Dict]:
 
 
 def log_lesson(slug: str, drop_id: str, report: Dict):
-    """Log validation failure as a lesson."""
-    PATHS.SYSTEM_LEARNINGS.parent.mkdir(parents=True, exist_ok=True)
-    
-    lesson = {
-        'timestamp': datetime.utcnow().isoformat(),
-        'build_slug': slug,
-        'drop_id': drop_id,
-        'category': 'stub_code',
-        'severity': 'critical',
-        'summary': f"Drop {drop_id} produced code with {report['critical_count']} critical issues",
-        'details': report,
-        'resolution': 'pending'
-    }
-    
-    with open(PATHS.SYSTEM_LEARNINGS, 'a') as f:
-        f.write(json.dumps(lesson) + '\n')
-    
-    print(f"[LESSON] Logged validation failure for {drop_id}")
+    """Validation failure logging (system-learnings purged 2026-06-10; report-only)."""
+    print(f"[LESSON] Validation failure for {drop_id}: {report.get('critical_count', 0)} critical issues (not persisted)")
 
 
 def generate_report(slug: str) -> Dict:

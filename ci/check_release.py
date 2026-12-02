@@ -161,6 +161,12 @@ spec.loader.exec_module(module)
 print('ODE_IMPORT_RETURNED')
 """
 
+def is_test_module(path):
+    """Test modules as the suites check collects them (outside ci/)."""
+    return (path.suffix == ".py" and path.parts[0] != "ci"
+            and (path.name.startswith("test_") or path.name.endswith("_test.py"))
+            and str(path) != "Skills/pulse/scripts/pulse_integration_test.py")
+
 def imports(root, paths, config):
     for path in paths:
         if path.suffix not in {".py", ".ts", ".tsx", ".mts", ".cts"}:
@@ -171,7 +177,8 @@ def imports(root, paths, config):
             code = ["/bun", "--no-install", "-e",
                     "await import(" + json.dumps("./" + str(path)) + "); console.log('ODE_IMPORT_RETURNED')"]
         try:
-            result = sandbox(root, code, bun=js, writable=True)
+            # A test module may import its runner; suites expose the same runner.
+            result = sandbox(root, code, bun=js, writable=True, pytest=is_test_module(path))
             if result.returncode or b"ODE_IMPORT_RETURNED" not in result.stdout.splitlines():
                 lines = result.stderr.decode(errors="replace").splitlines()
                 # Do not relay arbitrary module output, only dependency names and exception types.
@@ -213,14 +220,10 @@ def formats(root, paths, config):
             yield f"required file absent: {name}"
 
 def suites(root, paths, config):
-    # Historical Pulse suites expose an explicit executable main rather than test cases.
-    legacy = {"Skills/pulse/scripts/test_" + name + ".py" for name in (
-        "deposit_bell_wiring", "spawn_timeout_wiring", "spend_guards",
-        "tick_recovery_wiring", "validator_wiring")}
-    tests = [p for p in paths if p.suffix == ".py" and p.parts[0] != "ci"
-             and (p.name.startswith("test_") or p.name.endswith("_test.py"))]
-    # This is the Pulse integration-test CLI, not a test module.
-    tests = [p for p in tests if str(p) != "Skills/pulse/scripts/pulse_integration_test.py"]
+    # This Pulse suite exposes an explicit executable main rather than test cases.
+    legacy = {"Skills/pulse/scripts/test_validator_wiring.py"}
+    # Skills/pulse/scripts/pulse_integration_test.py is the Pulse integration-test CLI, not a test module.
+    tests = [p for p in paths if is_test_module(p)]
     if not tests:
         yield "no test suites discovered"
     for path in tests:

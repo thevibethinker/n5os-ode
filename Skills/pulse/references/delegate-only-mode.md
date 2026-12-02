@@ -1,8 +1,8 @@
 ---
 created: 2026-02-07
-last_edited: 2026-02-07
+last_edited: 2026-12-02
 version: 1.0
-provenance: pulse-self-upgrade
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Delegate-Only Mode

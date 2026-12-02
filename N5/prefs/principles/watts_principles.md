@@ -1,6 +1,6 @@
 ---
 created: 2026-01-26
-last_edited: 2026-01-26
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -98,7 +98,6 @@ Every Drop brief must have these sections:
 
 ### Learnings Expire
 - System learnings expire after 30 days if not validated
-- Use `pulse_learnings.py validate` to boost confidence
 - Stale learnings are marked as `expired` automatically
 
 ### Contradictions Are Flagged, Not Silently Overwritten
@@ -152,7 +151,7 @@ Severity levels:
 Before any build starts, Pulse runs:
 
 1. **Impossibility Audit** (`impossibility_audit.py`)
-   - Scans SYSTEM_LEARNINGS.json for ceiling beliefs
+   - Scans recorded learnings for ceiling beliefs
    - Scans deposits and BUILD_LESSONS for impossibility claims
    - High-severity findings **block** the build
 
@@ -177,7 +176,7 @@ While Drops are running, Sentinel checks:
 
 ## Learning Addition Flow
 
-When adding a learning via `pulse_learnings.py add`:
+When adding a learning:
 
 1. **Contradiction Check** (`contradiction_detector.py`)
    - Scans existing system learnings

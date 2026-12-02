@@ -1,0 +1,9 @@
+{
+  "_doc": "Daily admission caps for scripted /zo/ask launches (N5/lib/zo_ask.py). Counts are launch attempts per UTC day, not money. Policy: N5/prefs/operations/zo-ask-model.md.",
+  "global_daily_cap": 50,
+  "default_daily_cap": 3,
+  "callers": {
+    "pulse.worker": 12,
+    "pulse.planning": 2
+  }
+}

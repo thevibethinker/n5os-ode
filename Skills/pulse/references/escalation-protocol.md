@@ -1,17 +1,19 @@
 ---
 created: 2026-01-24
-last_edited: 2026-02-09
-version: 2.0
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 3.0
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Escalation Protocol
 
-Pulse escalates via SMS when human attention is required.
+Pulse surfaces escalations through `STATUS.md` and `RECOVERY_LOG.jsonl` only.
+It records escalation state only in files/logs/status output. The operator reviews build state by reading
+`STATUS.md`, `RECOVERY_LOG.jsonl`, validation artifacts, and terminal output.
 
 ## Escalation Events
 
-| Event | Severity | Message Format |
+| Event | Severity | STATUS.md / Log Line |
 |-------|----------|----------------|
 | Build started | INFO | `[PULSE] Build {slug} STARTED. {n} Drops queued.` |
 | Build complete | INFO | `[PULSE] Build {slug} COMPLETE. {n}/{n} Drops. Ready for review.` |
@@ -25,7 +27,7 @@ Pulse escalates via SMS when human attention is required.
 
 ## Recovery Events (Smart Sentinel)
 
-| Event | Severity | Message Format |
+| Event | Severity | STATUS.md / Log Line |
 |-------|----------|----------------|
 | Drop auto-retried (R1/R2) | INFO | `[RECOVERY] {slug} {drop_id} auto-retried ({n}/{max})` |
 | Drop retry exhausted | HIGH | `[RECOVERY] {slug} {drop_id} retries exhausted — needs manual review` |
@@ -35,15 +37,16 @@ Pulse escalates via SMS when human attention is required.
 
 ### Recovery vs Escalation
 
-Recovery events are logged to `RECOVERY_LOG.jsonl` and surfaced in STATUS.md.
-Only escalation-level events (R3, R4, R5, retry exhausted) trigger email/SMS.
-Auto-retries (R1, R2) are logged silently — no notification unless they exhaust.
+All events are logged to `RECOVERY_LOG.jsonl` and surfaced in `STATUS.md`.
+There are no outbound notifications — the operator reviews `STATUS.md` to see
+escalation-level events (R3, R4, R5, retry exhausted). Auto-retries (R1, R2)
+are logged quietly and only stand out once they exhaust.
 
-## Message Guidelines
+## Log Message Guidelines
 
-1. **Be terse.** SMS has character limits.
-2. **Include slug and drop_id.** The owner needs to know what to look at.
-3. **Include actionable info.** What does the owner need to do?
+1. **Be terse.** Keep STATUS.md lines scannable.
+2. **Include slug and drop_id.** The operator needs to know what to look at.
+3. **Include actionable info.** What needs to be done?
 4. **No spam.** Batch multiple events if they occur within 60 seconds.
 
 ## Batching Rules
@@ -59,29 +62,21 @@ Review needed.
 
 ## Do Not Escalate
 
-- Drop completed successfully (logged, not SMS'd)
-- Drop spawned (logged, not SMS'd)
+- Drop completed successfully (logged, not surfaced as escalations)
+- Drop spawned (logged, not surfaced as escalations)
 - Routine tick with no state change
 - Learning Drop completion (deposit captures this)
 - Understanding bank updates (logged, not escalated)
 
 ## Implementation
 
-```python
-async def send_sms(message: str):
-    """Send SMS via Zo's send_sms_to_user"""
-    # Uses /zo/ask to invoke SMS capability
-    prompt = f'''
-    Send this SMS to the owner immediately:
-    
-    {message}
-    
-    Use send_sms_to_user tool. No other action needed.
-    '''
-    # ... API call
-```
+Outbound notification delivery was removed on 2026-06-15. Future escalation should remain log/file/status based unless a new channel is explicitly designed, reviewed, and approved.
+Escalation state is not pushed anywhere — it lives entirely in:
 
-## [USER]'s Response Options
+- `N5/builds/{slug}/STATUS.md` — current build state and escalation lines
+- `N5/builds/{slug}/RECOVERY_LOG.jsonl` — append-only recovery action log
+
+## Owner's Response Options
 
 When the owner receives an escalation, they can:
 

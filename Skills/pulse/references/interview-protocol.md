@@ -1,8 +1,8 @@
 ---
 created: 2026-01-24
-last_edited: 2026-02-21
+last_edited: 2026-12-02
 version: 3.0
-provenance: n5os-ode
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Pulse Interview Protocol

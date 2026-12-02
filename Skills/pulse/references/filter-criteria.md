@@ -1,8 +1,8 @@
 ---
 created: 2026-01-24
-last_edited: 2026-02-21
+last_edited: 2026-12-02
 version: 3.0
-provenance: n5os-ode
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Filter Criteria
@@ -214,10 +214,12 @@ Scoring rules:
 ## Escalation on FAIL
 
 When Filter returns FAIL:
-1. SMS sent immediately with drop_id, satisfaction score, and failed scenarios
-2. Build continues (other Drops not blocked unless dependent)
-3. Auto-retry with scenario-specific feedback injected into brief
-4. After 2 failed retries: escalate to the owner for human review
+1. Log failure details with drop_id, satisfaction score, failed scenarios, and retry guidance to the validation/filter artifacts and build status/recovery surfaces
+2. Build continues for independent Drops; dependent Drops remain blocked by normal dependency/wave rules
+3. Auto-retry may inject scenario-specific feedback into the brief when recovery rules allow it
+4. After retry exhaustion: mark the Drop/build for human review via STATUS/recovery logs only
+
+Pulse does not send outbound notifications for Filter failures.
 
 ## Escalation on WARN
 

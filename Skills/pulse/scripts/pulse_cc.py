@@ -2,13 +2,10 @@
 """
 pulse_cc.py — Pulse discipline adapter for Claude Code.
 
-Brings Pulse's planning structure, quality gates, and deposit tracking
-into Claude Code sessions, without requiring /zo/ask or Sentinel agents.
-
-Claude Code executes Drops directly (via Task subagents or sequentially),
-but the build folder structure, briefs, deposits, and learnings are identical
-to full Pulse — so builds can be reviewed, audited, and even migrated to
-full Pulse orchestration later.
+The planning session prepares plans and briefs. The guarded Pulse runner
+executes Drops with the configured execution model through the shared launch budget.
+This adapter previews the execution handoff without launching workers
+or marking pending work as started.
 
 Usage:
     python3 Skills/pulse/scripts/pulse_cc.py init <slug> --title "Title" [--type code_build]
@@ -28,7 +25,8 @@ from pathlib import Path
 
 # Reuse Pulse common paths
 sys.path.insert(0, str(Path(__file__).parent))
-from pulse_common import PATHS, load_meta, save_meta, parse_drop_id
+from pulse_common import PATHS, load_meta, save_meta, parse_drop_id, load_config
+from pulse_implementation_notes import record_deposit_notes
 
 
 # ============================================================================
@@ -36,7 +34,7 @@ from pulse_common import PATHS, load_meta, save_meta, parse_drop_id
 # ============================================================================
 
 def cmd_init(args):
-    """Initialize a build workspace for Claude Code execution."""
+    """Initialize a build for session planning and guarded-runner execution."""
     slug = args.slug
     title = args.title or slug.replace("-", " ").title()
     build_type = args.type or "code_build"
@@ -67,9 +65,12 @@ def cmd_init(args):
         "title": title,
         "build_type": build_type,
         "status": "planning",
-        "execution_mode": "claude_code",
+        "execution_mode": "zo_ask",
+        "planning_model": load_config().get("planning_model", "inherit"),
+        "execution_model": load_config().get("execution_model", "inherit"),
         "created": now,
-        "model": "claude-opus-4-6",
+        "model": load_config().get("execution_model", "inherit"),
+        "model_policy": "session_planning_guarded_runner_execution",
         "waves": {},
         "drops": {},
         "lineage": {
@@ -131,7 +132,7 @@ build_slug: {slug}
     status_content = f"""# Build Status: {title}
 
 **Slug:** `{slug}`
-**Mode:** Claude Code
+**Mode:** session planning / guarded-runner execution
 **Created:** {today}
 
 ## Progress: 0/0 Drops (0%)
@@ -262,8 +263,14 @@ created: {today}
 
 When complete, write deposit:
 ```
-python3 Skills/pulse/scripts/pulse_cc.py deposit {slug} {drop_id} --status complete --summary "What was done"
+python3 Skills/pulse/scripts/pulse_cc.py deposit {slug} {drop_id} --status complete --summary "What was done" --files-touched "path/one,path/two"
 ```
+
+Always log deterministic deviation fields. Use the repeated `--plan-deviation`,
+`--schema-deviation`, `--assumption-change`, `--scope-deviation`,
+`--collision-risk`, and `--followup-required` flags when the executed work
+departed from the plan, changed contracts, invalidated assumptions, expanded
+scope, risks colliding with another Drop, or needs orchestrator action.
 """
     brief_path.write_text(brief_content)
 
@@ -299,14 +306,23 @@ def cmd_deposit(args):
         "summary": args.summary or "",
         "broadcast": args.broadcast or "",
         "artifacts": args.artifacts.split(",") if args.artifacts else [],
+        "files_touched": args.files_touched.split(",") if args.files_touched else [],
+        "plan_deviations": args.plan_deviation or [],
+        "schema_deviations": args.schema_deviation or [],
+        "assumption_changes": args.assumption_change or [],
+        "scope_deviations": args.scope_deviation or [],
+        "collision_risks": args.collision_risk or [],
+        "followup_required": args.followup_required or [],
         "timestamp": now,
         "execution_mode": "claude_code"
     }
 
     # Write deposit file
     deposit_path = PATHS.build_deposits(slug) / f"{drop_id}.json"
+    deposit_path.parent.mkdir(parents=True, exist_ok=True)
     with open(deposit_path, "w") as f:
         json.dump(deposit, f, indent=2)
+    record_deposit_notes(slug, drop_id, deposit)
 
     # Update meta.json
     meta["drops"][drop_id]["status"] = args.status
@@ -350,7 +366,7 @@ def cmd_status(args):
     pct = int((complete / total) * 100) if total > 0 else 0
 
     print(f"Build: {meta.get('title', slug)} [{meta.get('status', '?')}]")
-    print(f"Mode:  Claude Code")
+    print("Mode:  session planning / guarded-runner execution")
     print(f"Progress: {complete}/{total} ({pct}%)")
     if failed:
         print(f"Failed: {failed}")
@@ -458,12 +474,7 @@ def cmd_plan(args):
 # ============================================================================
 
 def cmd_execute(args):
-    """Identify ready Drops and output briefs for Claude Code Task dispatch.
-
-    Reads meta.json, finds Drops whose dependencies are satisfied,
-    and outputs brief content for each ready Drop. Independent Drops
-    are flagged for parallel execution via Claude Code's Task subagents.
-    """
+    """Preview ready Drops and hand execution to the guarded Pulse runner."""
     slug = args.slug
     meta = load_meta(slug)
     if not meta:
@@ -476,11 +487,6 @@ def cmd_execute(args):
     if not drops:
         print(f"✗ No drops registered for {slug}")
         return 1
-
-    # Update status to active if still planning
-    if meta.get("status") == "planning":
-        meta["status"] = "active"
-        save_meta(slug, meta)
 
     # Find current wave (first with pending/in_progress blocking drops)
     current_wave = None
@@ -533,19 +539,13 @@ def cmd_execute(args):
         else:
             independent.append(did)
 
-    # Mark as in_progress
-    for did in ready_drops:
-        meta["drops"][did]["status"] = "in_progress"
-    save_meta(slug, meta)
-    _refresh_status(slug, meta)
-
     # Output execution plan
     drops_dir = PATHS.build_drops(slug)
     print(f"═══ {current_wave} — {len(ready_drops)} Drop(s) Ready ═══")
     print()
 
     if len(independent) > 1:
-        print(f"⚡ PARALLEL: {len(independent)} independent drops — launch as simultaneous Task subagents")
+        print(f"{len(independent)} independent drops queued for the capped Pulse runner")
         print()
 
     for did in ready_drops:
@@ -571,20 +571,11 @@ def cmd_execute(args):
 
         print()
 
-    # Actionable summary
-    print(f"═══ Execution Plan ═══")
-    if len(independent) > 1:
-        print(f"PARALLEL — launch {len(independent)} Task subagents:")
-        for did in independent:
-            brief_file = next((f for f in drops_dir.iterdir() if f.name.startswith(did)), None)
-            print(f"  Task({did}): {brief_file}")
-    elif len(ready_drops) == 1:
-        print(f"SINGLE — execute {ready_drops[0]} directly")
-    if sequential:
-        print(f"THEN SEQUENTIAL: {' → '.join(sequential)}")
-
-    print()
-    print(f"After deposits, run again: pulse_cc.py execute {slug}")
+    print("Execution: configured execution model through the guarded Pulse runner")
+    print("Planning: this session. Pending state is unchanged by this preview.")
+    print(f"Validate: python3 N5/scripts/build_contract_check.py {slug}")
+    print(f"Start: python3 Skills/pulse/scripts/pulse.py start {slug}")
+    print("The runner enforces launch admission and concurrency limits.")
     return 0
 
 
@@ -631,7 +622,9 @@ def cmd_finalize(args):
         "title": meta.get("title", slug),
         "status": "complete",
         "finalized_at": now,
-        "execution_mode": "claude_code",
+        "execution_mode": "zo_ask",
+        "planning_model": load_config().get("planning_model", "inherit"),
+        "execution_model": load_config().get("execution_model", "inherit"),
         "drops_total": total,
         "drops_complete": complete,
         "deposits": all_deposits,
@@ -706,7 +699,7 @@ def _refresh_status(slug: str, meta: dict):
         f"# Build Status: {meta.get('title', slug)}",
         f"",
         f"**Slug:** `{slug}`",
-        f"**Mode:** Claude Code",
+        f"**Mode:** session planning / guarded-runner execution",
         f"**Status:** {meta.get('status', 'unknown')}",
         f"",
         f"## Progress: {complete}/{total} Drops ({pct}%)",
@@ -833,6 +826,13 @@ Examples:
     p_deposit.add_argument("--summary", "-s")
     p_deposit.add_argument("--broadcast", "-b", help="Message to propagate to later Drops")
     p_deposit.add_argument("--artifacts", "-a", help="Comma-separated list of artifact paths")
+    p_deposit.add_argument("--files-touched", help="Comma-separated workspace-relative paths actually created or modified")
+    p_deposit.add_argument("--plan-deviation", action="append", help="Repeat for each deviation from plan/brief/success criteria")
+    p_deposit.add_argument("--schema-deviation", action="append", help="Repeat for each changed data/config/API/deposit contract")
+    p_deposit.add_argument("--assumption-change", action="append", help="Repeat for each assumption made, changed, or invalidated")
+    p_deposit.add_argument("--scope-deviation", action="append", help="Repeat for each out-of-brief file or behavior touched")
+    p_deposit.add_argument("--collision-risk", action="append", help="Repeat for each parallel-worker collision risk")
+    p_deposit.add_argument("--followup-required", action="append", help="Repeat for each orchestrator action needed")
 
     # status
     p_status = subparsers.add_parser("status", help="Show build status")

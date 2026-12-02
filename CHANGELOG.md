@@ -1,13 +1,34 @@
 ---
 created: 2026-01-15
-last_edited: 2026-09-03
-version: 2.1
+last_edited: 2026-12-02
+version: 2.2
 provenance: sanitized
 ---
 
 # Changelog
 
 All notable changes to n5OS-Ode are documented here.
+
+## [Unreleased] - foundation port
+
+### Changed
+- **Pulse replaced as one unit** with the current generation: helper review
+  (`Skills/pulse/scripts/pulse_helpers.py`, `Skills/pulse/references/helper-review-protocol.md`), plan holds and
+  amendments, heartbeats, implementation notes, grill and plan validation, and seventeen offline test suites.
+- Pulse launches use a standard-library transport through the shared admission ledger `N5/lib/zo_ask.py`
+  (caps in `N5/config/zo_ask_budget.json`; policy `N5/prefs/operations/zo-ask-model.md`). Model names are
+  configuration only; the shipped default `inherit` uses the account default.
+- Spend control is now: no automatic retries of uncertain launches, daily launch caps (50 overall, 12 for Pulse
+  workers), at most 2 concurrent launches per build and a spawn circuit after 3 consecutive failures. These
+  replace the per-build spawn ceiling and the separate 402 rule from 2.3.1.
+- Helper-review summaries to the owner's Telegram are opt-in (`helper_review.notify`, default false).
+
+### Removed
+- Retired Pulse scripts: the LLM deposit filter, the learnings store and its CLI, skill-evolution and usage
+  tracking, dashboard sync, file routing, external-adapter shims and four legacy executable test scripts.
+  `N5/learnings/` is gone; lessons travel in deposits and the build's after-action review.
+- Optional live integrations not shipped with Pulse: the design-council gate, Stitch visual references and the
+  evidence quality-gate adapter. Pulse keeps fail-closed behavior if a build asks for them.
 
 ## [2.3.1] - 2026-09-03
 

@@ -104,11 +104,11 @@ PATHS = PulsePaths
 # ============================================================================
 
 RECOVERY_DEFAULTS = {
-    "max_auto_retries": 2,
+    "max_auto_retries": 0,
     "dead_threshold_seconds": 900,
     "stale_threshold_hours": 4,
     "stale_no_progress_minutes": 60,
-    "enable_ai_judgment": True,
+    "enable_ai_judgment": False,
 }
 
 DEFAULT_CONFIG = {
@@ -125,7 +125,6 @@ DEFAULT_CONFIG = {
         "confidence_threshold": 0.9
     },
     "sentinel": {
-        "default_delivery": "email",  # email or sms
         "poll_interval_minutes": 5,
         "max_polls": 288,  # 24 hours at 5 min intervals
         "auto_create": True

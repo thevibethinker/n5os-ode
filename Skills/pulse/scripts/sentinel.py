@@ -4,8 +4,7 @@ Pulse Smart Sentinel: Monitor and recover active builds.
 
 Designed to run as a scheduled agent every 3-5 minutes.
 - If no active builds: exits immediately (cheap)
-- If active builds: runs pulse tick, which now performs inline recovery
-- If tick times out/errors: sentinel falls back to standalone recovery as outer watchdog
+- If active builds: runs pulse tick, then assess_and_recover for each
 - Checks for pause/stop signals before running
 
 Control signals (set via N5/config/pulse_control.json):
@@ -124,19 +123,12 @@ def main():
     if args.dry_run:
         print("[SENTINEL] Dry-run mode: reporting without mutations.")
 
-    from pulse import (
-        tick,
-        assess_and_recover,
-        load_meta,
-        send_sms,
-        should_send_watchdog_alert,
-    )
+    from pulse import tick, assess_and_recover, load_meta
 
     all_actions = {}
 
     for slug in active_builds:
         print(f"\n[SENTINEL] === {slug} ===")
-        alert_reasons = []
         try:
             meta = load_meta(slug)
             lease = meta.get("tick_lease", {})
@@ -148,54 +140,31 @@ def main():
         except Exception as e:
             print(f"[SENTINEL] Warning: could not read meta for {slug}: {e}")
 
-        tick_completed = False
-
         # Phase 1: Tick (existing orchestration cycle)
         if not args.dry_run:
             print(f"[SENTINEL] Ticking {slug}...")
             try:
                 asyncio.run(asyncio.wait_for(tick(slug), timeout=DEFAULT_TICK_TIMEOUT_SECONDS))
-                tick_completed = True
             except asyncio.TimeoutError:
                 print(f"[SENTINEL] Tick timeout for {slug} after {DEFAULT_TICK_TIMEOUT_SECONDS}s")
-                alert_reasons.append(f"tick timed out after {DEFAULT_TICK_TIMEOUT_SECONDS}s")
             except Exception as e:
                 print(f"[SENTINEL] Error ticking {slug}: {e}")
-                alert_reasons.append(f"tick error: {e}")
         else:
             print(f"[SENTINEL] Dry-run: would tick {slug}")
 
-        # Phase 2: Standalone recovery only when tick could not perform inline recovery
-        if args.dry_run or not tick_completed:
-            print(f"[SENTINEL] Assessing recovery for {slug}...")
-            try:
-                actions = assess_and_recover(slug, dry_run=args.dry_run, source="sentinel_watchdog")
-                if actions:
-                    all_actions[slug] = actions
-                    summary = format_recovery_summary(actions)
-                    print(f"[SENTINEL] Recovery actions for {slug}:")
-                    print(summary)
-                    if any(a.get("action") in {"escalate", "needs_judgment"} for a in actions):
-                        alert_reasons.append(summary or "watchdog recovery escalation")
-                else:
-                    print(f"[SENTINEL] No recovery needed for {slug}")
-            except Exception as e:
-                print(f"[SENTINEL] Error assessing {slug}: {e}")
-                alert_reasons.append(f"recovery error: {e}")
-        else:
-            print(f"[SENTINEL] Inline recovery handled during tick for {slug}")
-
-        if alert_reasons and not args.dry_run:
-            alert_key = "|".join(sorted(set(alert_reasons)))
-            if should_send_watchdog_alert(slug, alert_key):
-                message = f"[PULSE WATCHDOG] {slug}: " + " | ".join(dict.fromkeys(alert_reasons))
-                try:
-                    asyncio.run(send_sms(message))
-                    print(f"[SENTINEL] Alert sent for {slug}")
-                except Exception as e:
-                    print(f"[SENTINEL] Alert send failed for {slug}: {e}")
+        # Phase 2: Assess and recover
+        print(f"[SENTINEL] Assessing recovery for {slug}...")
+        try:
+            actions = assess_and_recover(slug, dry_run=args.dry_run)
+            if actions:
+                all_actions[slug] = actions
+                summary = format_recovery_summary(actions)
+                print(f"[SENTINEL] Recovery actions for {slug}:")
+                print(summary)
             else:
-                print(f"[SENTINEL] Alert suppressed for {slug} (cooldown)")
+                print(f"[SENTINEL] No recovery needed for {slug}")
+        except Exception as e:
+            print(f"[SENTINEL] Error assessing {slug}: {e}")
 
     # Summary
     total_actions = sum(len(a) for a in all_actions.values())

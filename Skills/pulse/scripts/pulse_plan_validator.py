@@ -209,50 +209,6 @@ def check_design_context(slug: str) -> list[str]:
             f"Inject into design Drop briefs for consistent aesthetic guidance."
         )
 
-    # --- Check for Stitch visual references ---
-    context_dir = build_dir / "context"
-    design_drop_ids = []
-    if meta:
-        for drop_id, drop_info in meta.get("drops", {}).items():
-            title = drop_info.get("title", "")
-            # Check title first
-            if DESIGN_KEYWORD_PATTERN.search(title):
-                design_drop_ids.append(drop_id)
-                continue
-            # Also check brief content for this Drop
-            if drops_dir.exists():
-                for bp in drops_dir.glob("*.md"):
-                    if bp.stem.startswith(drop_id):
-                        if DESIGN_KEYWORD_PATTERN.search(bp.read_text()):
-                            design_drop_ids.append(drop_id)
-                        break
-
-    if design_drop_ids and found_impeccable:
-        refs_found = 0
-        refs_missing = 0
-        for drop_id in design_drop_ids:
-            ref_png = context_dir / f"{drop_id}-reference.png"
-            ref_json = context_dir / f"{drop_id}-reference.json"
-            if ref_png.exists() or ref_json.exists():
-                refs_found += 1
-            else:
-                refs_missing += 1
-
-        if refs_missing > 0 and refs_found == 0:
-            recommendations.append(
-                f"No visual references found for {len(design_drop_ids)} design Drop(s). "
-                "This export does not include the former Stitch helper; create references manually or through the active frontend/design skills and place them under the build context folder."
-            )
-        elif refs_found > 0 and refs_missing > 0:
-            recommendations.append(
-                f"Visual references: {refs_found}/{len(design_drop_ids)} design Drops covered. "
-                "Refresh remaining references manually or through the active frontend/design skills and place them under the build context folder."
-            )
-        elif refs_found == len(design_drop_ids):
-            recommendations.append(
-                f"✅ Visual references found for all {refs_found} design Drop(s)."
-            )
-
     return recommendations
 
 

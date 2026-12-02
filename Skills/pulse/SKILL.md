@@ -2,20 +2,38 @@
 name: pulse
 description: |
   Automated build orchestration system. Spawns headless Zo workers (Drops) in parallel Waves,
-  monitors health, validates Deposits via LLM judgment, handles dead Drops, and escalates via SMS.
+  monitors health, gates completed Deposits on an independent helper review, and handles dead Drops.
   Supports sequential Streams within Waves. Replaces manual Build Orchestrator for unattended execution.
+metadata:
+  author: n5os-ode
+  created: 2026-01-24
+  last_edited: 2026-12-02
+  version: 2.3
+  provenance: n5os-ode foundation port 2026-12
 ---
 
 # Pulse: Automated Build Orchestration
+
+## Launch policy
+
+Plan in the current session; execute approved Drops through the guarded Pulse runner. Model names are installation configuration. A build's `execution_model` in `meta.json` wins, then `ZO_ASK_MODEL_NAME`, then `execution_model` in `config/pulse_v2_config.json`, then `ZO_ASK_DEFAULT_MODEL`; the shipped `inherit` omits the model so Zo uses the account default. `planning_model` records the planning session's model and is not used to launch. Decompose only when independent work justifies separate sessions; batch related tasks. Workers may not spawn further AI workers.
+
+## In-worker helpers and review gate
+
+Workers may start up to 3 harness-native helpers (Claude Code Agent/Task, Codex `spawn_agent`, or equivalent): an optional read-only explorer, a required fresh reviewer, and a re-reviewer after fixes. Helpers never start helpers, `/zo/ask`, CLI agent sessions or external actions; models without a helper tool review inline and say so. A `complete` deposit from a Drop stamped `review_protocol` passes only with a valid `reviews/<drop>.json` whose file hashes match (`scripts/pulse_helpers.py`). Mechanical downstream impacts update pending briefs automatically; scope impacts set `plan_hold` until `pulse_helpers.py release`. An optional Telegram summary per Drop that changed the plan goes to the owner when `helper_review.notify` is true (default false). Config: `helper_review` in `config/pulse_v2_config.json`; build meta `helper_review: "off"` disables. Details: `references/helper-review-protocol.md`.
+
+All automated worker requests use the shared admission ledger: 50 attempts/day aggregate, 12/day for Pulse workers and 2/day for planning (defaults; `N5/config/zo_ask_budget.json` overrides). Default simultaneous Pulse launches are 2 per build. One transport attempt per worker invocation; no automatic recovery retry or fallback to the host model. Failed/uncertain executions require operator review before an explicit retry. Budget refusal leaves work incomplete; do not bypass it. Automatic AI sentinel creation and tidying swarms are disabled. Run mechanical checks and review evidence in the current session.
+
+These settings supersede automatic-recovery examples below. Old `meta.model` values are ignored; an explicit `execution_model` is the workflow override. Native scheduled root sessions and raw transports not using the shared gate are outside the enforced count. See `N5/prefs/operations/zo-ask-model.md`.
 
 ## Overview
 
 Pulse orchestrates complex builds by:
 1. **Spawning Drops** (workers) via `/zo/ask` API (or generating launchers for manual Drops)
 2. **Monitoring** for deposits, timeouts, failures
-3. **Filtering** deposits via LLM judgment
+3. **Gating** deposits on mechanical validators and an independent helper review
 4. **Checkpoint verification** at strategic quality gates
-5. **Escalating** via email/SMS when issues arise
+5. **Surfacing issues** via STATUS.md and recovery logs (the only optional notification is the helper-review summary)
 6. **Finalizing** with safety checks, integration tests, and learning harvest
 
 ## Terminology (Flow Metaphor)
@@ -28,7 +46,7 @@ Pulse orchestrates complex builds by:
 | **Drop** | Individual worker/task — one conversation's worth of context |
 | **Checkpoint** | Strategic quality gate verifying cross-Drop consistency |
 | **Deposit** | Worker's completion report (JSON in `deposits/`) |
-| **Filter** | LLM judgment of deposit quality |
+| **Review gate** | Independent helper review a `complete` deposit must pass |
 | **Dredge** | Forensics worker for dead Drops |
 | **Launcher** | Generated markdown file for manual Drops with paste-ready prompt |
 | **Jettison** | Connected-but-independent build spawned as tangent off-ramp |
@@ -79,6 +97,9 @@ python3 Skills/pulse/scripts/pulse.py notes <slug>
 
 # Review worker deviations before adapting later waves
 python3 Skills/pulse/scripts/pulse.py review-wave <slug>
+
+# Accept a flagged quality-gate result after evidence review (only with an installed adapter; see "Optional quality-gate adapter")
+python3 Skills/pulse/scripts/pulse.py approve-quality <slug> <drop_id> --actor '<reviewer>' --reason '<evidence-based reason>'
 
 # Stop gracefully
 python3 Skills/pulse/scripts/pulse.py stop <slug>
@@ -187,17 +208,15 @@ The validator checks for:
 - **Spec completeness** — Drops with `spawn_mode: auto` but `spec_completeness: partial|ambiguous` get warnings
 - **Warnings** (unchecked open questions, stale plans >14 days)
 
-A build should NOT start until validation, contract, and grill gates pass. Treat `start` as an execution command, not a planner.
+A build should NOT start until validation passes. The `start` command does NOT enforce this automatically — you must run `validate` first.
 
 **Pre-build workflow (mandatory):**
-1. Extract scenarios from intent using `Skills/spec-writing/SKILL.md` when behavior is ambiguous, user-facing, or failure-prone.
-2. Run pulse-interview to decompose into Streams/Drops.
-3. Architect creates `PLAN.md` with scenarios distributed into Drop briefs.
-4. Optionally write holdout scenarios in `holdout_scenarios/`.
-5. Run `python3 N5/scripts/build_contract_check.py <slug>`.
-6. Run `python3 Skills/pulse/scripts/pulse.py validate <slug>`.
-7. Run `python3 Skills/pulse/scripts/pulse.py grill <slug>`.
-8. Start build only after gates pass.
+1. Run spec-writing skill to extract scenarios from intent (`Skills/spec-writing/SKILL.md`)
+2. Run pulse-interview to decompose into Streams/Drops
+3. Architect creates plan with scenarios distributed into Drop briefs
+4. Optionally write holdout scenarios in `holdout_scenarios/`
+5. Validate plan
+6. Start build
 
 ## Design Context Integration (teach-impeccable)
 
@@ -216,10 +235,6 @@ Run `/teach-impeccable` on the target project before briefing design Drops. This
 Inject its content into design-related Drop briefs as shared context so all workers have the same aesthetic guardrails.
 
 **Not a blocker:** Builds can proceed without design context. The recommendation surfaces during `validate` so you can make an informed choice.
-
-## Visual References For Design Drops
-
-This export does not include `google-stitch` or the former Stitch helper. For design-heavy Pulse builds, create visual references manually or through the active frontend/design skills, then place them under `N5/builds/<slug>/context/` and mention them in the relevant Drop briefs.
 
 ## Required Graph Review For Refactor Drops
 
@@ -300,10 +315,10 @@ The recommendation is stored as `spawn_recommendation` and applied if no explici
 ## Paste into a new thread
 
 ```text
-Load and execute: example file path `N5/builds/my-build/drops/D1.2-voice-sensitive-task.md`
+Load and execute: file 'N5/builds/my-build/drops/D1.2-voice-sensitive-task.md'
 
 When complete, write deposit to:
-example file path `N5/builds/my-build/deposits/D1.2.json`
+file 'N5/builds/my-build/deposits/D1.2.json'
 ```
 
 ## After you finish
@@ -346,7 +361,7 @@ Wave 2 can start once D1.1 completes, even if D1.2 is still running.
   "build_type": "code_build",
   "status": "pending",
   "model": "inherit",
-  "max_total_spawns": 0,
+  "model_policy": "inherit_parent_conversation_unless_explicitly_overridden",
   "launch_mode": "orchestrated|manual|jettison",
   "delegate_only": false,
   "first_wins": false,
@@ -394,6 +409,10 @@ Wave 2 can start once D1.1 completes, even if D1.2 is still running.
   }
 }
 ```
+
+`model: "inherit"` means Pulse should use the current/parent Zo UI model for spawned Drops. Set a concrete model only for an explicit workflow override, and surface that override in `meta.json`, drop frontmatter, or the CLI invocation.
+
+<!-- VERSIONING / MIGRATION NOTE -->
 
 ### Legacy Compatibility
 
@@ -458,7 +477,7 @@ Respect the disposition: `main-ok` stays on `main`, `branch-required` uses a sco
 pulse jettison "fix the rate limiting issue"
 
 # Explicit parent build
-pulse jettison "debug the API" --from my-research-build
+pulse jettison "debug the API" --from adhd-todo-research
 
 # Explicit type (overrides auto-detection)
 pulse jettison "explore gamification approaches" --type research
@@ -504,79 +523,79 @@ python3 Skills/pulse/scripts/pulse.py tick <slug>
 
 every 3-5 minutes using your own scheduler.
 
-**Read before scheduling.** A scheduled tick is itself a billed agent session,
-and every Drop it spawns is another full session. Before handing a build to a
-recurring automation:
-
-1. Tick the first wave manually and watch it complete cleanly.
-2. Confirm the build's model policy (see *Model and Spend Policy*).
-3. Check your Zo billing balance; do not launch multi-hour builds near $0.
-4. Make the automation's instruction stop itself when `pulse.py status <slug>`
-   reports `blocked`, `stopped`, or `complete`. Pulse will refuse to spawn in
-   those states, but the automation session itself still costs money each time
-   it fires.
-
-### Model and Spend Policy
-
-- **No hardcoded model.** Drops inherit the workspace's default model unless
-  `meta.json["model"]` or the `ZO_ASK_MODEL_NAME` env var sets an explicit
-  override. `"inherit"` (or omitting the key) means "use whatever the workspace
-  default is." Provider connection ids (`byok:...`) are workspace-specific and
-  must never be committed to shared code.
-- **No silent fallback.** If an explicit model fails, the Drop fails. Pulse no
-  longer re-issues the same prompt on a different model.
-- **Concurrency cap.** `/zo/ask` allows 5 concurrent sessions per workspace.
-  Pulse spawns at most `PULSE_MAX_CONCURRENT_SPAWNS` (default 3) Drops at once
-  and defers the rest to later ticks instead of firing a whole wave into 429s.
-- **Total spawn ceiling.** A build may spawn at most
-  `meta.max_total_spawns` (or `PULSE_MAX_TOTAL_SPAWNS`; default
-  `3 x number of drops`) sessions in its lifetime, including retries. Hitting
-  the ceiling blocks the build.
-- **Non-retryable failures block immediately.** HTTP 402 (out of credits),
-  401/403 (auth), and missing model config set the build to `blocked`. Ticks
-  then no-op until you run `pulse.py resume <slug>`.
-
 ### Recovery Behavior
 
-Pulse recovery is handled inline in the tick loop (`assess_and_recover`):
+Pulse recovery is handled in the orchestration loop:
 
-- **R0** non-retryable (402/401/403/model config) → build `blocked`, no retry
-- **R1** dead (timeout) → auto-retry while `retry_count < max_auto_retries` (default 2)
-- **R2** transient spawn error (429, 5xx, connection) → auto-retry under the same cap
-- **R3** content/logic error → escalate for judgment
-- **R4** whole wave dead with retries exhausted → build `blocked`
-- **R5** stale build → escalate
-- retries are subject to the concurrency cap and total spawn ceiling above
-- actions are logged to `N5/builds/<slug>/RECOVERY_LOG.jsonl`
+- dead/failed drops are assessed during tick cycles
+- retry counts are tracked in `meta.json`
+- recovery actions are logged to `N5/builds/<slug>/RECOVERY_LOG.jsonl`
 
-`pulse.py resume <slug>` clears a `blocked` state after you fix the cause.
+## Drop Heartbeats (Mid-Flight Progress)
 
-## Learnings System
+**Problem this solves:** A Drop's deposit only appears when it *finishes*. Because
+each Drop is one long blocking `/zo/ask` call, the orchestrator otherwise has no
+signal between spawn and deposit — a Drop silently churning at minute 40 looks
+identical to one that hung at minute 3. Liveness had to be inferred from process
+PID + disk writes, and the only hard backstop is the 45-minute spawn timeout.
 
-Two tiers:
-1. **Build-local** → `N5/builds/<slug>/BUILD_LESSONS.json`
-2. **System-wide** → `N5/learnings/SYSTEM_LEARNINGS.json`
+Heartbeats add a real progress channel. Each worker periodically reports where it
+is; the orchestrator surfaces that in `STATUS.md` and warns when a Drop goes quiet.
+
+### Worker side
+
+The spawn prompt instructs every auto-spawned Drop to emit heartbeats. A worker
+reports progress by running:
 
 ```bash
-# Add build learning
-python3 Skills/pulse/scripts/pulse_learnings.py add <slug> "lesson text"
-
-# Add system learning
-python3 Skills/pulse/scripts/pulse_learnings.py add <slug> "lesson text" --system
-
-# List learnings
-python3 Skills/pulse/scripts/pulse_learnings.py list <slug>
-python3 Skills/pulse/scripts/pulse_learnings.py list-system
-
-# Promote build learning to system
-python3 Skills/pulse/scripts/pulse_learnings.py promote <slug> <index>
-
-# Inject system learnings into briefs
-python3 Skills/pulse/scripts/pulse_learnings.py inject <slug>
-
-# Harvest learnings from deposits
-python3 Skills/pulse/scripts/pulse_learnings.py harvest <slug>
+python3 Skills/pulse/scripts/pulse.py heartbeat <slug> <drop_id> \
+  --pct <0-100> --phase "<short current step>" --note "<optional detail>"
 ```
+
+It overwrites one small file at `N5/builds/<slug>/heartbeats/<drop_id>.json`
+(atomic write). Cheap, never commits, never blocks. Workers should ping once at
+start and at each meaningful step boundary (at least every ~5 minutes).
+
+### Orchestrator side
+
+Every `tick` reads heartbeats and:
+
+- **STATUS.md → Running** shows each Drop's latest progress, e.g.
+  `D3 (since 09:25) — 40% · writing chapel page (♥ 2m ago)`, or
+  `D4 (since 09:00) — no heartbeat yet (41m since spawn)`. STATUS.md is refreshed
+  every tick while any Drop is in flight (not only on state-change ticks), so the
+  progress line and age counters stay current during quiet, healthy runs.
+- **`pulse status <slug>`** prints a live `In progress (heartbeats)` block for
+  running Drops and regenerates STATUS.md on demand.
+- **Stall warning (warning-only):** if a Drop's heartbeat goes stale
+  (> `DEFAULT_HEARTBEAT_STALE_SECONDS`, default 10 min) — or a heartbeat-enabled
+  Drop emits none past the grace window (`DEFAULT_HEARTBEAT_GRACE_SECONDS`,
+  default 8 min) — a `stall_warning` is logged to `RECOVERY_LOG.jsonl` and
+  `stall_suspected` is stamped on the Drop. This is a **notice**, not a kill:
+  the 45-minute spawn timeout remains the only hard backstop, so a Drop in a
+  long legitimate tool call is never murdered on a heartbeat gap.
+
+### Safety / compatibility
+
+- **Absence of a heartbeat is neutral.** Drops spawned before this protocol (or
+  that never emit) show "no heartbeat yet" and are never stall-flagged — existing
+  PID/timeout recovery is unchanged for them.
+- Warnings fire only on the **rising edge** (once per stall), so `RECOVERY_LOG`
+  is not spammed while a Drop stays quiet.
+- Reads are fully defensive: a missing or corrupt heartbeat file returns neutral
+  and can never crash a tick.
+
+## Parallel-wave suite-count audit caveat
+
+Suite counts captured while parallel Drops are still writing are historical observations, not reproducible final-state evidence. A later Drop can add, remove, or modify tests before the Wave settles. Auditors must verify the integrated final tree and report its final-state suite result; do not treat differing mid-write counts from individual deposits as a regression by themselves.
+
+## Lessons
+
+The system-wide learnings store and its CLI are retired. Record lessons where they are used: the Drop deposit's `learnings` field (broadcast to later Drops), `DECISIONS.md` for decisions, and the build's after-action review at close.
+
+## Optional quality-gate adapter
+
+`pulse.py` can consult an evidence quality gate when a build sets `quality_gate.mode` in `meta.json`. This distribution ships no adapter, so keep the mode `off` (the default). Without an adapter, `shadow` records an `observe_error` and lets completions through, and `enforce` holds every completion in `quality_hold` (fail-closed). An installation that adds an adapter provides `Skills/pulse/scripts/pulse_quality_gate.py` with `validate_completion(workspace, build_dir, drop_id, brief, transport=None, *, cached_only=False)`; `approve-quality` then records a managing-thread review of a flagged result.
 
 ## Forward Broadcast
 
@@ -768,20 +787,28 @@ python3 Skills/pulse/scripts/pulse_safety.py restore <slug>
 
 | Script | Purpose |
 |--------|---------|
-| `pulse.py` | Main orchestrator (start, tick, stop, finalize, launch) |
+| `pulse.py` | Main orchestrator (start, tick, stop, finalize, launch, notes, review-wave) |
 | `pulse_common.py` | Shared paths, config, parsing utilities |
+| `pulse_helpers.py` | Helper-review gate, plan amendments, holds and releases |
+| `pulse_cc.py` | Claude Code planning adapter (init, plan, execute preview) |
+| `pulse_plan_validator.py` | Plan and brief validation (`pulse.py validate`) |
+| `pulse_grill.py` | Pre-build interrogation (`pulse.py grill`) |
+| `pulse_code_validator.py` | Mechanical artifact checks on deposits |
+| `pulse_implementation_notes.py` | Deviation fields and implementation notes |
 | `pulse_safety.py` | Pre-build checks, artifact verification, snapshots |
-| `pulse_learnings.py` | Capture/propagate learnings (build + system) |
 | `pulse_integration_test.py` | Post-build integration tests |
+| `sentinel.py` | Optional scheduled tick runner |
+
+Launches go through `N5/lib/zo_ask.py`, the shared admission ledger; policy in `N5/prefs/operations/zo-ask-model.md`.
 
 ## Related Files
 
-- `file 'Skills/spec-writing/SKILL.md'` — Scenario extraction subroutine for Pulse planning, not a separate build workflow
+- `file 'Skills/spec-writing/SKILL.md'` — Pre-build scenario extraction skill
 - `file 'Skills/spec-writing/references/scenario-patterns.md'` — Common scenario patterns by build type
 - `file 'Skills/pulse/references/holdout-scenarios-template.md'` — Holdout scenario convention
 - `file 'Skills/pulse/references/pyramid-summary-template.md'` — Multi-resolution context files
-- `N5/learnings/SYSTEM_LEARNINGS.json` — Optional system-wide learnings file, created by the learning commands when needed
-- `Documents/System/` — Optional local system manuals and maintainer playbooks
+- `file 'Skills/pulse/references/helper-review-protocol.md'` — Helper review and plan amendments
+- `file 'N5/config/understanding_bank.json'` — Concept levels for learning-engaged builds
 
 ## Learning-Engaged Build Mode
 
@@ -795,8 +822,9 @@ When `build_mode: "learning"` in meta.json (the default):
    - Present the question in plain language
    - Offer 2-3 options with tradeoffs explained at the owner's level
    - Include a recommendation with reasoning
-   - Support multi-round Socratic dialogue if the owner wants to explore
+   - Lead with the question that sharpens the owner's own POV (the assumption doing the most work, the trade-off not yet priced, the option not yet considered), then pause for their answer; multi-round Socratic dialogue is the default, not opt-in
    - Log resolved decisions to `DECISIONS.md` in the build folder
+   - A Decision Point the owner has resolved is settled: workers and later waves do not re-ask it
 
 3. **Spawn Learning Drops** — When the owner says "I want to deep dive into X":
    - Create an L-prefix Drop brief using `references/learning-drop-template.md`
@@ -819,10 +847,14 @@ The owner can override learning mode at any scope:
 - **Per-Wave:** "Auto-spawn wave 2"
 - **Per-Build:** `build_mode: "rush"` in meta.json, or the owner says "rush mode"
 
-Rush mode reverts to Pulse v2 behavior: auto-spawn, no Decision Points, no Wave Reviews.
+Rush mode reverts to Pulse v2 behavior: auto-spawn, no Decision Points, no Wave Reviews. Rush mode is not required for the delegated-worker exemption or an explicit skip, partial answers plus go-ahead, or stop from the owner. Imperative wording or urgency alone does not imply a skip. Worker delegation alone changes neither spawn authorization nor learning-mode scheduling.
 
 ### Understanding Bank Integration
 
 - **Read at plan time:** Architect reads `N5/config/understanding_bank.json` to calibrate Learning Landscape
 - **Update at build close:** Pedagogical AAR updates concept levels based on the owner's demonstrated understanding
 - **Updated by Learning Drops:** L-prefix deposits include `understanding_update` assessments
+
+## Delegated-worker exemption
+
+Delegated-worker exemption: Pulse Drops and other delegated subthreads execute their bounded brief directly, without Socratic interviews or waiting for the owner. Inherit settled intent and constraints; inspect facts, state safe assumptions, and return material ambiguities or blockers to the parent. The parent owns any new dialogue with the owner. Do safe unblocked work and stop the blocked portion rather than guessing. This grants no new approval, external-action authority, scope, or permission to spawn. A persona switch in an interactive conversation is not delegation; an explicitly requested live learning dialogue is interactive. This clarification takes precedence over broad dialogue wording for delegated workers only.

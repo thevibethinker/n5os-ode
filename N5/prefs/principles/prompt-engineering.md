@@ -1,6 +1,6 @@
 ---
 created: 2026-01-26
-last_edited: 2026-01-26
+last_edited: 2026-12-02
 version: 1.0
 provenance: n5os-ode
 ---
@@ -218,8 +218,7 @@ Every Drop brief must have:
 ### Learnings Management
 
 - Build-local: `N5/builds/<slug>/BUILD_LESSONS.json`
-- System-wide: `N5/learnings/SYSTEM_LEARNINGS.json`
-- CLI: `pulse_learnings.py` (add, list, validate, dispute, expire-stale)
+- System-wide: retired. Lessons travel in Drop deposits (`learnings`, broadcast to later Drops) and the build's after-action review; see `Skills/pulse/SKILL.md`.
 
 ### Integration Points
 
@@ -229,8 +228,6 @@ All detectors are wired into Pulse:
 - start_build() → pre_build_safety_checks()
 - tick() → sentinel_plateau_check()
 
-# Skills/pulse/scripts/pulse_learnings.py
-- add_learning() → contradiction_detector.check_before_adding()
 ```
 
 ## Testing Checklist

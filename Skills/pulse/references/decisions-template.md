@@ -1,8 +1,8 @@
 ---
 created: 2026-02-17
-last_edited: 2026-02-17
+last_edited: 2026-12-02
 version: 1.0
-provenance: learning-engaged-builds
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Decisions Log Template

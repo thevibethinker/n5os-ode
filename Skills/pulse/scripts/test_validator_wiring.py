@@ -14,9 +14,9 @@ import shutil
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pulse_common import PATHS
+from pathlib import Path
 
-BUILDS_DIR = PATHS.BUILDS
+BUILDS_DIR = Path(__file__).resolve().parents[3] / "N5" / "builds"
 TEST_SLUG = "test-validator-wiring"
 
 
@@ -95,10 +95,8 @@ def run_tick():
     """Run pulse tick on test build."""
     print("\n[TEST] Running pulse tick...")
     result = subprocess.run(
-        ["python3", str(PATHS.SCRIPTS / "pulse.py"), "tick", TEST_SLUG],
-        capture_output=True,
-        text=True,
-        cwd=str(PATHS.WORKSPACE),
+        [sys.executable, str(Path(__file__).resolve().parent / "pulse.py"), "tick", TEST_SLUG],
+        capture_output=True, text=True, cwd=str(Path(__file__).resolve().parents[3])
     )
     print(f"STDOUT:\n{result.stdout}")
     if result.stderr:

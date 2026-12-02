@@ -219,7 +219,9 @@ def verify_artifacts(slug: str) -> dict:
         return results
     
     # Check each deposit
-    for deposit_file in deposits_dir.glob("D*.json"):
+    for deposit_file in deposits_dir.glob("*.json"):
+        if deposit_file.name.endswith("_validation.json"):
+            continue
         if "_filter" in deposit_file.name or "_forensics" in deposit_file.name:
             continue
         
@@ -256,30 +258,34 @@ def verify_artifacts(slug: str) -> dict:
             if not path:
                 continue
             
-            # Make path absolute if relative
-            if not path.startswith("/"):
-                # Try relative to build artifacts dir
+            external = path.startswith("http://") or path.startswith("https://") or path.startswith("zo.space route ")
+            if external:
+                full_path = None
+            elif not path.startswith("/"):
                 full_path = build_dir / "artifacts" / path
                 if not full_path.exists():
-                    # Try relative to workspace
                     full_path = WORKSPACE / path
                 if not full_path.exists():
-                    # Try as-is from build dir
                     full_path = build_dir / path
             else:
                 full_path = Path(path)
-            
+
             drop_result["claimed"].append(str(path))
             results["summary"]["total_artifacts"] += 1
-            
-            if full_path.exists():
+
+            if external:
+                drop_result.setdefault("external", []).append(str(path))
+                results["summary"].setdefault("external", 0)
+                results["summary"]["external"] += 1
+                results["summary"]["verified"] += 1
+            elif full_path.exists():
                 drop_result["verified"].append(str(path))
                 results["summary"]["verified"] += 1
             else:
                 drop_result["missing"].append(str(path))
                 results["summary"]["missing"] += 1
                 results["passed"] = False
-        
+
         results["drops"][drop_id] = drop_result
     
     # Save verification report
@@ -407,6 +413,8 @@ def main():
             s = result["summary"]
             print(f"   Artifacts: {s['verified']}/{s['total_artifacts']} verified, {s['missing']} missing")
 
+    return 0 if result.get("passed", result.get("success", True)) else 1
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

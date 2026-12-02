@@ -1,8 +1,8 @@
 ---
 created: 2026-01-24
-last_edited: 2026-02-21
-version: 2.0
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 2.1
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Drop Brief Template
@@ -15,24 +15,11 @@ Use this template when creating Drop briefs for Pulse builds.
 ---
 drop_id: D<stream>.<seq>
 build_slug: <slug>
-drop_type: code  # code | debug | checkpoint | research | docs | learning
 stream: <n>
 depends_on: []
-spawn_mode: auto  # Options: auto (default) = /zo/ask headless | manual = the owner pastes into new thread
+spawn_mode: auto  # Options: auto (default) = /zo/ask headless | manual = the owner pastes into a new thread
 spec_completeness: full  # full | partial | ambiguous — auto-spawn requires "full"
 thread_title: "[<slug>] D<stream>.<seq>: <Task Name>"
-quality_contract:
-  cwd: .  # workspace root
-  check_cmd: "python3 path/to/test_or_check.py"
-  required:
-    - check_cmd
-debug_contract:
-  target: path/to/file.py
-  symptom: "<what is broken>"
-  require_graph_review: true
-  require_debug_log: true
-  require_failing_test_or_probe: true
-  mode: root-cause
 ---
 
 # Drop Brief: <Task Name>
@@ -142,14 +129,6 @@ S3: <Failure mode — descriptive name>
      The Filter evaluates these individually with satisfaction scores.
      Additional holdout scenarios may exist that are not visible here. -->
 
-## Drop Contracts
-
-Use only the contract block that matches `drop_type`.
-
-- `code` Drops should define a `quality_contract` with the local repo-native check loop.
-- `debug` Drops should define a `debug_contract` with target, symptom, and required debugging evidence.
-- Legacy Drops can omit these fields, but Pulse will warn so future briefs stay explicit.
-
 ## Requirements
 
 <Detailed requirements, organized by section if complex>
@@ -228,12 +207,6 @@ Write deposit to `N5/builds/<slug>/deposits/<drop_id>.json`:
 ```
 
 If blocked, use status "blocked" and explain in notes_for_orchestrator.
-
-After the deposit exists, ring Pulse's bell immediately:
-
-```bash
-python3 Skills/pulse/scripts/pulse.py ring <slug> <drop_id>
-```
 
 **DO NOT COMMIT CODE.** The orchestrator commits at build completion.
 ```
