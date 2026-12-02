@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 import py_compile
 import argparse
+import json
 
 
 PR_PYTHON_PATHS = (
@@ -77,6 +78,12 @@ def main():
     
     # Script is at N5/scripts/, repo root is 2 levels up
     root = Path(__file__).resolve().parent.parent.parent
+    exceptions = set()
+    inventory = root / "ci" / "ownership.json"
+    if inventory.is_file():
+        for entry in json.loads(inventory.read_text())["reference_exceptions"]:
+            if entry["reason"].strip():
+                exceptions.update((source, entry["target"]) for source in entry["sources"])
     errors = []
     warnings = []
     
@@ -124,7 +131,7 @@ def main():
                 continue
             if any(ref_norm.startswith(p) for p in RUNTIME_PATH_PREFIXES):
                 continue
-            if ref_norm not in existing:
+            if ref_norm not in existing and (rel_path(md_file, root), ref) not in exceptions:
                 warnings.append(f"Missing file ref: {md_file.relative_to(root)}: {ref}")
     
     # 3. Check markdown links
@@ -151,10 +158,10 @@ def main():
             except ValueError:
                 continue
             
-            if rel not in existing:
+            if rel not in existing and (rel_path(md_file, root), url) not in exceptions:
                 warnings.append(f"Missing link target: {md_file.relative_to(root)}: {url}")
     
-    # 4. Check for PROJECT_REPO placeholder (skip self to avoid false positive)
+    # 4. Check for the repository placeholder (skip self to avoid false positive)
     placeholder_pattern = "PROJECT" + "_REPO"  # Split to avoid self-match
     placeholder_files = py_files if args.scope == "pr" else root.rglob("*.py")
     for pf in placeholder_files:
@@ -199,7 +206,7 @@ def main():
     print(f"  Markdown files: {md_count}")
     print()
     
-    return 1 if errors else 0
+    return 1 if errors or warnings else 0
 
 if __name__ == "__main__":
     sys.exit(main())

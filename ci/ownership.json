@@ -1,0 +1,2303 @@
+{
+  "owners": {
+    "core": [
+      ".github/workflows/protect-history.yml",
+      ".github/workflows/validate.yml",
+      ".gitignore",
+      "Lists/POLICY.md",
+      "Lists/README.md",
+      "N5/HARNESS_CONTRACT.md",
+      "N5/README.md",
+      "N5/SESSION_STATE_POLICY.md",
+      "N5/cognition/config.yaml",
+      "N5/cognition/n5_memory_client.py",
+      "N5/cognition/schema.sql",
+      "N5/config/commit_targets.json",
+      "N5/config/confidence_thresholds.json",
+      "N5/config/emoji-legend.json",
+      "N5/config/safety_exceptions.json",
+      "N5/data/.gitkeep",
+      "N5/learnings/.gitkeep",
+      "N5/learnings/SYSTEM_LEARNINGS.json",
+      "N5/lib/__init__.py",
+      "N5/lib/cache.py",
+      "N5/lib/close/README.md",
+      "N5/lib/close/__init__.py",
+      "N5/lib/close/aar.py",
+      "N5/lib/close/content_library.py",
+      "N5/lib/close/core.py",
+      "N5/lib/close/emoji.py",
+      "N5/lib/close/guards.py",
+      "N5/lib/close/pii.py",
+      "N5/lib/close/positions.py",
+      "N5/lib/close/templates/build-aar.md.template",
+      "N5/lib/close/templates/tier1.md.template",
+      "N5/lib/close/templates/tier3-aar.md.template",
+      "N5/lib/close/tiers.py",
+      "N5/lib/db.py",
+      "N5/lib/meeting_shapes.py",
+      "N5/lib/paths.py",
+      "N5/lib/secrets.py",
+      "N5/personas/.snapshots/.gitignore",
+      "N5/personas/.snapshots/.gitkeep",
+      "N5/personas/README.md",
+      "N5/personas/architect.md",
+      "N5/personas/builder.md",
+      "N5/personas/debugger.md",
+      "N5/personas/designer.md",
+      "N5/personas/illustrator.md",
+      "N5/personas/level-upper.md",
+      "N5/personas/operator.md",
+      "N5/personas/registry.json",
+      "N5/personas/researcher.md",
+      "N5/personas/strategist.md",
+      "N5/personas/teacher.md",
+      "N5/personas/writer.md",
+      "N5/prefs/communication/style-guide.md",
+      "N5/prefs/communication/style-guides/hedging-antipatterns.md",
+      "N5/prefs/communication/voice-primitives-system.md",
+      "N5/prefs/communication/x-voice/X_ANTI_PATTERNS.md",
+      "N5/prefs/communication/x-voice/X_TRANSFORMATION_PAIRS.md",
+      "N5/prefs/communication/x-voice/X_VOICE_FINGERPRINT.md",
+      "N5/prefs/context_manifest.yaml",
+      "N5/prefs/operations/artifact-placement.md",
+      "N5/prefs/operations/backpressure-protocol.md",
+      "N5/prefs/operations/conversation-end-v3.md",
+      "N5/prefs/operations/conversation-end-v5.md",
+      "N5/prefs/operations/conversation-initialization.md",
+      "N5/prefs/operations/debug-logging-auto-behavior.md",
+      "N5/prefs/operations/dependency-graph-review.md",
+      "N5/prefs/operations/digest-creation-protocol.md",
+      "N5/prefs/operations/file-creation-protocol.md",
+      "N5/prefs/operations/mece-worker-framework.md",
+      "N5/prefs/operations/planning_prompt.md",
+      "N5/prefs/operations/recipe-execution-guide.md",
+      "N5/prefs/operations/refactoring-protocol.md",
+      "N5/prefs/operations/scheduled-task-protocol.md",
+      "N5/prefs/operations/thread-closure-triggers.md",
+      "N5/prefs/prefs.md",
+      "N5/prefs/principles/P00.1_llm_first.yaml",
+      "N5/prefs/principles/P01_human_readable_first.yaml",
+      "N5/prefs/principles/P02_single_source_truth.yaml",
+      "N5/prefs/principles/P03_voice_integration.yaml",
+      "N5/prefs/principles/P04_ontology_weighted.yaml",
+      "N5/prefs/principles/P05_safety_determinism.yaml",
+      "N5/prefs/principles/P06_mirror_sync_hygiene.yaml",
+      "N5/prefs/principles/P07_idempotence_dryrun.yaml",
+      "N5/prefs/principles/P08_minimal_context.yaml",
+      "N5/prefs/principles/P09_copyable_blocks.yaml",
+      "N5/prefs/principles/P10_calendar_time.yaml",
+      "N5/prefs/principles/P11_failure_modes.yaml",
+      "N5/prefs/principles/P12_testing_fresh_threads.yaml",
+      "N5/prefs/principles/P13_naming_placement.yaml",
+      "N5/prefs/principles/P14_change_tracking.yaml",
+      "N5/prefs/principles/P15_complete_before_claiming.yaml",
+      "N5/prefs/principles/P16_accuracy_over_sophistication.yaml",
+      "N5/prefs/principles/P18_state_verification.yaml",
+      "N5/prefs/principles/P19_error_handling.yaml",
+      "N5/prefs/principles/P20_modular_design.yaml",
+      "N5/prefs/principles/P21_document_assumptions.yaml",
+      "N5/prefs/principles/P22_language_selection.yaml",
+      "N5/prefs/principles/P23_identify_trap_doors.yaml",
+      "N5/prefs/principles/P24_simulation_over_doing.yaml",
+      "N5/prefs/principles/P25_code_is_free.yaml",
+      "N5/prefs/principles/P26_fast_feedback_loops.yaml",
+      "N5/prefs/principles/P27_nemawashi_mode.yaml",
+      "N5/prefs/principles/P28_plans_as_code_dna.yaml",
+      "N5/prefs/principles/P29_focus_plus_parallel.yaml",
+      "N5/prefs/principles/P30_maintain_feel_for_code.yaml",
+      "N5/prefs/principles/P31_own_the_planning_process.yaml",
+      "N5/prefs/principles/P32_simple_over_easy.yaml",
+      "N5/prefs/principles/P33_old_tricks_still_work.yaml",
+      "N5/prefs/principles/P34_secrets_management.yaml",
+      "N5/prefs/principles/P35_data_format_selection.yaml",
+      "N5/prefs/principles/P36_orchestration_pattern.yaml",
+      "N5/prefs/principles/P37_refactor_pattern.yaml",
+      "N5/prefs/principles/decision_matrix.md",
+      "N5/prefs/principles/principles_index.yaml",
+      "N5/prefs/principles/prompt-engineering.md",
+      "N5/prefs/principles/prompt-lint-quick-ref.md",
+      "N5/prefs/principles/watts_principles.md",
+      "N5/prefs/protocols/task_routing_protocol.md",
+      "N5/prefs/system/file-protection.md",
+      "N5/prefs/system/folder-policy.md",
+      "N5/prefs/system/nuance-manifest.md",
+      "N5/prefs/system/persona_routing_contract.md",
+      "N5/prefs/system/rule-governance.md",
+      "N5/prefs/system/safety-rules.md",
+      "N5/prefs/workflows/architect_workflow.md",
+      "N5/prefs/workflows/debugger_workflow.md",
+      "N5/prefs/workflows/librarian_workflow.md",
+      "N5/prefs/workflows/researcher_workflow.md",
+      "N5/prefs/workflows/strategist_workflow.md",
+      "N5/prefs/workflows/teacher_workflow.md",
+      "N5/prefs/workflows/writer_workflow.md",
+      "N5/schemas/index.schema.json",
+      "N5/scripts/build_contract_check.py",
+      "N5/scripts/build_orchestrator_v2.py",
+      "N5/scripts/build_status.py",
+      "N5/scripts/close_contract_check.py",
+      "N5/scripts/content_library.py",
+      "N5/scripts/content_query.py",
+      "N5/scripts/conversation_end_router.py",
+      "N5/scripts/conversation_registry.py",
+      "N5/scripts/conversation_sync.py",
+      "N5/scripts/debug_logger.py",
+      "N5/scripts/docs_drift_check.py",
+      "N5/scripts/init_build.py",
+      "N5/scripts/meeting_config.py",
+      "N5/scripts/meeting_normalizer.py",
+      "N5/scripts/meeting_orchestrator.py",
+      "N5/scripts/meeting_registry.py",
+      "N5/scripts/n5_git_context_check.py",
+      "N5/scripts/n5_load_context.py",
+      "N5/scripts/n5_protect.py",
+      "N5/scripts/n5_safety.py",
+      "N5/scripts/persona_sync.py",
+      "N5/scripts/positions.py",
+      "N5/scripts/session_state_manager.py",
+      "N5/scripts/spawn_worker.py",
+      "N5/scripts/update_build.py",
+      "N5/scripts/validate_repo.py",
+      "N5/templates/build/BUILD_template.md",
+      "N5/templates/build/README.md",
+      "N5/templates/build/meta_schema.json",
+      "N5/templates/build/plan_template.md",
+      "N5/templates/build/status_template.md",
+      "N5/templates/build/worker_brief_template.md",
+      "N5/templates/configs/drive_locations.yaml.template",
+      "N5/templates/session_state/session_state_gold.md",
+      "N5/templates/session_state_gold.md",
+      "Personal/Inbox/README.md",
+      "Prompts/Advanced/Build Review.prompt.md",
+      "Prompts/Advanced/Spawn Worker.prompt.md",
+      "Prompts/Blocks/Reflection/R00_Emergent.prompt.md",
+      "Prompts/Blocks/Reflection/R01_Personal.prompt.md",
+      "Prompts/Blocks/Reflection/R02_Learning.prompt.md",
+      "Prompts/Blocks/Reflection/R03_Strategic.prompt.md",
+      "Prompts/Blocks/Reflection/R04_Market.prompt.md",
+      "Prompts/Blocks/Reflection/R05_Product.prompt.md",
+      "Prompts/Blocks/Reflection/R06_Synthesis.prompt.md",
+      "Prompts/Blocks/Reflection/R07_Prediction.prompt.md",
+      "Prompts/Blocks/Reflection/R08_Venture.prompt.md",
+      "Prompts/Blocks/Reflection/R09_Content.prompt.md",
+      "Prompts/Blocks/Reflection/RIX_Integration.prompt.md",
+      "Prompts/Close Conversation.prompt.md",
+      "Records/.gitkeep",
+      "Records/meetings/.gitkeep",
+      "Records/projects/.gitkeep",
+      "ci/check_history.sh",
+      "ci/check_release.py",
+      "ci/ownership.json",
+      "ci/privacy.py",
+      "scripts/content_ingest.py",
+      "scripts/frontmatter_manager.py",
+      "scripts/git_audit.py",
+      "scripts/list_utils.py",
+      "scripts/style_guide_manager.py"
+    ],
+    "docs": [
+      "AGENTS.md",
+      "CHANGELOG.md",
+      "CLAUDE.md",
+      "CODEX.md",
+      "Documents/System/Maintainer-Playbook.md",
+      "Knowledge/README.md",
+      "Knowledge/architectural/building_fundamentals.md",
+      "Knowledge/architectural/principles.md",
+      "LICENSE",
+      "POLICY.md",
+      "README.md",
+      "WORKSPACE_MAP.md",
+      "docs/ARCHITECTURE.md",
+      "docs/BUILD_ORCHESTRATOR.md",
+      "docs/BUILD_PLANNING.md",
+      "docs/CONTEXT_LOADING.md",
+      "docs/CONTRIBUTING.md",
+      "docs/CONVERSATION_END.md",
+      "docs/CONVERSATION_REGISTRY.md",
+      "docs/DEBUG_SYSTEM.md",
+      "docs/DEPENDENCIES.md",
+      "docs/FOLDER_STRUCTURE.md",
+      "docs/NUANCE_MANIFEST.md",
+      "docs/PERSONAS.md",
+      "docs/PHILOSOPHY.md",
+      "docs/PRINCIPLES.md",
+      "docs/PULSE.md",
+      "docs/ROUTING.md",
+      "docs/RULES.md",
+      "docs/SAFETY.md",
+      "docs/SANITIZATION_LOG.md",
+      "docs/SEMANTIC_MEMORY.md",
+      "docs/SITES.md",
+      "docs/content-library-quick-reference.md"
+    ],
+    "generated": [
+      ".export-metadata.yaml"
+    ],
+    "installer": [
+      "BOOTLOADER.prompt.md",
+      "PERSONALIZE.prompt.md",
+      "WALKTHROUGH.prompt.md",
+      "install.sh"
+    ],
+    "optional skill": [
+      "Skills/adapt/SKILL.md",
+      "Skills/animate/SKILL.md",
+      "Skills/arrange/SKILL.md",
+      "Skills/arrange/reference/spatial-design.md",
+      "Skills/bolder/SKILL.md",
+      "Skills/build-close/SKILL.md",
+      "Skills/build-close/scripts/close.py",
+      "Skills/close/SKILL.md",
+      "Skills/close/scripts/.gitignore",
+      "Skills/close/scripts/README.md",
+      "Skills/close/scripts/index.ts",
+      "Skills/close/scripts/package.json",
+      "Skills/close/scripts/router.py",
+      "Skills/close/scripts/tsconfig.json",
+      "Skills/close/scripts/workspace_map_drift.py",
+      "Skills/codebase-graph/SKILL.md",
+      "Skills/codebase-graph/data/.gitkeep",
+      "Skills/codebase-graph/scripts/__init__.py",
+      "Skills/codebase-graph/scripts/graph_builder.py",
+      "Skills/codebase-graph/scripts/parsers.py",
+      "Skills/codebase-graph/scripts/query.py",
+      "Skills/colorize/SKILL.md",
+      "Skills/critique/SKILL.md",
+      "Skills/debono-thinking-hats/README.md",
+      "Skills/debono-thinking-hats/SKILL.md",
+      "Skills/debono-thinking-hats/assets/INSTALL.prompt.md",
+      "Skills/debono-thinking-hats/assets/personas/black-hat-judge.md",
+      "Skills/debono-thinking-hats/assets/personas/blue-hat-facilitator.md",
+      "Skills/debono-thinking-hats/assets/personas/green-hat-creative.md",
+      "Skills/debono-thinking-hats/assets/personas/red-hat-intuition.md",
+      "Skills/debono-thinking-hats/assets/personas/white-hat-analyst.md",
+      "Skills/debono-thinking-hats/assets/personas/yellow-hat-optimist.md",
+      "Skills/debono-thinking-hats/assets/routing-contract.md",
+      "Skills/debono-thinking-hats/assets/sequences.md",
+      "Skills/debono-thinking-hats/references/debono-method.md",
+      "Skills/debono-thinking-hats/scripts/validate_install.py",
+      "Skills/delight/SKILL.md",
+      "Skills/distill/SKILL.md",
+      "Skills/drop-close/SKILL.md",
+      "Skills/drop-close/scripts/close.py",
+      "Skills/frontend-design/SKILL.md",
+      "Skills/frontend-design/reference/color-and-contrast.md",
+      "Skills/frontend-design/reference/interaction-design.md",
+      "Skills/frontend-design/reference/motion-design.md",
+      "Skills/frontend-design/reference/responsive-design.md",
+      "Skills/frontend-design/reference/spatial-design.md",
+      "Skills/frontend-design/reference/typography.md",
+      "Skills/frontend-design/reference/ux-writing.md",
+      "Skills/frontend-visual-director/SKILL.md",
+      "Skills/meeting-ingestion/SKILL.md",
+      "Skills/meeting-ingestion/config/me.yaml.template",
+      "Skills/meeting-ingestion/config/orgs.yaml.template",
+      "Skills/meeting-ingestion/references/intake-v1.schema.json",
+      "Skills/meeting-ingestion/references/manifest-v3.schema.json",
+      "Skills/meeting-ingestion/references/meeting-id-convention.md",
+      "Skills/meeting-ingestion/references/quality-gate-docs.md",
+      "Skills/meeting-ingestion/scripts/archive.py",
+      "Skills/meeting-ingestion/scripts/calendar_match.py",
+      "Skills/meeting-ingestion/scripts/classifier.py",
+      "Skills/meeting-ingestion/scripts/config_loader.py",
+      "Skills/meeting-ingestion/scripts/identity.py",
+      "Skills/meeting-ingestion/scripts/ingest.py",
+      "Skills/meeting-ingestion/scripts/intake_checker.py",
+      "Skills/meeting-ingestion/scripts/meeting_auto_process.py",
+      "Skills/meeting-ingestion/scripts/meeting_cli.py",
+      "Skills/meeting-ingestion/scripts/memory_router.py",
+      "Skills/meeting-ingestion/scripts/normalize_inbox.py",
+      "Skills/meeting-ingestion/scripts/org_classifier.py",
+      "Skills/meeting-ingestion/scripts/paths.py",
+      "Skills/meeting-ingestion/scripts/pocket_adapter.py",
+      "Skills/meeting-ingestion/scripts/process.py",
+      "Skills/meeting-ingestion/scripts/pull.py",
+      "Skills/meeting-ingestion/scripts/quality_gate.py",
+      "Skills/meeting-ingestion/scripts/router.py",
+      "Skills/meeting-ingestion/scripts/run_shapes.py",
+      "Skills/meeting-ingestion/scripts/title_normalizer.py",
+      "Skills/meeting-ingestion/scripts/validate_manifest.py",
+      "Skills/meeting-ingestion/scripts/zth_scanner.py",
+      "Skills/polish/SKILL.md",
+      "Skills/pulse-interview/SKILL.md",
+      "Skills/pulse-visual-elevation/SKILL.md",
+      "Skills/pulse-visual-elevation/scripts/run.py",
+      "Skills/pulse/SKILL.md",
+      "Skills/pulse/config/pulse_v2_config.json",
+      "Skills/pulse/drops/checkpoint-template.md",
+      "Skills/pulse/drops/tidying/cleanup.md",
+      "Skills/pulse/drops/tidying/dedup.md",
+      "Skills/pulse/drops/tidying/integration_test.md",
+      "Skills/pulse/drops/tidying/reference_check.md",
+      "Skills/pulse/drops/tidying/stub_scan.md",
+      "Skills/pulse/references/decisions-template.md",
+      "Skills/pulse/references/delegate-only-mode.md",
+      "Skills/pulse/references/drop-brief-template.md",
+      "Skills/pulse/references/escalation-protocol.md",
+      "Skills/pulse/references/filter-criteria.md",
+      "Skills/pulse/references/holdout-scenarios-template.md",
+      "Skills/pulse/references/interview-protocol.md",
+      "Skills/pulse/references/learning-drop-template.md",
+      "Skills/pulse/references/pyramid-summary-template.md",
+      "Skills/pulse/scripts/process_learning_review.py",
+      "Skills/pulse/scripts/pulse.py",
+      "Skills/pulse/scripts/pulse_agent_mail_adapter.py",
+      "Skills/pulse/scripts/pulse_baml_adapter.py",
+      "Skills/pulse/scripts/pulse_cc.py",
+      "Skills/pulse/scripts/pulse_code_validator.py",
+      "Skills/pulse/scripts/pulse_common.py",
+      "Skills/pulse/scripts/pulse_dashboard_sync.py",
+      "Skills/pulse/scripts/pulse_file_routing.py",
+      "Skills/pulse/scripts/pulse_grill.py",
+      "Skills/pulse/scripts/pulse_humanlayer_adapter.py",
+      "Skills/pulse/scripts/pulse_implementation_notes.py",
+      "Skills/pulse/scripts/pulse_integration_test.py",
+      "Skills/pulse/scripts/pulse_learnings.py",
+      "Skills/pulse/scripts/pulse_llm_filter.py",
+      "Skills/pulse/scripts/pulse_plan_validator.py",
+      "Skills/pulse/scripts/pulse_safety.py",
+      "Skills/pulse/scripts/pulse_upstream_bootstrap.py",
+      "Skills/pulse/scripts/sentinel.py",
+      "Skills/pulse/scripts/skill_evolution.py",
+      "Skills/pulse/scripts/skill_extractor.py",
+      "Skills/pulse/scripts/skill_usage.py",
+      "Skills/pulse/scripts/triage_learnings.py",
+      "Skills/recommend-skill-chain/SKILL.md",
+      "Skills/recommend-skill-chain/scripts/load_catalog.py",
+      "Skills/recommend-skill-chain/scripts/recommend.py",
+      "Skills/remotion/SKILL.md",
+      "Skills/remotion/references/3d.md",
+      "Skills/remotion/references/animations.md",
+      "Skills/remotion/references/assets.md",
+      "Skills/remotion/references/assets/charts/bar-chart.tsx",
+      "Skills/remotion/references/assets/text-animations-typewriter.tsx",
+      "Skills/remotion/references/assets/text-animations-word-highlight.tsx",
+      "Skills/remotion/references/audio.md",
+      "Skills/remotion/references/calculate-metadata.md",
+      "Skills/remotion/references/can-decode.md",
+      "Skills/remotion/references/charts.md",
+      "Skills/remotion/references/compositions.md",
+      "Skills/remotion/references/display-captions.md",
+      "Skills/remotion/references/extract-frames.md",
+      "Skills/remotion/references/fonts.md",
+      "Skills/remotion/references/get-audio-duration.md",
+      "Skills/remotion/references/get-video-dimensions.md",
+      "Skills/remotion/references/get-video-duration.md",
+      "Skills/remotion/references/gifs.md",
+      "Skills/remotion/references/images.md",
+      "Skills/remotion/references/import-srt-captions.md",
+      "Skills/remotion/references/lottie.md",
+      "Skills/remotion/references/maps.md",
+      "Skills/remotion/references/measuring-dom-nodes.md",
+      "Skills/remotion/references/measuring-text.md",
+      "Skills/remotion/references/parameters.md",
+      "Skills/remotion/references/sequencing.md",
+      "Skills/remotion/references/tailwind.md",
+      "Skills/remotion/references/text-animations.md",
+      "Skills/remotion/references/timing.md",
+      "Skills/remotion/references/transcribe-captions.md",
+      "Skills/remotion/references/transitions.md",
+      "Skills/remotion/references/trimming.md",
+      "Skills/remotion/references/videos.md",
+      "Skills/remotion/scripts/remotion_cli.py",
+      "Skills/spec-writing/SKILL.md",
+      "Skills/spec-writing/references/scenario-patterns.md",
+      "Skills/systematic-debugging/SKILL.md",
+      "Skills/systematic-debugging/references/condition-based-waiting.md",
+      "Skills/systematic-debugging/references/defense-in-depth.md",
+      "Skills/systematic-debugging/references/root-cause-tracing.md",
+      "Skills/teach-impeccable/SKILL.md",
+      "Skills/thread-close/SKILL.md",
+      "Skills/thread-close/scripts/.gitignore",
+      "Skills/thread-close/scripts/README.md",
+      "Skills/thread-close/scripts/close.py",
+      "Skills/thread-close/scripts/index.ts",
+      "Skills/thread-close/scripts/package.json",
+      "Skills/thread-close/scripts/router.py",
+      "Skills/thread-close/scripts/tsconfig.json",
+      "Skills/visual-design-review/SKILL.md",
+      "Skills/visual-design-review/scripts/snapshot.py"
+    ],
+    "test fixture": [
+      "Skills/pulse/scripts/test_deposit_bell_wiring.py",
+      "Skills/pulse/scripts/test_spawn_timeout_wiring.py",
+      "Skills/pulse/scripts/test_spend_guards.py",
+      "Skills/pulse/scripts/test_tick_recovery_wiring.py",
+      "Skills/pulse/scripts/test_validator_wiring.py",
+      "ci/test_checks.py",
+      "tests/voice_library/test_schema.py"
+    ]
+  },
+  "generic_exceptions": [],
+  "reference_exceptions": [
+    {
+      "target": ".claude/session-context.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "target": ".impeccable.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/frontend-design/SKILL.md",
+        "Skills/pulse/SKILL.md",
+        "Skills/teach-impeccable/SKILL.md"
+      ]
+    },
+    {
+      "target": ".prompt.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "/",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "Skills/debono-thinking-hats/README.md",
+        "Skills/debono-thinking-hats/SKILL.md",
+        "Skills/debono-thinking-hats/assets/INSTALL.prompt.md"
+      ]
+    },
+    {
+      "target": "/close-conversation",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "/home/workspace/N5/scripts/auto_init_conversation.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-initialization.md"
+      ]
+    },
+    {
+      "target": "/home/workspace/N5/scripts/cleanup_root.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "/home/workspace/N5/scripts/meeting_processor.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "/home/workspace/N5/scripts/script_name.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "/home/workspace/N5/scripts/validate_file_path.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "/n5-close",
+      "reason": "Claude command named by the legacy adapter; its command definition is absent.",
+      "sources": [
+        "CLAUDE.md"
+      ]
+    },
+    {
+      "target": "/teach-impeccable",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "2026-01-15-meeting-notes.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "<your builder profile doc>",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/protocols/task_routing_protocol.md"
+      ]
+    },
+    {
+      "target": "<your task-integration status doc>",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/protocols/task_routing_protocol.md"
+      ]
+    },
+    {
+      "target": "BUILD.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "docs/BUILD_ORCHESTRATOR.md"
+      ]
+    },
+    {
+      "target": "BUILD_LESSONS.json",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "N5/templates/build/BUILD_template.md"
+      ]
+    },
+    {
+      "target": "C1.3-auth.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "CLOSE_OUTPUT.json",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/thread-close/SKILL.md"
+      ]
+    },
+    {
+      "target": "CLOSE_OUTPUT.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/thread-close/SKILL.md"
+      ]
+    },
+    {
+      "target": "CLOSE_TITLE.txt",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/thread-close/SKILL.md"
+      ]
+    },
+    {
+      "target": "D1.1-schema.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "D1.1_holdouts.yaml",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/references/holdout-scenarios-template.md"
+      ]
+    },
+    {
+      "target": "D1.2-api.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "D2.1-frontend.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "DECISIONS.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/build-close/SKILL.md",
+        "Skills/pulse/SKILL.md",
+        "Skills/pulse/references/decisions-template.md"
+      ]
+    },
+    {
+      "target": "Documents/N5.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md",
+        "N5/prefs/operations/file-creation-protocol.md",
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "Documents/System/Build-Orchestrator-System.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/scripts/docs_drift_check.py"
+      ]
+    },
+    {
+      "target": "Documents/System/Live-System-Git-Spec.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v5.md"
+      ]
+    },
+    {
+      "target": "Documents/System/Sites-System.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "Documents/analysis_report.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "Documents/quarterly_review.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "Documents/report.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md",
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Framework-X.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v5.md"
+      ]
+    },
+    {
+      "target": "HEARTBEAT.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "POLICY.md"
+      ]
+    },
+    {
+      "target": "IDENTITY.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "POLICY.md"
+      ]
+    },
+    {
+      "target": "IMPLEMENTATION_NOTES.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "INTEGRATION_TESTS.json",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/drops/tidying/integration_test.md"
+      ]
+    },
+    {
+      "target": "Knowledge/POLICY.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/system/folder-policy.md"
+      ]
+    },
+    {
+      "target": "Knowledge/architectural/architectural_principles.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Knowledge/architectural/planning_prompt.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/refactoring-protocol.md"
+      ]
+    },
+    {
+      "target": "Knowledge/architectural/principles/core.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Knowledge/architectural/principles/quality.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Knowledge/architectural/principles/safety.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Knowledge/concepts/topic.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "Knowledge/content-library/personal/psychographic-portrait.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/context_manifest.yaml"
+      ]
+    },
+    {
+      "target": "Knowledge/engineering/database-design.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Knowledge/README.md"
+      ]
+    },
+    {
+      "target": "Knowledge/learning-log.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/config/commit_targets.json"
+      ]
+    },
+    {
+      "target": "Knowledge/market-intel/ai-productivity-landscape.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Prompts/Blocks/Reflection/R04_Market.prompt.md"
+      ]
+    },
+    {
+      "target": "Knowledge/positions.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/config/commit_targets.json",
+        "N5/scripts/positions.py"
+      ]
+    },
+    {
+      "target": "Knowledge/saved-from-web/article-12345.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Knowledge/README.md"
+      ]
+    },
+    {
+      "target": "Knowledge/technical/my-notes.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Knowledge/README.md"
+      ]
+    },
+    {
+      "target": "Knowledge/topic/new_concept.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "Lists/follow-ups.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Lists/README.md"
+      ]
+    },
+    {
+      "target": "Lists/ideas.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Lists/README.md"
+      ]
+    },
+    {
+      "target": "Lists/project_tasks.jsonl",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "Lists/reading.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Lists/README.md"
+      ]
+    },
+    {
+      "target": "Lists/someday.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Lists/README.md"
+      ]
+    },
+    {
+      "target": "Lists/tools.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Lists/README.md"
+      ]
+    },
+    {
+      "target": "N5/[location]/[pattern]-{today}.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/builds/my-build/deposits/D1.2.json",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "N5/builds/my-build/drops/D1.2-voice-sensitive-task.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Skills/pulse/SKILL.md"
+      ]
+    },
+    {
+      "target": "N5/builds/test-validator-wiring/artifacts/test.py",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "N5/learnings/SYSTEM_LEARNINGS.json"
+      ]
+    },
+    {
+      "target": "N5/builds/vibe-arg/CORE_ELEMENTS_LOCKDOWN.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/builds/vibe-arg/PLAN.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/builds/{project}/DESIGN.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ]
+    },
+    {
+      "target": "N5/builds/{project}/PLAN.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ]
+    },
+    {
+      "target": "N5/builds/{project}/STATUS.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ]
+    },
+    {
+      "target": "N5/builds/{slug}/deposits/{drop_id}.json",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/scripts/pulse.py"
+      ]
+    },
+    {
+      "target": "N5/builds/{slug}/drops/{brief_path.name}",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/scripts/pulse.py"
+      ]
+    },
+    {
+      "target": "N5/cognition/brain.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/cognition/n5_memory_client.py",
+        "docs/SEMANTIC_MEMORY.md"
+      ]
+    },
+    {
+      "target": "N5/cognition/skill_usage.jsonl",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "Skills/pulse/scripts/skill_evolution.py",
+        "Skills/pulse/scripts/skill_usage.py"
+      ]
+    },
+    {
+      "target": "N5/commands/[digest-name].md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/commands/conversation-end.md",
+      "reason": "Legacy command document is absent at the named path.",
+      "sources": [
+        "N5/prefs/operations/thread-closure-triggers.md"
+      ]
+    },
+    {
+      "target": "N5/commands/meeting-prep-digest.md",
+      "reason": "Legacy command document is absent at the named path.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/commands/thread-export.md",
+      "reason": "Legacy command document is absent at the named path.",
+      "sources": [
+        "N5/prefs/operations/thread-closure-triggers.md"
+      ]
+    },
+    {
+      "target": "N5/config/backpressure_rules.yaml",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/config/commands.jsonl",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md",
+        "Skills/codebase-graph/scripts/parsers.py",
+        "Skills/codebase-graph/scripts/query.py"
+      ]
+    },
+    {
+      "target": "N5/config/drive_locations.yaml",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md",
+        "Skills/meeting-ingestion/scripts/intake_checker.py",
+        "Skills/meeting-ingestion/scripts/pull.py",
+        "install.sh"
+      ]
+    },
+    {
+      "target": "N5/config/meeting-processing-blocks.json",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "N5/config/pulse_control.json",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "Skills/pulse/scripts/sentinel.py"
+      ]
+    },
+    {
+      "target": "N5/config/quality-harness.yaml",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "Skills/meeting-ingestion/references/quality-gate-docs.md"
+      ]
+    },
+    {
+      "target": "N5/config/understanding_bank.json",
+      "reason": "Legacy consumer names installation configuration absent at this path.",
+      "sources": [
+        "N5/templates/build/plan_template.md",
+        "Skills/build-close/SKILL.md",
+        "Skills/pulse/SKILL.md",
+        "Skills/pulse/config/pulse_v2_config.json",
+        "Skills/pulse/references/interview-protocol.md",
+        "Skills/pulse/references/learning-drop-template.md"
+      ]
+    },
+    {
+      "target": "N5/data/content_library.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/scripts/content_library.py",
+        "N5/scripts/content_query.py",
+        "docs/content-library-quick-reference.md",
+        "scripts/content_ingest.py"
+      ]
+    },
+    {
+      "target": "N5/data/conversations.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/prefs/operations/conversation-initialization.md",
+        "N5/scripts/conversation_registry.py",
+        "N5/scripts/conversation_sync.py",
+        "N5/scripts/session_state_manager.py",
+        "docs/CONVERSATION_REGISTRY.md"
+      ]
+    },
+    {
+      "target": "N5/data/drive_import_log.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "N5/data/executables.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md",
+        "N5/prefs/operations/thread-closure-triggers.md"
+      ]
+    },
+    {
+      "target": "N5/data/meeting_registry.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/scripts/meeting_config.py",
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "N5/data/positions.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "N5/data/reflection_edges.jsonl",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/data/voice_library.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/prefs/communication/voice-primitives-system.md"
+      ]
+    },
+    {
+      "target": "N5/digests/daily-meeting-prep-YYYY-MM-DD.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/knowledge/digests/YYYY-MM-DD.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/prefs/operations/orchestrator-protocol.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/prefs/operations/scheduling.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/prefs/system/git-governance.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/scripts/persona_sync.py"
+      ]
+    },
+    {
+      "target": "N5/pulse/requirements_tracker.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/pulse/telemetry_manager.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/records/meetings/2025-10-12_file1.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/refactoring-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/review/meetings/hitl-queue.jsonl",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md",
+        "Skills/meeting-ingestion/references/quality-gate-docs.md"
+      ]
+    },
+    {
+      "target": "N5/schemas/auth.sql",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/[digest_name].py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/digest-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/auto_init_conversation.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/SESSION_STATE_POLICY.md",
+        "N5/prefs/operations/conversation-initialization.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/backpressure.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/backup_manager.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/build_dashboard.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/build_lesson_ledger.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/templates/build/BUILD_template.md",
+        "N5/templates/build/worker_brief_template.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/build_worker_complete.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/capability_graduation.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/cc_close_bridge.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/close/SKILL.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/cleanup_root.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/content_backfill.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/scripts/content_library.py"
+      ]
+    },
+    {
+      "target": "N5/scripts/content_ingest.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Knowledge/README.md",
+        "N5/prefs/operations/conversation-end-v5.md",
+        "N5/scripts/content_library.py"
+      ]
+    },
+    {
+      "target": "N5/scripts/conversation_end_full.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v3.md",
+        "N5/prefs/operations/conversation-end-v5.md",
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/conversation_end_quick.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v3.md",
+        "N5/prefs/operations/conversation-end-v5.md",
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/conversation_end_standard.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v3.md",
+        "N5/prefs/operations/conversation-end-v5.md",
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/conversation_pii_audit.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/lib/close/pii.py",
+        "Prompts/Close Conversation.prompt.md",
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/crm_cli.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/codebase-graph/scripts/graph_builder.py"
+      ]
+    },
+    {
+      "target": "N5/scripts/db_paths.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/codebase-graph/SKILL.md",
+        "Skills/codebase-graph/scripts/graph_builder.py"
+      ]
+    },
+    {
+      "target": "N5/scripts/extract_voice_primitives.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/communication/voice-primitives-system.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/foo.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/loop_runner.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/mece_validator.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/templates/build/plan_template.md",
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/meeting_processor.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/n5_conversation_end.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/thread-closure-triggers.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/n5_git_check.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Documents/System/Maintainer-Playbook.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/n5_secrets.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/P34_secrets_management.yaml"
+      ]
+    },
+    {
+      "target": "N5/scripts/n5_thread_export.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/SESSION_STATE_POLICY.md",
+        "N5/prefs/operations/thread-closure-triggers.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/new_tool.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md",
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/ode_sync_check.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "docs/CONTRIBUTING.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/plateau_detector.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/prompt-engineering.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/promote_site.sh",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/prompt_lint.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/prompt-lint-quick-ref.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/reflection_edges.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/research_router.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/HARNESS_CONTRACT.md",
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/retrieve_primitives.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/prefs/communication/voice-primitives-system.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/retrieve_voice_lessons.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/script_name.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/recipe-execution-guide.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/struggle_detector.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/sync_positions_to_entities.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/validate_file_path.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "N5/scripts/validate_worker_launch.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/templates/build/worker_brief_template.md"
+      ]
+    },
+    {
+      "target": "N5/services/auth/README.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "N5/services/auth/schema.sql",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "Name.prompt.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "P45_api_design_first.yaml",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "docs/PRINCIPLES.md"
+      ]
+    },
+    {
+      "target": "PLAN.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "AGENTS.md",
+        "Documents/System/Maintainer-Playbook.md",
+        "N5/prefs/workflows/architect_workflow.md",
+        "Skills/pulse/SKILL.md",
+        "docs/BUILD_ORCHESTRATOR.md",
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "Personal/Knowledge/CRM/crm.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "Personal/Knowledge/CRM/db/crm.db",
+      "reason": "Names an installation database or event stream, absent from the distribution.",
+      "sources": [
+        "N5/lib/paths.py"
+      ]
+    },
+    {
+      "target": "Personal/Learning/my-learning-profile.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "N5/prefs/workflows/teacher_workflow.md"
+      ]
+    },
+    {
+      "target": "Personal/Meetings/test.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "tests/voice_library/test_schema.py"
+      ]
+    },
+    {
+      "target": "Personal/Reflections/2026/01/2026-01-09_provider-game-plan/transcript.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
+      ]
+    },
+    {
+      "target": "Prompts/drive_meeting_ingestion.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/debug-logging-auto-behavior.md",
+        "docs/DEBUG_SYSTEM.md"
+      ]
+    },
+    {
+      "target": "Records/sample-walkthrough-transcript.md",
+      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
+      "sources": [
+        "WALKTHROUGH.prompt.md"
+      ]
+    },
+    {
+      "target": "SESSION_STATE.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "AGENTS.md",
+        "BOOTLOADER.prompt.md",
+        "CLAUDE.md",
+        "Knowledge/architectural/building_fundamentals.md",
+        "N5/SESSION_STATE_POLICY.md",
+        "N5/prefs/operations/conversation-initialization.md",
+        "N5/prefs/workflows/librarian_workflow.md",
+        "POLICY.md",
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "SOUL.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "POLICY.md",
+        "WORKSPACE_MAP.md"
+      ]
+    },
+    {
+      "target": "STATUS.md",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Documents/System/Maintainer-Playbook.md",
+        "Knowledge/architectural/building_fundamentals.md",
+        "docs/BUILD_ORCHESTRATOR.md"
+      ]
+    },
+    {
+      "target": "Sites/build-tracker/data/builds.json",
+      "reason": "Names a separate site or integration outside the distribution.",
+      "sources": [
+        "Skills/pulse/scripts/pulse_dashboard_sync.py"
+      ]
+    },
+    {
+      "target": "Sites/calendar-v2/src/db/migrations/001_initial.sql",
+      "reason": "Names a separate site or integration outside the distribution.",
+      "sources": [
+        "docs/BUILD_ORCHESTRATOR.md"
+      ]
+    },
+    {
+      "target": "Sites/calendar-v2/src/db/schema.ts",
+      "reason": "Names a separate site or integration outside the distribution.",
+      "sources": [
+        "docs/BUILD_ORCHESTRATOR.md"
+      ]
+    },
+    {
+      "target": "Sites/mysite/package.json",
+      "reason": "Names a separate site or integration outside the distribution.",
+      "sources": [
+        "Skills/pulse/scripts/pulse_integration_test.py"
+      ]
+    },
+    {
+      "target": "Skills/debono-thinking-hats/assets/validate_install.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/debono-thinking-hats/README.md",
+        "Skills/debono-thinking-hats/SKILL.md"
+      ]
+    },
+    {
+      "target": "Skills/meeting-ingestion/scripts/hitl.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "TOOLS.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "POLICY.md"
+      ]
+    },
+    {
+      "target": "USER.md",
+      "reason": "Host or user-managed document referenced by the historical workflow.",
+      "sources": [
+        "POLICY.md"
+      ]
+    },
+    {
+      "target": "WORKER_XXX_completion.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "WORKER_XXX_status.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "YYYY-MM-DD-description.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "agent_conflict_gate.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "target": "akiflow_push.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "analyze_data.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "auth/middleware.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "auto_init_conversation.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-initialization.md"
+      ]
+    },
+    {
+      "target": "backpressure.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "backpressure.yaml",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "chain.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/recommend-skill-chain/SKILL.md"
+      ]
+    },
+    {
+      "target": "config/settings.yaml",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "contradiction_detector.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/watts_principles.md"
+      ]
+    },
+    {
+      "target": "conversation_end_quick.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v3.md",
+        "N5/prefs/operations/conversation-end-v5.md"
+      ]
+    },
+    {
+      "target": "docs/plan.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "scripts/frontmatter_manager.py"
+      ]
+    },
+    {
+      "target": "impossibility_audit.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/watts_principles.md"
+      ]
+    },
+    {
+      "target": "kebab-case.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "lowercase-with-hyphens.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "manifest.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Personal/Inbox/README.md",
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "manifest_converter.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "mece_validator.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/backpressure-protocol.md"
+      ]
+    },
+    {
+      "target": "meeting_cli.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "meta.json",
+      "reason": "Names an individual build artifact outside the distribution.",
+      "sources": [
+        "Documents/System/Maintainer-Playbook.md",
+        "N5/prefs/workflows/architect_workflow.md",
+        "Skills/pulse-interview/SKILL.md",
+        "Skills/pulse/SKILL.md",
+        "Skills/pulse/references/delegate-only-mode.md",
+        "Skills/pulse/references/drop-brief-template.md",
+        "Skills/pulse/references/interview-protocol.md",
+        "docs/BUILD_ORCHESTRATOR.md"
+      ]
+    },
+    {
+      "target": "my-document.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "n5_user_services.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "docs/SANITIZATION_LOG.md"
+      ]
+    },
+    {
+      "target": "overview.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/pulse/references/pyramid-summary-template.md"
+      ]
+    },
+    {
+      "target": "package-lock.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/remotion/references/maps.md",
+        "Skills/remotion/references/parameters.md"
+      ]
+    },
+    {
+      "target": "path/to/PLAN.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "path/to/another/file",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "path/to/artifact1.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Close Conversation.prompt.md"
+      ]
+    },
+    {
+      "target": "path/to/artifact2.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Close Conversation.prompt.md"
+      ]
+    },
+    {
+      "target": "path/to/auth.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/code.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "docs/CONVERSATION_END.md"
+      ]
+    },
+    {
+      "target": "path/to/config.yaml",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/existing.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/existing/implementation.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/file",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/communication/style-guide.md"
+      ]
+    },
+    {
+      "target": "path/to/file.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/prefs/operations/conversation-end-v3.md",
+        "N5/prefs/operations/conversation-end-v5.md",
+        "N5/templates/build/plan_template.md",
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "path/to/new.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/other.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/templates/build/plan_template.md"
+      ]
+    },
+    {
+      "target": "path/to/relevant/file",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Prompts/Advanced/Spawn Worker.prompt.md"
+      ]
+    },
+    {
+      "target": "path/to/routes.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/schema.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "path/to/similar.py",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "Skills/pulse/references/drop-brief-template.md"
+      ]
+    },
+    {
+      "target": "plan.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "planning_notes.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "plateau_detector.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/watts_principles.md"
+      ]
+    },
+    {
+      "target": "pnpm-lock.yaml",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/remotion/references/maps.md",
+        "Skills/remotion/references/parameters.md"
+      ]
+    },
+    {
+      "target": "prefs/context_manifest.yaml",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "prefs/prefs.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/FOLDER_STRUCTURE.md"
+      ]
+    },
+    {
+      "target": "promote_site.sh",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "docs/SITES.md"
+      ]
+    },
+    {
+      "target": "prompt_lint.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/principles/prompt-lint-quick-ref.md",
+        "N5/prefs/principles/watts_principles.md"
+      ]
+    },
+    {
+      "target": "pulse_control.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "Skills/pulse/references/filter-criteria.md"
+      ]
+    },
+    {
+      "target": "references/bisection-debugging.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "references/defense-in-depth.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "references/root-cause-tracing.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "sandbox_enforcer.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md",
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "script.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md",
+        "Skills/spec-writing/references/scenario-patterns.md"
+      ]
+    },
+    {
+      "target": "scripts/a.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/dedup.md",
+        "Skills/pulse/drops/tidying/integration_test.md"
+      ]
+    },
+    {
+      "target": "scripts/api.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/cleanup.md",
+        "Skills/pulse/drops/tidying/stub_scan.md"
+      ]
+    },
+    {
+      "target": "scripts/b.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/dedup.md",
+        "Skills/pulse/drops/tidying/integration_test.md"
+      ]
+    },
+    {
+      "target": "scripts/close.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/lib/close/core.py"
+      ]
+    },
+    {
+      "target": "scripts/config.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/cleanup.md"
+      ]
+    },
+    {
+      "target": "scripts/handlers.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/stub_scan.md"
+      ]
+    },
+    {
+      "target": "scripts/helpers.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/dedup.md"
+      ]
+    },
+    {
+      "target": "scripts/init_build.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "target": "scripts/main.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/cleanup.md",
+        "Skills/pulse/drops/tidying/integration_test.md",
+        "Skills/pulse/drops/tidying/reference_check.md",
+        "Skills/pulse/drops/tidying/stub_scan.md"
+      ]
+    },
+    {
+      "target": "scripts/shared/validators.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/dedup.md"
+      ]
+    },
+    {
+      "target": "scripts/utils.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Skills/pulse/drops/tidying/cleanup.md",
+        "Skills/pulse/drops/tidying/dedup.md"
+      ]
+    },
+    {
+      "target": "scripts/validate_repo.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "CHANGELOG.md",
+        "N5/scripts/validate_repo.py"
+      ]
+    },
+    {
+      "target": "search_results.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "snake_case.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ]
+    },
+    {
+      "target": "spawn_worker_v2.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "spawn_workers.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "Prompts/Advanced/Build Review.prompt.md"
+      ]
+    },
+    {
+      "target": "src/Composition.tsx",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/remotion/SKILL.md"
+      ]
+    },
+    {
+      "target": "src/Root.tsx",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/remotion/references/compositions.md"
+      ]
+    },
+    {
+      "target": "temp_output.txt",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "N5/prefs/operations/artifact-placement.md"
+      ]
+    },
+    {
+      "target": "templates/build/README.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "templates/build/plan_template.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "templates/build/status_template.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "docs/BUILD_PLANNING.md"
+      ]
+    },
+    {
+      "target": "transcript.md",
+      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
+      "sources": [
+        "Skills/meeting-ingestion/SKILL.md"
+      ]
+    },
+    {
+      "target": "validate_file_path.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "N5/prefs/operations/file-creation-protocol.md"
+      ]
+    },
+    {
+      "target": "workspace_audit.py",
+      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
+      "sources": [
+        "POLICY.md"
+      ]
+    },
+    {
+      "target": "zosite.json",
+      "reason": "Named workflow input or output is absent at this path in the baseline release.",
+      "sources": [
+        "docs/SITES.md"
+      ]
+    },
+    {
+      "target": "{completion_file.relative_to(WORKSPACE)}",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/update_build.py"
+      ]
+    },
+    {
+      "target": "{f}",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/build_orchestrator_v2.py"
+      ]
+    },
+    {
+      "target": "{slug}.md",
+      "reason": "Template operand supplied when the documented workflow is used.",
+      "sources": [
+        "N5/scripts/persona_sync.py"
+      ]
+    }
+  ]
+}
