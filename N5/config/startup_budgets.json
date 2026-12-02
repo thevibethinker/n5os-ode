@@ -1,0 +1,43 @@
+{
+  "version": 3,
+  "provenance": "n5os-ode foundation port 2026-12",
+  "word_limits": {
+    "AGENTS.md": 550,
+    "CODEX.md": 450,
+    "CLAUDE.md": 450,
+    "SOUL.md": 450,
+    "N5/prefs/system/boot-kernel.md": 300,
+    "N5/HARNESS_CONTRACT.md": 500,
+    "WORKSPACE_MAP.md": 850
+  },
+  "required_pointers": {
+    "AGENTS.md": [
+      "N5/prefs/system/boot-kernel.md",
+      "N5/prefs/communication/technical-communication-contract.md",
+      "build_contract_check.py",
+      "close_contract_check.py"
+    ],
+    "CODEX.md": [
+      "AGENTS.md",
+      "N5/prefs/communication/technical-communication-contract.md",
+      "Skills/frontend-design/SKILL.md"
+    ],
+    "CLAUDE.md": [
+      "@AGENTS.md",
+      "N5/prefs/communication/technical-communication-contract.md"
+    ],
+    "N5/prefs/system/boot-kernel.md": [
+      "N5/prefs/rule-details/ingress.md",
+      "N5/SESSION_STATE_POLICY.md"
+    ]
+  },
+  "budget_policy": "Explicit reviewed thresholds; no automatic rebasing. Persona limits are prompt-body words; rule limits include condition and instruction. Similar-wording candidates are advisory lexical overlap, not semantic verdicts.",
+  "reference_context": {
+    "AGENTS.md": {
+      "PLAN.md": {
+        "kind": "template",
+        "reason": "Required filename inside each N5/builds/<slug>/, not a root document."
+      }
+    }
+  }
+}

@@ -1,10 +1,9 @@
 ---
 created: 2026-05-25
-last_edited: 2026-05-25
-version: 1.0
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 1.2
+provenance: n5os-ode foundation port 2026-12
 ---
-
 # Rule Governance
 
 The rules engine should preserve routing and safety without becoming the workspace manual.
@@ -41,7 +40,7 @@ Examples:
 - One `specialist routing` router can cover persona selection, Designer/Illustrator handoff, and Maintainer playbook invocation.
 - One `build and debugging` router can cover Pulse, systematic debugging, graph review, and repeated-failure escalation.
 - One `external action` router can cover calendar writes, outbound messages, publishing, scheduled agents, and service registration.
-- One `inbound message` router can cover Telegram capture, meeting-task review replies, system notification relays, and decommissioned channels.
+- One `inbound message` router can cover channel capture, review-digest replies, system notification relays, and decommissioned channels.
 
 ## Target Shape
 
@@ -63,7 +62,7 @@ Before deleting or merging a router rule, test the user-facing scenario it prote
 
 Representative scenarios:
 
-- inbound Telegram capture or meeting-task-review replies;
+- inbound channel capture or review-digest replies;
 - calendar writes and availability checks;
 - Pulse/build/drop work;
 - repeated debugging failures;
@@ -71,3 +70,10 @@ Representative scenarios:
 - research artifact creation;
 - saved article ingestion;
 - public-facing writing that mentions the owner.
+
+
+## Startup maintenance
+
+After changing boot documents, run `python3 N5/scripts/startup_coherence_check.py` and the boot regression tests in `tests/`. The guard is read-only; no automation is required. Reviewed word ceilings live in `N5/config/startup_budgets.json`. The guard detects growth, missing literal policy references and duplicate paragraphs of at least 40 words. Raising a ceiling requires reviewing what instruction needs the space; do not raise it merely to silence a failure.
+
+Keep live rules as guardrails or precise triggers. Preserve removed procedural detail in the applicable policy before shortening a rule, retain conditions/IDs unless explicitly redesigning discovery, and verify readback after installation. Word counts are maintenance signals, not measurements of token usage, latency or billing. Static checks do not establish semantic consistency; review representative scenarios and current privacy/authorization boundaries after every material change.

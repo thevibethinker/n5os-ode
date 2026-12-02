@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIRS = {"Documents", "N5", "Skills", "Personal", "Prompts", "Knowledge", "Records",
         "Lists", "docs", "scripts"}
 PLUMBING = {"scripts/ode_install.py", "scripts/ode_zo_adapter.py"}
-ROOT_FILES = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md",
+ROOT_FILES = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md", "SOUL.md",
               "BOOTLOADER.prompt.md", "PERSONALIZE.prompt.md", "WALKTHROUGH.prompt.md",
               "README.md", "CHANGELOG.md", "LICENSE", ".gitignore"}
 

@@ -1,69 +1,59 @@
 ---
 created: 2026-03-17
-last_edited: 2026-05-17
-version: 1.1
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 2.0
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Root Workspace Policy
 
+Only the folders and files below belong at the workspace root. Anything else is misplaced. A more specific local `POLICY.md` governs inside its own folder.
+
 ## Allowed Top-Level Directories
 
-Only these directories belong at workspace root. Anything else is misplaced.
+| Directory | Purpose | Install profile |
+|-----------|---------|-----------------|
+| `Documents/` | Documents, drafts, deliverables and system references | all |
+| `Integrations/` | Integration-specific code, adapters and service glue | all |
+| `Knowledge/` | Curated knowledge artifacts | all |
+| `Lists/` | Managed list-style databases and list policies | all |
+| `N5/` | N5OS scripts, configs, data, builds and system docs | all |
+| `Projects/` | Project folders that are not sites, skills, research or builds | all |
+| `Prompts/` | Reusable prompt artifacts and prompt contracts | all |
+| `Records/` | Processed records (meetings, projects) | all |
+| `Research/` | Research artifacts and investigations | all |
+| `Scratch/` | Ephemeral scratch work | all |
+| `Services/` | Managed service notes and service-local material | all |
+| `Sites/` | Canonical website and web app projects | all |
+| `Skills/` | Reusable workflows and local integrations | all |
+| `Trash/` | Items removed but kept for recovery | all |
+| `Personal/` | The owner's personal files and records | personal only |
 
-| Directory | Purpose |
-|-----------|---------|
-| `Articles/` | Saved web articles |
-| `Assets/` | Shared media assets |
-| `Build Exports/` | Exportable build packages (n5os-ode) |
-| `Databases/` | Structured datasets (DuckDB, SQLite) |
-| `Documents/` | Documents, drafts, deliverables |
-| `Images/` | Generated/stored images |
-| `Integrations/` | External service integrations |
-| `Knowledge/` | Curated knowledge artifacts |
-| `Lists/` | Managed list databases |
-| `N5/` | N5OS system (scripts, config, data, builds) |
-| `Personal/` | Personal files, health, CRM, meetings |
-| `Projects/` | Standalone project workspaces |
-| `Prompts/` | Recipe/prompt definitions |
-| `Research/` | Research artifacts and investigations |
-| `Scratch/` | Ephemeral scratch work (auto-cleaned) |
-| `Services/` | Managed service notes and service-local material |
-| `Sites/` | Production websites |
-| `Skills/` | Deployed skill definitions |
-| `Trash/` | Deleted items |
-| `Zo/` | Zo identity and journal |
+A company install has no `Personal/` folder. Company material lives under `Documents/`, `Projects/` and `Records/`, and every member who can use the machine can read it.
 
 ## Allowed Top-Level Files
 
 | File | Purpose |
 |------|---------|
-| `AGENTS.md` | Workspace-level agent memory |
-| `CLAUDE.md` | Claude Code integration config |
-| `CODEX.md` | Codex integration config |
-| `HEARTBEAT.md` | Workspace heartbeat/status anchor |
-| `IDENTITY.md` | Workspace identity anchor |
-| `LICENSE` | Repository license |
+| `AGENTS.md` | Shared workspace constitution |
+| `CLAUDE.md` | Claude Code adapter |
+| `CODEX.md` | Codex adapter |
 | `POLICY.md` | This file |
-| `README.md` | Repository readme |
-| `SESSION_STATE.md` | Active session tracking |
-| `SOUL.md` | Zo personality/identity anchor |
-| `TOOLS.md` | Workspace tool index |
-| `USER.md` | User profile anchor |
 | `WORKSPACE_MAP.md` | Fast navigation index |
+| `SOUL.md` | Workspace identity and tone, filled in during personalization |
+| `README.md` | Repository readme |
+| `LICENSE` | Repository license |
 | `.n5protected` | Protection marker |
 | `.gitignore` | Git ignore rules |
-| `.gitmodules` | Git submodule config |
 
 ## Rules
 
-1. **No loose files at root.** Scripts → `N5/scripts/`. Data → appropriate domain folder. Personal docs → `Personal/Documents/`.
+1. **No loose files at root.** Scripts → `N5/scripts/`. Data → the matching domain folder. Documents → `Documents/`.
 2. **No new top-level directories** without explicit permission from the owner.
-3. **No temp/working files at root.** Use `Scratch/` for ephemeral work.
-4. **Conversation artifacts stay in conversation workspaces** (`/home/.z/workspaces/`), not at root.
-5. **Resumes and candidate files** → `Personal/` or project-specific folders, never root.
-6. **Meeting block files** (B##_*.md) → meeting processing pipeline, never root.
+3. **No temp/working files at root.** Use `Scratch/` or the conversation workspace for ephemeral work.
+4. **Conversation artifacts stay in conversation workspaces**, not at root.
+5. **Before creating anything at the root,** list the root (`ls -la`) and check this table.
 
 ## Enforcement
 
-The `workspace_audit.py` script runs periodically to detect violations and report them.
+No automatic audit ships with Ode. Placement is checked by the session that creates the file and during maintainer cleanup (`Documents/System/Maintainer-Playbook.md`).

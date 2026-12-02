@@ -1,24 +1,31 @@
 ---
 created: 2026-04-27
-last_edited: 2026-05-15
-version: 1.3
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 2.0
+provenance: n5os-ode foundation port 2026-12
 ---
 # Workspace Map
 
-Fast navigation index for `/home/workspace`. Use this file first, then load only the specific docs needed for the current lane.
+Navigation for `/home/workspace`. Load only guidance needed for the current task. Every path below ships with Ode; the release checks fail if one goes missing.
 
 ## Operating Docs
 
 | Need | Start Here |
 |---|---|
+| Minimal startup / ingress check | `N5/prefs/system/boot-kernel.md` |
+| Deterministic boot routing | `python3 N5/scripts/boot_context.py --domain <domain> --lane <explore|commit> --blast <small|medium|large>` |
 | Shared workspace contract | `AGENTS.md` |
 | Folder placement and root hygiene | `POLICY.md` |
 | Maintainer cleanup, git hygiene, ignore/protection, commit cadence | `Documents/System/Maintainer-Playbook.md` |
-| Site staging, promotion, and GitHub-per-site protocol | `Documents/System/Sites-System.md` |
+| Preservation before cleanup or deletion | `N5/prefs/system/preservation-policy.md` |
 | Cross-harness operating contract | `N5/HARNESS_CONTRACT.md` |
 | Session-state decision | `N5/SESSION_STATE_POLICY.md` |
-| Rule governance | `N5/prefs/system/rule-governance.md` |
+| Rule creation, deletion, and redistribution | `N5/prefs/system/rule-governance.md` |
+| Rule long forms | `N5/prefs/rule-details/` |
+| Persona routing | `N5/prefs/system/persona_routing_contract.md` |
+| Technical reporting | `N5/prefs/communication/technical-communication-contract.md` |
+| External actions (messages, calendars, services, publishing) | `N5/prefs/operations/external-action-routing.md` |
+| Child AI sessions and background model calls | `N5/prefs/operations/zo-ask-model.md` |
 | Claude Code adapter | `CLAUDE.md` |
 | Codex adapter | `CODEX.md` |
 | Workspace identity / tone | `SOUL.md` |
@@ -28,49 +35,41 @@ Fast navigation index for `/home/workspace`. Use this file first, then load only
 | System | Key Paths |
 |---|---|
 | Pulse builds | `N5/builds/`, `Skills/pulse/SKILL.md`, `Skills/pulse/scripts/pulse.py` |
-| Build checks | `N5/scripts/build_contract_check.py`, `N5/scripts/mece_validator.py` |
-| Close checks | `N5/scripts/close_contract_check.py`, `N5/lib/close/` |
-| Cognition / retrieval | `N5/cognition/`, `N5/scripts/n5_load_context.py` |
-| Graph / feed architecture | `N5/builds/graph-feed-architecture/`, `N5/data/signal-ledger/` |
-| Mind map / positions | `N5/data/positions.db`, `N5/scripts/positions.py`, `N5/scripts/sync_positions_to_entities.py` |
-| Meeting ingestion | `Skills/meeting-ingestion/SKILL.md`, `Personal/Meetings/` |
-| Research routing | `N5/scripts/research_router.py`, `Research/` |
+| Build checks | `N5/scripts/build_contract_check.py` |
+| Close | `Skills/close/SKILL.md`, `N5/scripts/close_contract_check.py`, `N5/lib/close/` |
+| Personas | `N5/personas/README.md`, `N5/personas/registry.json` |
+| Startup budget check | `python3 N5/scripts/startup_coherence_check.py` |
+| Cognition / retrieval (optional) | `N5/cognition/` |
+
+## Protocol Pointers
+
+Load specialized protocols only when needed.
+
+| Domain | File |
+|---|---|
+| Think-Plan-Execute | `N5/prefs/operations/planning_prompt.md` |
+| Recipe execution | `N5/prefs/operations/recipe-execution-guide.md` |
+| File creation | `N5/prefs/operations/file-creation-protocol.md` |
+| Artifact placement | `N5/prefs/operations/artifact-placement.md` |
+| File protection | `N5/prefs/system/file-protection.md` |
+| Folder policy | `N5/prefs/system/folder-policy.md` |
+| Scheduled tasks | `N5/prefs/operations/scheduled-task-protocol.md` |
+| Digest creation | `N5/prefs/operations/digest-creation-protocol.md` |
+| Thread closure triggers | `N5/prefs/operations/thread-closure-triggers.md` |
+| Backpressure | `N5/prefs/operations/backpressure-protocol.md` |
+| Refactoring | `N5/prefs/operations/refactoring-protocol.md` |
+| Debug logging | `N5/prefs/operations/debug-logging-auto-behavior.md` |
 
 ## Workspace Roots
 
-| Directory | Purpose |
-|---|---|
-| `Articles/` | Saved articles and webpage captures intended for later ingestion or reference |
-| `Assets/` | Shared static assets that are not tied to a single site or generated image batch |
-| `Build Exports/` | Exportable build packages and backups |
-| `Databases/` | Canonical data folders and local datasets |
-| `Documents/` | Documents, drafts, deliverables, and system references |
-| `Images/` | Generated, captured, and reusable image assets |
-| `Integrations/` | Integration-specific code, adapters, and service glue |
-| `Knowledge/` | Curated knowledge artifacts and content library |
-| `Lists/` | Managed list-style databases and list policies |
-| `N5/` | N5OS scripts, configs, data, builds, and system docs |
-| `Personal/` | Personal files, meetings, CRM, health, and private records |
-| `Projects/` | Project folders that are not sites, skills, research, or N5 builds |
-| `Prompts/` | Reusable prompt artifacts and prompt contracts |
-| `Research/` | Research artifacts and investigations |
-| `Scratch/` | Ephemeral workspace scratch |
-| `Skills/` | Deployed reusable workflows and local integrations |
-| `Sites/` | Canonical website and web app projects |
+See `POLICY.md` for the allowed top-level folders and files for personal and company installs.
 
 ## Common Commands
 
 ```bash
-python3 N5/scripts/n5_load_context.py --health
+python3 N5/scripts/boot_context.py --domain workspace --lane commit --blast small
 python3 N5/scripts/build_contract_check.py <slug>
-python3 Skills/pulse/scripts/pulse.py validate <slug>
-python3 Skills/pulse/scripts/pulse.py status <slug>
-python3 Skills/pulse/scripts/pulse.py finalize <slug>
 python3 N5/scripts/docs_drift_check.py --root /home/workspace
 ```
 
-## Current Notes
-
-- Use `python3 N5/scripts/docs_drift_check.py --root /home/workspace` for broad reference drift. For this map, verify listed paths and commands directly before relying on them.
-- Build-level details stay in `N5/builds/<slug>/`; this map should list stable navigation surfaces, not every finalized build.
-- `WORKSPACE_MAP.md` is hand-curated. If it is missing, restore the tracked root file first; do not recreate it from the generic starter template.
+Verify targets; restore a missing map from Git.

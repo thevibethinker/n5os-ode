@@ -1,0 +1,40 @@
+{
+  "version": "2.0",
+  "created": "2026-07-04",
+  "last_edited": "2026-12-02",
+  "provenance": "n5os-ode foundation port 2026-12",
+  "kernel": "N5/prefs/system/boot-kernel.md",
+  "routers": {
+    "navigation": ["WORKSPACE_MAP.md"],
+    "workspace": ["WORKSPACE_MAP.md", "AGENTS.md", "POLICY.md"],
+    "session_state": ["N5/SESSION_STATE_POLICY.md"],
+    "maintenance": ["Documents/System/Maintainer-Playbook.md", "N5/prefs/system/preservation-policy.md"],
+    "rules": ["N5/prefs/system/rule-governance.md"],
+    "persona": ["N5/prefs/system/persona_routing_contract.md", "N5/personas/registry.json"],
+    "research": ["N5/personas/researcher.md", "N5/prefs/workflows/researcher_workflow.md"],
+    "design": ["Skills/frontend-design/SKILL.md"],
+    "pulse": ["Skills/pulse/SKILL.md", "N5/HARNESS_CONTRACT.md"],
+    "debugging": ["Skills/systematic-debugging/SKILL.md"],
+    "zo_ask": ["N5/prefs/operations/zo-ask-model.md"],
+    "strategy": ["N5/prefs/workflows/strategist_workflow.md"],
+    "writing": ["N5/prefs/communication/technical-communication-contract.md", "N5/personas/writer.md"],
+    "scheduler": ["N5/prefs/operations/scheduled-task-protocol.md"],
+    "close": ["N5/SESSION_STATE_POLICY.md", "N5/HARNESS_CONTRACT.md", "Skills/close/SKILL.md"],
+    "drop": ["N5/SESSION_STATE_POLICY.md", "N5/HARNESS_CONTRACT.md", "Skills/close/SKILL.md"],
+    "external_action": ["N5/prefs/operations/external-action-routing.md"]
+  },
+  "domain_aliases": {
+    "frontend": ["design"],
+    "ui": ["design"],
+    "ux": ["design"],
+    "visual": ["design"],
+    "external action": ["external_action"],
+    "service": ["workspace", "external_action"],
+    "code": ["workspace", "session_state"],
+    "build": ["workspace", "session_state", "pulse"],
+    "debug": ["workspace", "session_state", "debugging"],
+    "site": ["workspace", "design"],
+    "cleanup": ["workspace", "maintenance"],
+    "communication": ["writing"]
+  }
+}

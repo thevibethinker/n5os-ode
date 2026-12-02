@@ -1,8 +1,8 @@
 ---
 created: 2026-05-12
-last_edited: 2026-05-15
-version: 1.1
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 1.2
+provenance: n5os-ode foundation port 2026-12
 ---
 
 # Maintainer Playbook
@@ -84,6 +84,8 @@ Default cadence:
 Prefer incremental commits when the change has a coherent rollback boundary. Avoid mechanical "every prompt" commits that split one logical change into noise.
 
 ## Standard Procedure
+
+Apply `N5/prefs/system/preservation-policy.md` before cleanup, moves, or deletion commits. `N5/scripts/preservation_gate.py` is the evidence gate; existing protection checks remain required. Default to retention; do not treat generated deliverables or processed documents as disposable.
 
 1. Inspect state:
    ```bash

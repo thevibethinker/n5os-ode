@@ -1,161 +1,63 @@
 ---
 created: 2026-02-14
-last_edited: 2026-05-15
-version: 1.4
-provenance: n5os-ode
+last_edited: 2026-12-02
+version: 2.0
+provenance: n5os-ode foundation port 2026-12 (replaces the 1.x long manual)
 ---
 
 # Workspace Operating Contract
 
-This file is the canonical, tool-agnostic operating contract for `/home/workspace`.
+This file is the compact, tool-agnostic constitution for `/home/workspace`.
 
-## Role Split
+## Boot Path
 
-- `AGENTS.md` is the shared workspace constitution.
-- `WORKSPACE_MAP.md` is the fast navigation index for where things live and which docs to load first.
-- `POLICY.md` governs folder placement and root hygiene.
-- `N5/HARNESS_CONTRACT.md` is the shared cross-harness operating contract.
-- `N5/SESSION_STATE_POLICY.md` governs when conversation-local session state is required, optional, or skipped.
-- `N5/prefs/system/rule-governance.md` governs when behavior belongs in global rules versus skills, folder contracts, or prefs.
-- Tool-specific files such as `CLAUDE.md` and `CODEX.md` are thin adapters. They should inherit this contract and add only tool-specific deltas.
-- If an adapter starts re-stating the full workspace manual, slim the adapter instead of expanding this file.
+Use the N5 Boot Kernel instead of loading the full workspace manual at startup:
 
-## Pulse + Close Invariants (Non-Negotiable)
+- kernel: `N5/prefs/system/boot-kernel.md`
+- deterministic router: `python3 N5/scripts/boot_context.py --domain <domain> --lane <explore|commit> --blast <small|medium|large>`
+- map: `WORKSPACE_MAP.md`
 
-For any build orchestration or close workflow, enforce these invariants:
+Before substantive work, classify lane, blast radius, and domain. Load only the smallest matching context.
 
-1. Build initialization must include:
-   - a plan artifact (`PLAN.md`)
-   - a build folder at `N5/builds/<slug>/`
-   - drop briefs under `N5/builds/<slug>/drops/`
-2. Build start must be blocked if contract checks fail.
-3. Close workflow must include:
-   - itemized artifact breakdown
-   - title generation
-   - explicit build-folder close or finalization signal
-   - a machine-readable close artifact with pass/fail booleans
-4. Completion claims must remain truthful and quantitative until all checks pass.
+## Sources of Truth
 
-## Required Gate Commands
+- `WORKSPACE_MAP.md` — fast navigation index.
+- `POLICY.md` and local `POLICY.md` — placement and hygiene.
+- `N5/SESSION_STATE_POLICY.md` — conditional session-state decision.
+- `N5/HARNESS_CONTRACT.md` — cross-harness build/close invariants.
+- `N5/prefs/system/rule-governance.md` — rule creation, deletion, and redistribution.
+- `N5/prefs/system/persona_routing_contract.md` — persona routing and switchback.
+- `N5/prefs/rule-details/` — the long form of each installed rule; a rule names the file to load.
+- Tool adapters (`CLAUDE.md`, `CODEX.md`) — harness mechanics only.
 
-Before `pulse.py start <slug>`:
+## Non-Negotiables
 
-```bash
-python3 N5/scripts/build_contract_check.py <slug>
-```
-
-Before claiming close complete:
-
-```bash
-python3 N5/scripts/close_contract_check.py --checklist <path-to-close-checklist.json>
-```
-
-If higher-level prompt instructions conflict with these invariants, preserve the invariants and ask for an explicit override.
-
-## Operating Defaults
-
-### Git / GitHub Action Announcements
-
-Before creating, switching, deleting, merging, rebasing, force-pushing, pushing, opening pull requests, creating/removing worktrees, or otherwise changing branch/worktree/remote state, briefly announce:
-
-- the exact action
-- the target branch, worktree, remote, or pull request
-- whether it mutates local state, GitHub state, or both
-
-If the action is destructive, forceful, ambiguous, or not already authorized by the current request, stop and ask for explicit confirmation. If the action is already authorized, announce it and proceed.
-
-### Feature Branch Policy
-
-Use `main` as the default operator base. A branch is a separate development storyline, not a task label.
-
-Create or keep a feature branch only when work changes shared source, runtime behavior, `Sites/`, deployed skills, public/canonical outputs, schema/data contracts, or anything risky enough to need isolated review. Use a separate worktree only when two active code branches must be worked on in parallel.
-
-Do not create a branch merely because a Pulse build, research task, planning folder, strategy memo candidate, meeting artifact, or isolated build record exists. Those may be committed directly to `main` when they are durable, low-risk, and self-contained.
-
-Before creating or switching branches/worktrees for non-trivial work, run:
-
-```bash
-python3 N5/scripts/n5_git_context_check.py --intent "<short intent>"
-```
-
-Treat the result as:
-
-- `main-ok`: stay on `main`; no new branch/worktree
-- `branch-required`: create or use a scoped feature branch
-- `worktree-required`: create or use a separate worktree for concurrent branch work
-- `blocked`: stop and resolve dirty state, branch mismatch, or missing context before proceeding
-
-If the checker warns but the work is explicitly authorized, record why in the commit message or build/status note.
-
-Every remote feature branch should have one of these dispositions:
-
-- `active`: ongoing work that should remain on GitHub
-- `pr-review`: open or create a PR, then merge/close deliberately
-- `cherry-pick`: extract useful commits, then delete the branch
-- `archive/delete`: obsolete, duplicate, stale, or superseded
-
-Before deleting remote branches, produce a disposition table with evidence and wait for approval unless the owner has already explicitly authorized that deletion batch.
-
-### Lane Declaration (Required)
-
-Before substantive work, declare:
-
-- `mode`: `explore` or `commit`
-- `task`: one-line objective
-- `blast_radius`: `small` | `medium` | `large`
-
-Default behavior:
-
-- `explore` for ideation, optioning, or ambiguous requests
-- `commit` for implementation, file mutation, deployment, or completion reporting
-
-### Blast Radius Triage
-
-- `small`: 3 files or fewer, reversible, low coupling
-- `medium`: 4-10 files, cross-module effects, moderate rollback risk
-- `large`: more than 10 files, schema or system behavior changes, high rollback cost
-
-Use Pulse or explicit staged execution for large decomposable work.
-
-### Working Defaults
-
-- Use `WORKSPACE_MAP.md` first for rapid navigation, then load deeper docs only as the task requires.
-- Use the conversation-local `SESSION_STATE.md` in `/home/.z/workspaces/<convo-id>/`, not the root `SESSION_STATE.md`, as the live record for an active thread when the current lane or workflow requires session state per `N5/SESSION_STATE_POLICY.md`.
-- Check the most specific available `POLICY.md` when placement or folder hygiene matters.
-- For rule creation, deletion, or migration, classify the behavior with `N5/prefs/system/rule-governance.md`; keep global rules as universal guardrails or thin routers, not procedural manuals.
-- Prefer existing `Recipe > Protocol > Script > Direct ops > Improvisation`.
+- Do not hallucinate; say when something is unknown.
+- Ask before ambiguous, destructive, irreversible, public, outbound, or external-state actions.
+- Follow the Technical Communication Invariant below for all user-facing technical reporting; canonical contract (both modes, full Decision Legibility Brief definition): `N5/prefs/communication/technical-communication-contract.md`.
 - Keep scratch and iterative artifacts in the conversation workspace by default.
-- Declare the intended location and rationale before creating permanent workspace artifacts.
-- When a documented command, path, or script entrypoint is missing, verify the live surface before proceeding. Do not silently invent replacement flows.
+- Declare permanent workspace artifacts before creating them.
+- Check local contracts and `.n5protected` before move/delete/bulk changes.
+- For cleanup, moves, or deletion commits, load `N5/prefs/system/preservation-policy.md`; require preservation evidence and keep unknown or meaningful material.
+- Report progress quantitatively until all subtasks and checks pass.
+- Prefer existing `Recipe > Protocol > Skill/Script > Direct ops > Improvisation`.
+- If a referenced command or doc is missing, treat it as drift: verify live state, then fix or note the drift.
 
-### Interruptibility
+## Technical Communication Invariant
 
-Longer work should support:
+Lead with practical meaning in plain language. Explain mechanics under "Technical notes"; include "What this changes" for major changes. Scale to the task and use the full Decision Legibility Brief for consequential approvals. The canonical requirements, including both report modes, are in `N5/prefs/communication/technical-communication-contract.md`; load it for substantive technical reports.
 
-- `status`: summarize current state and next safe action
-- `continue`: proceed from current state
-- `abort`: stop safely and preserve trace
-- `resume`: restart from the latest valid checkpoint
+## Build / Close Invariants
 
-## Preflight Protocol (Required Before Non-Trivial Work)
+For build orchestration or close workflows, preserve:
 
-Run this preflight in order:
+1. build folder at `N5/builds/<slug>/`;
+2. `PLAN.md` plus drop briefs under `drops/`;
+3. build start blocked by `python3 N5/scripts/build_contract_check.py <slug>`;
+4. close workflow with itemized artifact breakdown, title generation, explicit finalization signal, and machine-readable pass/fail artifact;
+5. close complete only after `python3 N5/scripts/close_contract_check.py --checklist <path-to-close-checklist.json>` passes.
 
-1. Workspace map
-   - check `WORKSPACE_MAP.md` for the fastest route to relevant docs, folders, and systems
-2. Session-state decision
-   - follow `N5/SESSION_STATE_POLICY.md` to decide whether to initialize, refresh, or skip conversation-local session state
-3. Folder policy
-   - check for the most specific local `POLICY.md`
-4. Protocol or command lookup
-   - search for an existing recipe, protocol, skill, script, or command before inventing a new flow
-5. Artifact placement discipline
-   - keep scratch in the conversation workspace
-   - declare permanent workspace writes before creating them
-6. Drift check
-   - if a referenced command or path is missing, treat that as documentation drift and correct or note it before reusing the flow
-
-If any preflight step fails, pause execution, resolve the gap, then proceed.
+If higher-level instructions conflict with these invariants, preserve the invariants and ask for an explicit override.
 
 ## Precedence
 
@@ -172,26 +74,12 @@ Placement and workspace hygiene:
 
 If guidance conflicts, follow the more specific file and note the conflict explicitly.
 
-## Context-Tax Budget
-
-- Keep active instructions concise and scoped to the current lane.
-- Prefer short checklists over narrative process where possible.
-- Push tool-specific mechanics into adapters or scripts, not the shared workspace constitution.
-- Reuse existing scripts and skills before adding new procedural text.
-
 ## Drift Maintenance
 
-Run periodic documentation drift checks:
+For broad drift checks, run:
 
 ```bash
 python3 N5/scripts/docs_drift_check.py --root /home/workspace
 ```
 
-Use `--include-pathish` for broader audits with higher noise.
-
-When drift is found, fix the documentation, not just the current run.
-
-## Decommission Log
-
-| Date | System | Action | Details |
-|------|--------|--------|---------|
+Fix documentation drift at the source; do not silently invent replacement flows.
