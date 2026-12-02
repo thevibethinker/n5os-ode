@@ -396,6 +396,7 @@
       "ci/test_checks.py",
       "tests/test_cleanup_runtime.py",
       "tests/test_foundation.py",
+      "tests/test_forward_recovery.py",
       "tests/test_installer.py",
       "tests/test_profiles.py",
       "tests/voice_library/test_schema.py"
