@@ -121,7 +121,7 @@ class ZoAdapter:
                 current = {"condition": row["condition"], "instruction": body}
         if op == "get":
             return current
-        if op != "put" or current != fields["expected"]:
+        if op not in {"put", "check"} or current != fields["expected"]:
             raise ValueError("Zo resource changed before write")
         value = fields["value"]
         if kind == "persona":
@@ -129,13 +129,17 @@ class ZoAdapter:
                 raise ValueError("Zo cannot replace a persona prompt exactly")
             if any(r["name"] == value["name"] for r in records):
                 raise ValueError("existing unowned Zo persona name")
-            self.call("create_persona", {"name": value["name"], "prompt": value["body"] + marker})
+            tool = "create_persona"
+            args = {"name": value["name"], "prompt": value["body"] + marker}
         else:
             instruction = value["instruction"]
             if "[PERSONA_ID_" in instruction:
                 for token, host in self.persona_ids().items():
                     instruction = instruction.replace(token, host)
-                if "[PERSONA_ID_" in instruction:
+                unresolved = re.findall(r"\[PERSONA_ID_([A-Z_-]+)\]", instruction)
+                planned = fields.get("planned", ())
+                if instruction.count("[PERSONA_ID_") != len(unresolved) or any(
+                        "persona/" + slug.lower().replace("_", "-") not in planned for slug in unresolved):
                     raise ValueError("unresolved Zo routing identity")
             if not row and any(r["instruction"] == instruction and
                                r["condition"] == value["condition"] for r in records):
@@ -143,5 +147,7 @@ class ZoAdapter:
             args = {"condition": value["condition"], "instruction": instruction + marker}
             if row:
                 args["rule_id"] = row["id"]
-            self.call("edit_rule" if row else "create_rule", args)
+            tool = "edit_rule" if row else "create_rule"
+        if op == "put":
+            self.call(tool, args)
         return value

@@ -288,6 +288,9 @@ def sync(args, receipt):
                     receipt["verified"][key] = desired
                     receipt["skipped"].append(key)
                     continue
+                if zo and not file:
+                    adapter.request("check", key, expected=value, value=objects[key],
+                                    planned=receipt["planned"] if args.dry_run else ())
                 if args.dry_run:
                     receipt["planned"].append(key)
                     continue

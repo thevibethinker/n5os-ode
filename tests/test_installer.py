@@ -304,6 +304,40 @@ class InstallerTests(unittest.TestCase):
                 self.assertEqual(self.manifest()["pending"], {})
                 self.assertEqual(self.manifest()["version"], "v2")
 
+    def test_zo_preview_and_apply_refuse_before_journaling(self):
+        module_spec = importlib.util.spec_from_file_location("ode_zo_adapter", ROOT / "scripts/ode_zo_adapter.py")
+        module = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(module)
+        self.target.mkdir()
+        info = self.target.stat()
+        old = {"name": "Builder", "body": "old"}
+        new = {**old, "body": "new"}
+        key = "persona/builder"
+        zo = module.ZoAdapter("fixture", "example")
+        path = self.target / ".ode/manifest.json"
+        path.parent.mkdir()
+        state = {"schema": 2, "target": {"path": str(self.target), "device": info.st_dev, "inode": info.st_ino},
+                 "binding": zo.binding, "adapter": "zo", "version": "v1", "pending": {}, "owned": {}}
+        for owned, reason in [(False, "unowned"), (True, "cannot replace")]:
+            body = old["body"]
+            if owned:
+                state["owned"][key] = installer.stamp(installer.encoded(old), 0o600)
+                body += zo.marker(key)
+            path.write_bytes(installer.encoded(state))
+            for dry in (True, False):
+                args = argparse.Namespace(target=str(self.target), update=True, dry_run=dry, adapter="zo",
+                                          adapter_command=None, zo_namespace="example")
+                receipt = {k: [] for k in ("failed", "skipped", "conflicted", "installed")}
+                with patch.dict(sys.modules, {"ode_zo_adapter": module}), patch.object(
+                        module, "ZoAdapter", return_value=zo), patch.object(
+                        installer, "package", return_value=("v2", {}, {key: new})), patch.object(
+                        zo, "records", return_value=[{"id": "one", "name": "Builder", "prompt": body}]), patch.object(
+                        zo, "call", side_effect=AssertionError("unexpected host mutation")):
+                    installer.sync(args, receipt)
+                self.assertIn(reason, receipt["failed"][0]["error"])
+                self.assertEqual(receipt["planned"], [])
+                self.assertEqual(path.read_bytes(), installer.encoded(state))
+
 
 if __name__ == "__main__":
     unittest.main()
