@@ -10,6 +10,9 @@ import re
 from pathlib import Path
 import py_compile
 import argparse
+import json
+import hashlib
+import stat
 
 
 PR_PYTHON_PATHS = (
@@ -64,6 +67,35 @@ def iter_pr_markdown_files(root):
         if path.exists() and path.is_file():
             yield path
 
+def validate_installation(root, manifest):
+    """Check deployed file integrity against this installation's recorded baseline."""
+    try:
+        if manifest.resolve() != manifest:
+            raise ValueError("invalid installation manifest location")
+        state = json.loads(manifest.read_bytes())
+        info = root.stat()
+        identity = {"path": str(root), "device": info.st_dev, "inode": info.st_ino}
+        if state["schema"] != 2 or state["target"] != identity or state["pending"]:
+            raise ValueError("invalid target binding or incomplete install")
+        files = {key[5:]: stamp for key, stamp in state["owned"].items() if key.startswith("file/")}
+        required = {"AGENTS.md", "CLAUDE.md", "CODEX.md", "POLICY.md", "WORKSPACE_MAP.md",
+                    "Documents/System/Maintainer-Playbook.md", "N5/HARNESS_CONTRACT.md",
+                    "N5/SESSION_STATE_POLICY.md"}
+        if not required <= files.keys():
+            raise ValueError("installation baseline lacks required contracts")
+        for name, expected in files.items():
+            path = root / name
+            if (Path(name).is_absolute() or ".." in Path(name).parts or path.resolve() != path
+                    or not path.is_file() or stat.S_IMODE(path.stat().st_mode) != expected["mode"]
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != expected["sha256"]):
+                raise ValueError(f"installed file differs from baseline: {name}")
+    except (KeyError, OSError, TypeError, ValueError) as exc:
+        print(f"Installation verification failed: {exc}")
+        return 1
+    print(f"Verified {len(files)} installed files against the recorded baseline.")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description="Validate n5OS-Ode repository")
     parser.add_argument("--verbose", action="store_true", help="Verbose output")
@@ -77,6 +109,15 @@ def main():
     
     # Script is at N5/scripts/, repo root is 2 levels up
     root = Path(__file__).resolve().parent.parent.parent
+    manifest = root / ".ode" / "manifest.json"
+    if manifest.parent.exists() or manifest.parent.is_symlink():
+        return validate_installation(root, manifest)
+    exceptions = set()
+    inventory = root / "ci" / "ownership.json"
+    if inventory.is_file():
+        for entry in json.loads(inventory.read_text())["reference_exceptions"]:
+            if entry["reason"].strip():
+                exceptions.update((source, entry["target"]) for source in entry["sources"])
     errors = []
     warnings = []
     
@@ -124,7 +165,7 @@ def main():
                 continue
             if any(ref_norm.startswith(p) for p in RUNTIME_PATH_PREFIXES):
                 continue
-            if ref_norm not in existing:
+            if ref_norm not in existing and (rel_path(md_file, root), ref) not in exceptions:
                 warnings.append(f"Missing file ref: {md_file.relative_to(root)}: {ref}")
     
     # 3. Check markdown links
@@ -151,10 +192,10 @@ def main():
             except ValueError:
                 continue
             
-            if rel not in existing:
+            if rel not in existing and (rel_path(md_file, root), url) not in exceptions:
                 warnings.append(f"Missing link target: {md_file.relative_to(root)}: {url}")
     
-    # 4. Check for PROJECT_REPO placeholder (skip self to avoid false positive)
+    # 4. Check for the repository placeholder (skip self to avoid false positive)
     placeholder_pattern = "PROJECT" + "_REPO"  # Split to avoid self-match
     placeholder_files = py_files if args.scope == "pr" else root.rglob("*.py")
     for pf in placeholder_files:
@@ -199,7 +240,7 @@ def main():
     print(f"  Markdown files: {md_count}")
     print()
     
-    return 1 if errors else 0
+    return 1 if errors or warnings else 0
 
 if __name__ == "__main__":
     sys.exit(main())

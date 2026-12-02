@@ -20,42 +20,7 @@ def ensure_db():
     """Create or upgrade the database from schema.sql."""
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
-    if SCHEMA_SQL.exists():
-        conn.executescript(SCHEMA_SQL.read_text())
-    else:
-        conn.executescript("""
-            CREATE TABLE IF NOT EXISTS primitives (
-                id TEXT PRIMARY KEY,
-                exact_text TEXT NOT NULL,
-                primitive_type TEXT NOT NULL,
-                distinctiveness_score REAL DEFAULT 0.0,
-                novelty_flagged INTEGER DEFAULT 0,
-                domains_json TEXT DEFAULT '[]',
-                use_count INTEGER DEFAULT 0,
-                last_used_at TEXT,
-                status TEXT DEFAULT 'client',
-                created_at TEXT DEFAULT (datetime('now')),
-                updated_at TEXT DEFAULT (datetime('now')),
-                notes TEXT
-            );
-            CREATE TABLE IF NOT EXISTS sources (
-                id TEXT PRIMARY KEY,
-                primitive_id TEXT NOT NULL,
-                source_path TEXT,
-                source_type TEXT,
-                block_type TEXT,
-                speaker TEXT,
-                capture_signal TEXT,
-                created_at TEXT DEFAULT (datetime('now')),
-                FOREIGN KEY (primitive_id) REFERENCES primitives(id)
-            );
-            CREATE TRIGGER IF NOT EXISTS update_primitives_timestamp
-                AFTER UPDATE ON primitives
-                FOR EACH ROW
-                BEGIN
-                    UPDATE primitives SET updated_at = datetime('now') WHERE id = OLD.id;
-                END;
-        """)
+    conn.executescript(SCHEMA_SQL.read_text())
     conn.close()
 
 
@@ -234,8 +199,8 @@ def test_update_trigger():
     
     # Insert
     cursor.execute("""
-        INSERT INTO primitives (id, exact_text, primitive_type)
-        VALUES (?, ?, ?)
+        INSERT INTO primitives (id, exact_text, primitive_type, updated_at)
+        VALUES (?, ?, ?, '2000-01-01 00:00:00')
     """, (test_id, "Test", "phrase"))
     conn.commit()
     
@@ -244,8 +209,6 @@ def test_update_trigger():
     initial = cursor.fetchone()[0]
     
     # Small delay then update
-    import time
-    time.sleep(0.1)
     
     cursor.execute("UPDATE primitives SET use_count = 1 WHERE id = ?", (test_id,))
     conn.commit()
@@ -254,8 +217,7 @@ def test_update_trigger():
     cursor.execute("SELECT updated_at FROM primitives WHERE id = ?", (test_id,))
     updated = cursor.fetchone()[0]
     
-    # Note: SQLite datetime precision may not catch 0.1s difference
-    # So we just verify the trigger didn't error
+    assert updated != initial, "Update trigger did not advance the timestamp"
     
     # Clean up
     cursor.execute("DELETE FROM primitives WHERE id = ?", (test_id,))
