@@ -12,8 +12,8 @@ from typing import Dict, List, Any, Optional
 # AAR Template for threads
 THREAD_AAR_TEMPLATE = """# After-Action Report: {title}
 
-**Conversation:** {convo_id}
-**Date:** {date}
+**Conversation:** {convo_id}  
+**Date:** {date}  
 **Tier:** {tier}
 
 ## Executive Summary
@@ -44,8 +44,8 @@ THREAD_AAR_TEMPLATE = """# After-Action Report: {title}
 # AAR Template for builds
 BUILD_AAR_TEMPLATE = """# Build AAR: {title}
 
-**Build:** {slug}
-**Completed:** {date}
+**Build:** {slug}  
+**Completed:** {date}  
 **Drops:** {drop_count}
 
 ## Executive Summary
@@ -103,7 +103,7 @@ def generate_thread_aar(
     artifacts: List[str] = None
 ) -> str:
     """Generate a thread AAR with provided data.
-
+    
     Args:
         convo_id: Conversation ID
         state: SESSION_STATE data
@@ -113,24 +113,24 @@ def generate_thread_aar(
         lessons: List of lessons learned
         next_steps: List of open items
         artifacts: List of artifact paths
-
+    
     Returns:
         Filled AAR markdown content
     """
     title = state.get('focus', state.get('objective', 'Untitled'))
     tier = state.get('tier', 'Unknown')
     date = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-
+    
     # Format lists
     accomplishments_text = '\n'.join(f'- {a}' for a in (accomplishments or [])) or '(None documented)'
     decisions_text = '\n'.join(
-        f"- **{d.get('decision', 'Unknown')}**: {d.get('rationale', '')}"
+        f"- **{d.get('decision', 'Unknown')}**: {d.get('rationale', '')}" 
         for d in (decisions or [])
     ) or '(None documented)'
     lessons_text = '\n'.join(f'- {l}' for l in (lessons or [])) or '(None documented)'
     next_steps_text = '\n'.join(f'- {n}' for n in (next_steps or [])) or '(None)'
     artifacts_text = '\n'.join(f'- `{a}`' for a in (artifacts or [])) or '(None)'
-
+    
     return THREAD_AAR_TEMPLATE.format(
         title=title,
         convo_id=convo_id,
@@ -156,7 +156,7 @@ def generate_build_aar(
     recommendations: List[str] = None
 ) -> str:
     """Generate a build AAR from deposits and metadata.
-
+    
     Args:
         slug: Build slug
         deposits: List of deposit dicts from all Drops
@@ -166,7 +166,7 @@ def generate_build_aar(
         objectives: Original objectives from PLAN.md
         outcomes: Actual outcomes (LLM should provide)
         recommendations: List of recommendations
-
+    
     Returns:
         Filled AAR markdown content
     """
@@ -174,19 +174,19 @@ def generate_build_aar(
     title = meta.get('title', slug)
     date = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     drop_count = len(deposits)
-
+    
     # Aggregate from deposits
     all_learnings = []
     all_concerns = []
     all_artifacts = []
-
+    
     for d in deposits:
         if d.get('learnings'):
             all_learnings.append(f"[{d.get('drop_id', '?')}] {d['learnings']}")
         if d.get('concerns'):
             all_concerns.append(f"[{d.get('drop_id', '?')}] {d['concerns']}")
         all_artifacts.extend(d.get('artifacts', []))
-
+    
     # Format
     decisions_text = '\n'.join(
         f"- **{d.get('decision', 'Unknown')}**: {d.get('rationale', '')}"
@@ -196,7 +196,7 @@ def generate_build_aar(
     concerns_text = '\n'.join(f'- {c}' for c in all_concerns) or '(None)'
     artifacts_text = '\n'.join(f'- `{a}`' for a in all_artifacts) or '(None)'
     recommendations_text = '\n'.join(f'- {r}' for r in (recommendations or [])) or '(None)'
-
+    
     return BUILD_AAR_TEMPLATE.format(
         title=title,
         slug=slug,
@@ -215,7 +215,7 @@ def generate_build_aar(
 
 def validate_aar_content(content: str) -> List[str]:
     """Validate AAR content has required sections.
-
+    
     Returns list of missing/empty sections.
     """
     issues = []
@@ -224,7 +224,7 @@ def validate_aar_content(content: str) -> List[str]:
         "What Was Accomplished",
         "Key Decisions"
     ]
-
+    
     for section in required_sections:
         if f"## {section}" not in content:
             issues.append(f"Missing section: {section}")
@@ -237,5 +237,5 @@ def validate_aar_content(content: str) -> List[str]:
                 if section_content in ["", "{summary}", "{accomplishments}", "{decisions}"] or \
                    section_content.startswith("(") and section_content.endswith(")"):
                     issues.append(f"Unfilled section: {section}")
-
+    
     return issues

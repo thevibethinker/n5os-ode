@@ -12,6 +12,15 @@ REQUIRED_KEYS = [
 ]
 
 
+def _reject_duplicate_keys(pairs):
+    values = {}
+    for key, value in pairs:
+        if key in values:
+            raise ValueError(f"duplicate JSON key: {key}")
+        values[key] = value
+    return values
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate required close contract checklist fields.")
     parser.add_argument(
@@ -31,13 +40,24 @@ def main() -> int:
 
     if checks["checklist_exists"]:
         try:
-            values = json.loads(checklist_path.read_text(encoding="utf-8"))
+            values = json.loads(
+                checklist_path.read_text(encoding="utf-8"),
+                object_pairs_hook=_reject_duplicate_keys,
+            )
             checks["json_parseable"] = isinstance(values, dict)
         except Exception:
             checks["json_parseable"] = False
 
-    for key in REQUIRED_KEYS:
-        checks[key] = bool(values.get(key, False)) if checks["json_parseable"] else False
+    if checks['json_parseable'] and values.get('version') == 2:
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from N5.lib.close.checker import verify_checklist
+        checks.update(verify_checklist(values))
+    else:
+        if checks['json_parseable'] and 'version' in values:
+            checks['supported_version'] = values['version'] == 1
+        for key in REQUIRED_KEYS:
+            checks[key] = values.get(key) is True if checks["json_parseable"] else False
 
     passed = all(checks.values())
     payload = {

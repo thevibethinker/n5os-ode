@@ -117,7 +117,7 @@
     },
     "N5/config/emoji-legend.json": {
       "mode": 420,
-      "sha256": "0b478ea01b342cd224731f66750aa9f68f1147410601eeef0c93144625e5d6ba",
+      "sha256": "88973dd79433686a855e197495e33bebdce3f221c314d499a7990f213e94255e",
       "source": "N5/config/emoji-legend.json"
     },
     "N5/config/safety_exceptions.json": {
@@ -157,48 +157,78 @@
     },
     "N5/lib/close/README.md": {
       "mode": 420,
-      "sha256": "06fe64a0e300c1753e13643e65d196056248697aa7dc9cef06e89ecba29852c7",
+      "sha256": "584261c7c761d4ef7bb3399b4d2cc50b65e387c462b255b661dc087c3655e5ef",
       "source": "N5/lib/close/README.md"
     },
     "N5/lib/close/__init__.py": {
       "mode": 420,
-      "sha256": "08635ce63c2c970909d28292617cdec8441935fb00fd476671d8d51c9915e1ce",
+      "sha256": "5d97a3a7101d94c1a9a9c5e05e22fc42f7cbf412feb1ecc514140e4d7b1b62ee",
       "source": "N5/lib/close/__init__.py"
     },
     "N5/lib/close/aar.py": {
       "mode": 420,
-      "sha256": "e08cfad42d3252f4af768ff1c595c832fd20c104e5dc24593b7ef4b58c9c7e74",
+      "sha256": "90217d9b31314686f9bd5f902401c7591ae6248e1e98de96e1bc8b31033864b7",
       "source": "N5/lib/close/aar.py"
+    },
+    "N5/lib/close/actions.py": {
+      "mode": 420,
+      "sha256": "d7230ae05689f85d91d557cdf9b71a81b4755f138e4c49953836e9d0d0ba70da",
+      "source": "N5/lib/close/actions.py"
+    },
+    "N5/lib/close/checker.py": {
+      "mode": 420,
+      "sha256": "8d442efde4cdd31a6428fb8463ca476ac1e8a77e97b861d9b8c41671c90fbc6e",
+      "source": "N5/lib/close/checker.py"
+    },
+    "N5/lib/close/cli.py": {
+      "mode": 420,
+      "sha256": "4ecc03c17e7450f97506b676b8f238b9553a414d3d339b1e6ee0cbea8e8b519c",
+      "source": "N5/lib/close/cli.py"
     },
     "N5/lib/close/content_library.py": {
       "mode": 420,
-      "sha256": "e5bdc0dfee60e1a6f3975f8f51095f66457e6076a66492fa6163ff7453e92316",
+      "sha256": "1d4f357a7df6025a5a14f80971261b2cdf69ec0f438467ea7034c281fff89030",
       "source": "N5/lib/close/content_library.py"
     },
     "N5/lib/close/core.py": {
       "mode": 420,
-      "sha256": "224bba17aa5be9984509f5481ecb923761e6dfdc372f1f99773fe5fa91483891",
+      "sha256": "356f2674a6a68c51d6c06f420c96b3f7d125a89cc017a740b6882126aa342270",
       "source": "N5/lib/close/core.py"
     },
     "N5/lib/close/emoji.py": {
       "mode": 420,
-      "sha256": "45955c563a4befd957214e07f10b2407bbc7b0cb4d9c5a836bcc9f509b1901b0",
+      "sha256": "5b10e583d45abded48ec4ab72279e29a6e213f1d29319b2fe6b844079257240d",
       "source": "N5/lib/close/emoji.py"
+    },
+    "N5/lib/close/engine.py": {
+      "mode": 420,
+      "sha256": "7d70c37218f4298d432da398af8ecd65ecf08ed3f2c6dac7f1864777c21f1720",
+      "source": "N5/lib/close/engine.py"
+    },
+    "N5/lib/close/git_ops.py": {
+      "mode": 420,
+      "sha256": "c028100a7bb7f8275337768a5da7d6317a702c86ca51d0aafd4439b7a9267aec",
+      "source": "N5/lib/close/git_ops.py"
     },
     "N5/lib/close/guards.py": {
       "mode": 420,
-      "sha256": "d29d2c8eaebd9a94acfdf0691165d0a76d0f98900cd849511607d729dfab7424",
+      "sha256": "48517be2c4216a343d226cfc9a533c7f8dbc8ab4863502d6779be1db694b7f66",
       "source": "N5/lib/close/guards.py"
     },
     "N5/lib/close/pii.py": {
       "mode": 420,
-      "sha256": "8989000f4395598c9b6b21cf62121b12c67292a29f93d2393a240d0791181a4b",
+      "sha256": "ecaad6967d7adbce1f45f75ca312ec69cf5effac3ee8e19188826ade15836c77",
       "source": "N5/lib/close/pii.py"
     },
     "N5/lib/close/positions.py": {
       "mode": 420,
-      "sha256": "00db39acea63269ff5c4d11b9f65e06c76a9efbdc2c8dd9ac3953fd64ba571eb",
+      "sha256": "e0e8eab2cab538c67e4438d2840eec48bb4dfb1252a72f5d74f55d7f9c03f8ec",
       "source": "N5/lib/close/positions.py"
+    },
+    "N5/lib/close/safety.py": {
+      "mode": 420,
+      "sha256": "a24688807c9744b911235df1b8dd6303c6d6e9e492246dc316ae63936c4308a2",
+      "source": "N5/lib/close/safety.py"
     },
     "N5/lib/close/templates/build-aar.md.template": {
       "mode": 420,
@@ -220,6 +250,11 @@
       "sha256": "eebd377ce90c96e721cb66333ea14dfb08c56c3834e5542f59916fdcf07ade95",
       "source": "N5/lib/close/tiers.py"
     },
+    "N5/lib/close/title.py": {
+      "mode": 420,
+      "sha256": "32c207d54f3d4ddf93435c8b29806c19bfbb46bbe1046025cb4452d85e2688a4",
+      "source": "N5/lib/close/title.py"
+    },
     "N5/lib/db.py": {
       "mode": 420,
       "sha256": "ad4da5ebbc2df87c8c231b1a5e20955064626269f4ad3e95589e576b54d83196",
@@ -239,6 +274,31 @@
       "mode": 420,
       "sha256": "33f90f03f9fa67765af8df49646ef5c87643c5175268757d362732da78fe1731",
       "source": "N5/lib/secrets.py"
+    },
+    "N5/lib/tests/test_build_close_compat.py": {
+      "mode": 420,
+      "sha256": "30f94b2f5a5b61363317c35eb437efe600738777f1a11da552018edd9873a9b0",
+      "source": "N5/lib/tests/test_build_close_compat.py"
+    },
+    "N5/lib/tests/test_close_boundaries.py": {
+      "mode": 420,
+      "sha256": "4bd21939f9ad187b7ca35e6cfb5f47034e33fb138812ad02906ce98257651ee4",
+      "source": "N5/lib/tests/test_close_boundaries.py"
+    },
+    "N5/lib/tests/test_close_final_gates.py": {
+      "mode": 420,
+      "sha256": "f904d5afcde868d415b548299128f84315f79962327c95af8923a6cbf30e7990",
+      "source": "N5/lib/tests/test_close_final_gates.py"
+    },
+    "N5/lib/tests/test_close_title.py": {
+      "mode": 420,
+      "sha256": "831cb3ed0539aca0e22e819e9aec7203a063f383847ec82bf956a07e512b27eb",
+      "source": "N5/lib/tests/test_close_title.py"
+    },
+    "N5/lib/tests/test_unified_close.py": {
+      "mode": 420,
+      "sha256": "3069ab1eea18361b155afc2c6c40b6d1e12f55ba9044382e97e45391f8828251",
+      "source": "N5/lib/tests/test_unified_close.py"
     },
     "N5/personas/.snapshots/.gitignore": {
       "mode": 420,
@@ -365,14 +425,9 @@
       "sha256": "130f726c76d4007bd750cf6cee4474fe6284b24a6e799755df6963e8a40bad0f",
       "source": "N5/prefs/operations/backpressure-protocol.md"
     },
-    "N5/prefs/operations/conversation-end-v3.md": {
-      "mode": 420,
-      "sha256": "8114acfd6b61ae312a556df9c87fc73f34d4fc547535eba29c3a50fde7d9a30d",
-      "source": "N5/prefs/operations/conversation-end-v3.md"
-    },
     "N5/prefs/operations/conversation-end-v5.md": {
       "mode": 420,
-      "sha256": "b53d28e1699231f40ad571481b0b2da49ee9ba3811fb8009a098a7fa0b41aec5",
+      "sha256": "fa4beab06e4b2bdbbf98a6a6861f0902d19f749e40bae8a2f90199e9a443d7cb",
       "source": "N5/prefs/operations/conversation-end-v5.md"
     },
     "N5/prefs/operations/conversation-initialization.md": {
@@ -434,6 +489,11 @@
       "mode": 420,
       "sha256": "309d7a4d49b7cbf4239c3eb2d01c040025b2b9ce1de5702525be0608bc8d0994",
       "source": "N5/prefs/operations/thread-closure-triggers.md"
+    },
+    "N5/prefs/operations/thread-titling.md": {
+      "mode": 420,
+      "sha256": "eb99a8039ece3e0b48ffc5b276d781a63cb7825f9d4d54d72117de2cca40e875",
+      "source": "N5/prefs/operations/thread-titling.md"
     },
     "N5/prefs/operations/zo-ask-model.md": {
       "mode": 420,
@@ -832,7 +892,7 @@
     },
     "N5/scripts/close_contract_check.py": {
       "mode": 420,
-      "sha256": "73a21cdae4e62ce6ebb09bb862cc6d15b7e02eeeb7e0da93c77f0abce3388717",
+      "sha256": "6444ef0c2985f0c1f7b497cc38274ea168d1cc12d9a9139fcec8f6cb1363144d",
       "source": "N5/scripts/close_contract_check.py"
     },
     "N5/scripts/content_library.py": {
@@ -1092,7 +1152,7 @@
     },
     "Prompts/Close Conversation.prompt.md": {
       "mode": 420,
-      "sha256": "587de57ab0e6d62281a6046e6bc2acbdd923e2160644a248cca5bfdbfd897ab7",
+      "sha256": "4271feb041c3a1ecff298834755cd4da7fb1cf29c59bc1258cc2f15853111946",
       "source": "Prompts/Close Conversation.prompt.md"
     },
     "README.md": {
@@ -1147,18 +1207,23 @@
     },
     "Skills/build-close/SKILL.md": {
       "mode": 420,
-      "sha256": "a5653cd26efe7b4245b5a72a00c1ba2cea9da076b1d07f845a46d305c02890fe",
+      "sha256": "3be0c5eadf76e979ea614a832705fd0400089e756c4d5db12856a25efddec0e0",
       "source": "Skills/build-close/SKILL.md"
     },
     "Skills/build-close/scripts/close.py": {
       "mode": 420,
-      "sha256": "a5a3607e847f029c899a9215a9ef6e72a48cdd7141437eaa97cfa8c7099d19a3",
+      "sha256": "b57e0a370d1532c6e9be31c2af6802c94d1b6a34f29a9f4a54116d7dcc3948b7",
       "source": "Skills/build-close/scripts/close.py"
     },
     "Skills/close/SKILL.md": {
       "mode": 420,
-      "sha256": "de59274e9f4cb4d423b37a1b6c3961d7419373d320c1070709073ea4ecc8509d",
+      "sha256": "8b2f8469b331de27c60ab2aa36bf1f398e78508e25a8cb07e7f1006ed95ec436",
       "source": "Skills/close/SKILL.md"
+    },
+    "Skills/close/references/implementation.md": {
+      "mode": 420,
+      "sha256": "eed9890f101550a0fcd7b3ced7c81aaaa89f8fff99ded7a8c54a192f89fa1062",
+      "source": "Skills/close/references/implementation.md"
     },
     "Skills/close/scripts/.gitignore": {
       "mode": 420,
@@ -1167,12 +1232,12 @@
     },
     "Skills/close/scripts/README.md": {
       "mode": 420,
-      "sha256": "5d6c450551a738aabc6a7105ef9f8e132de3bd2b98e089f1c301ea2643096726",
+      "sha256": "8609b3161f0566dd99124851f23e4295b6aefc8e48f813899e4c4a59d7f1f241",
       "source": "Skills/close/scripts/README.md"
     },
     "Skills/close/scripts/index.ts": {
       "mode": 420,
-      "sha256": "39e1ff1373d5a21bb3cbb5b9b4be13afbaafc73a33293f293d40656449b70de7",
+      "sha256": "aa736f55d0567ff5bf20e7bba4c01d32d4371757bb9fdba8e6b115f8ac2669de",
       "source": "Skills/close/scripts/index.ts"
     },
     "Skills/close/scripts/package.json": {
@@ -1182,7 +1247,7 @@
     },
     "Skills/close/scripts/router.py": {
       "mode": 420,
-      "sha256": "024d2bfedef9931ef222f0e06429224647b08af749dd5e83c98c5ed0eafd68a7",
+      "sha256": "345f26da563cd176946fa3e0e8b3e38e49bb15ce8de81b324ee78313b56c5435",
       "source": "Skills/close/scripts/router.py"
     },
     "Skills/close/scripts/tsconfig.json": {
@@ -1192,7 +1257,7 @@
     },
     "Skills/close/scripts/workspace_map_drift.py": {
       "mode": 420,
-      "sha256": "277f8de5a428686d9e83cd857997f199b6d1fd45c776e8ce29c34d1d3e304610",
+      "sha256": "1edd305a0d4b4b45b1cdcc5575e95e8c9d9497a17f14a6b40470f3d4bc6bc182",
       "source": "Skills/close/scripts/workspace_map_drift.py"
     },
     "Skills/codebase-graph/SKILL.md": {
@@ -1312,12 +1377,12 @@
     },
     "Skills/drop-close/SKILL.md": {
       "mode": 420,
-      "sha256": "d24116dd63c69d24f76e9a02e10d0b3d643ebe26fde3cdfa51876f0a3fb27924",
+      "sha256": "64b0ff4ae81912e3f6b78066cb46bfc2700d307402a8a41436c72a35ae790f4f",
       "source": "Skills/drop-close/SKILL.md"
     },
     "Skills/drop-close/scripts/close.py": {
       "mode": 420,
-      "sha256": "7df300c74cf2d3a0a3ba6660884308a71c6355cedcdb3d3bceeba5c2f72881e6",
+      "sha256": "1895fdc3ea5e627fb1c8104da7c98d4d79a2e59b31c04dfe8dd7dbd5773f4c4f",
       "source": "Skills/drop-close/scripts/close.py"
     },
     "Skills/frontend-design/SKILL.md": {
@@ -1982,7 +2047,7 @@
     },
     "Skills/thread-close/SKILL.md": {
       "mode": 420,
-      "sha256": "2ac95eeed0073612579f2520e0ea5d5fd3e07f7e1f95c2d0d93cb57bab7d8c4c",
+      "sha256": "3fbb37912cf3c5ecea8bfa1bbc0beca74b360c7f635771df5955ca138c18ef14",
       "source": "Skills/thread-close/SKILL.md"
     },
     "Skills/thread-close/scripts/.gitignore": {
@@ -1992,17 +2057,17 @@
     },
     "Skills/thread-close/scripts/README.md": {
       "mode": 420,
-      "sha256": "5d6c450551a738aabc6a7105ef9f8e132de3bd2b98e089f1c301ea2643096726",
+      "sha256": "da9cab0a2c356af68aa59b449c6bc0ab75894e356084a983890e596052fcfa40",
       "source": "Skills/thread-close/scripts/README.md"
     },
     "Skills/thread-close/scripts/close.py": {
       "mode": 420,
-      "sha256": "983c5a2e8c89e2161819a7248e6b29e51e3090d53e9a798739d4762ce7d2df0b",
+      "sha256": "e9d6e76c46db8ce86b13f885d5ebddf726a0e43b16c50f4a9190e7302cf14410",
       "source": "Skills/thread-close/scripts/close.py"
     },
     "Skills/thread-close/scripts/index.ts": {
       "mode": 420,
-      "sha256": "39e1ff1373d5a21bb3cbb5b9b4be13afbaafc73a33293f293d40656449b70de7",
+      "sha256": "7ddadd3e00cacf5edb12db2be9cac443a99d100f14ba33a54e3b86f4c0eea1b4",
       "source": "Skills/thread-close/scripts/index.ts"
     },
     "Skills/thread-close/scripts/package.json": {
@@ -2012,7 +2077,7 @@
     },
     "Skills/thread-close/scripts/router.py": {
       "mode": 420,
-      "sha256": "5486cfb110329c0c578cc3f8f585b9aad26015c56e46e99b08c97073c814cbb4",
+      "sha256": "0d943372416497d3cc6e198bf866fb038455a963f6ef955a08e686114caae0a6",
       "source": "Skills/thread-close/scripts/router.py"
     },
     "Skills/thread-close/scripts/tsconfig.json": {
@@ -2067,7 +2132,7 @@
     },
     "docs/CONVERSATION_END.md": {
       "mode": 420,
-      "sha256": "41931173aa829df70db7817bc91233f6d49c67b1098e9f7ddad105ddf3b7a2bc",
+      "sha256": "4a4eb21f908c277ac1f972b8c75e1283acc27385acb77f7a1828c94a6c51890a",
       "source": "docs/CONVERSATION_END.md"
     },
     "docs/CONVERSATION_REGISTRY.md": {

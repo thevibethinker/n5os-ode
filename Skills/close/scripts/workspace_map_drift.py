@@ -27,7 +27,7 @@ try:
 except ImportError:  # pragma: no cover
     yaml = None
 
-WORKSPACE = Path("/home/workspace")
+WORKSPACE = Path(__file__).resolve().parents[3]
 MAP_PATH = WORKSPACE / "WORKSPACE_MAP.md"
 SKILLS_DIR = WORKSPACE / "Skills"
 BUILDS_DIR = WORKSPACE / "N5" / "builds"
@@ -41,7 +41,7 @@ ROOT_EXCLUDES = {
     ".gitignore",
     "Trash",
     "Inbox",
-    "Zo",       # owner profile area, narrative-only
+    "Zo",       # platform identity area, narrative-only
 }
 
 SCHEMA_VERSION = "1.0"

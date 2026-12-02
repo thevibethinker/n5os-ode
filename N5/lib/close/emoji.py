@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
 """3-slot emoji system for thread titles.
 
-Title Format: MMM DD | {state} {type} {content} [parent_context] Semantic Title
+Title Format: {state} {type} {content} Entity: outcome · YYYY-MM-DD (rendered by title.py)
 
-Parent context in square brackets when:
-- Thread is a worker/drop in a build → [build_title]
-- Thread continues work from a parent orchestrator → [orchestrator_title]
-- Thread references an existing build → [build_title]
+Entity is the parent build/orchestrator title when one applies (resolve_parent_context),
+otherwise the stable project name.
 """
 
 import json
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Optional, Dict, Any
 
 # Load emoji legend
-EMOJI_LEGEND_PATH = Path("/home/workspace/N5/config/emoji-legend.json")
-BUILDS_DIR = Path("/home/workspace/N5/builds")
+N5_DIR = Path(__file__).resolve().parents[2]
+EMOJI_LEGEND_PATH = N5_DIR / 'config' / 'emoji-legend.json'
+BUILDS_DIR = N5_DIR / 'builds'
 WORKSPACES_DIR = Path("/home/.z/workspaces")
 
 def load_legend() -> dict:
@@ -40,6 +40,7 @@ TYPE_EMOJIS = {
     'orchestrator': '🐙',
     'worker': '👷🏽‍♂️',
     'linked': '🔗',
+    'evergreen': '🌲',
 }
 
 # Content emojis (slot 3)
@@ -73,7 +74,7 @@ def get_build_meta(build_slug: str) -> Optional[Dict[str, Any]]:
 def get_conversation_title(convo_id: str) -> Optional[str]:
     """Try to get the title of a conversation from its CLOSE_OUTPUT.json or SESSION_STATE."""
     workspace = WORKSPACES_DIR / convo_id
-
+    
     # Try CLOSE_OUTPUT.json first (already closed conversations)
     close_output = workspace / "CLOSE_OUTPUT.json"
     if close_output.exists():
@@ -82,7 +83,7 @@ def get_conversation_title(convo_id: str) -> Optional[str]:
             return data.get('title')
         except:
             pass
-
+    
     # Try SESSION_STATE.md focus field
     state_path = workspace / "SESSION_STATE.md"
     if state_path.exists():
@@ -96,19 +97,19 @@ def get_conversation_title(convo_id: str) -> Optional[str]:
                     return state.get('focus') or state.get('title')
         except:
             pass
-
+    
     return None
 
 
 def resolve_parent_context(state: dict, convo_id: str) -> Optional[str]:
     """Resolve parent context to display in square brackets.
-
+    
     Priority:
     1. If thread has orchestrator_id → get orchestrator's title
     2. If thread has build_slug → get build title from meta.json
     3. If thread has parent_convo_id → get parent's title
     4. If thread has drop_id → get build title
-
+    
     Returns the parent context string (title or slug) or None if no parent.
     """
     # Check for explicit orchestrator reference
@@ -125,7 +126,7 @@ def resolve_parent_context(state: dict, convo_id: str) -> Optional[str]:
                 semantic_part = re.sub(r'^[\s✅⏸️🚧❌‼️📌🐙👷🏽‍♂️🔗🏗️🔎🛠️🕸️🪵✍️🪞🤳📊💬🗂️📝\s]+', '', semantic_part)
                 return semantic_part.strip() if semantic_part.strip() else None
             return title
-
+    
     # Check for build context
     build_slug = state.get('build_slug') or state.get('build')
     if build_slug:
@@ -141,11 +142,11 @@ def resolve_parent_context(state: dict, convo_id: str) -> Optional[str]:
                     semantic_part = re.sub(r'^[\s✅⏸️🚧❌‼️📌🐙👷🏽‍♂️🔗🏗️🔎🛠️🕸️🪵✍️🪞🤳📊💬🗂️📝\s]+', '', semantic_part)
                     if semantic_part.strip():
                         return semantic_part.strip()
-
+            
             # Fall back to build title
             return meta.get('title') or build_slug
         return build_slug
-
+    
     # Check for drop context (worker thread)
     drop_id = state.get('drop_id') or state.get('worker_id')
     if drop_id:
@@ -154,7 +155,7 @@ def resolve_parent_context(state: dict, convo_id: str) -> Optional[str]:
         if build_slug:
             meta = get_build_meta(build_slug)
             return meta.get('title') if meta else build_slug
-
+    
     return None
 
 
@@ -186,7 +187,7 @@ def detect_type(state: dict) -> str:
 def detect_content(state: dict, convo_id: str) -> str:
     """Detect primary content type from conversation."""
     conv_type = state.get('type', '')
-
+    
     # Direct mapping from conversation type
     type_to_content = {
         'build': 'build',
@@ -200,10 +201,10 @@ def detect_content(state: dict, convo_id: str) -> str:
         'comms': 'comms',
         'organize': 'organize',
     }
-
+    
     if conv_type in type_to_content:
         return type_to_content[conv_type]
-
+    
     # Check focus field for hints
     focus = (state.get('focus') or '').lower()
     for content_type, keywords in [
@@ -217,7 +218,7 @@ def detect_content(state: dict, convo_id: str) -> str:
     ]:
         if any(kw in focus for kw in keywords):
             return content_type
-
+    
     return 'build'  # Default
 
 
@@ -230,47 +231,28 @@ def generate_title(
     force_type: Optional[str] = None,
     force_content: Optional[str] = None
 ) -> str:
-    """Generate full title with 3-slot emoji prefix.
+    """Legacy entry point; renders through title.compose so there is one format.
 
-    Format: MMM DD | {state} {type} {content} [parent_context] Semantic Title
-
-    Args:
-        state: SESSION_STATE data
-        convo_id: Conversation ID
-        semantic_title: LLM-generated descriptive title
-        parent_context: Override for parent context (otherwise auto-resolved)
-        force_state: Override state detection
-        force_type: Override type detection
-        force_content: Override content detection
-
-    Returns:
-        Formatted title string
+    Format: {state} {type} {content} {Entity}: {outcome} · YYYY-MM-DD
     """
-    # Date prefix
-    date_str = datetime.now().strftime("%b %d")
+    from .title import TitleError, clean_entity, compose
 
-    # 3 emoji slots
+    type_key = force_type or ('evergreen' if state.get('evergreen') else detect_type(state))
     state_key = force_state or detect_state(state, convo_id)
-    type_key = force_type or detect_type(state)
+    if type_key == 'evergreen' and state_key == 'complete':
+        state_key = 'in_progress'
     content_key = force_content or detect_content(state, convo_id)
-
-    state_emoji = STATE_EMOJIS.get(state_key, '✅')
-    type_emoji = TYPE_EMOJIS.get(type_key, '📌')
-    content_emoji = CONTENT_EMOJIS.get(content_key, '🏗️')
-    emoji_trio = f"{state_emoji} {type_emoji} {content_emoji}"
-
-    # Resolve parent context if not provided
     if parent_context is None:
         parent_context = resolve_parent_context(state, convo_id)
-
-    # Semantic title
-    title = semantic_title or state.get('focus', 'Untitled')
-
-    # Build final title
-    if parent_context:
-        return f"{date_str} | {emoji_trio} [{parent_context}] {title}"
-    else:
-        return f"{date_str} | {emoji_trio} {title}"
+    outcome = (semantic_title or state.get('focus') or 'needs title').strip()
+    entity = (parent_context or state.get('project') or 'Thread').strip()
+    try:
+        return compose(state_key, type_key, content_key, entity, outcome)
+    except TitleError:
+        entity = clean_entity(entity)
+        if type_key == 'linked' and not re.search(r'#\d+$', entity):
+            type_key = 'normal'
+        return compose(state_key, type_key, content_key, entity, 'needs title')
 
 
 def get_emoji_reference() -> str:
@@ -278,7 +260,7 @@ def get_emoji_reference() -> str:
     return """
 ## Emoji Reference (3-Slot System)
 
-**Format:** `MMM DD | {state} {type} {content} [parent] Title`
+**Format:** `{state} {type} {content} Entity: outcome · YYYY-MM-DD` (📌 implied/omitted; compose with `python3 -m N5.lib.close.title compose`)
 
 ### Slot 1: State
 - ✅ complete — Thread completed successfully
@@ -289,6 +271,7 @@ def get_emoji_reference() -> str:
 
 ### Slot 2: Type
 - 📌 normal — Normal standalone thread (default)
+- 🌲 evergreen — Continuous thread; never ✅
 - 🐙 orchestrator — Orchestrator coordinating workers
 - 👷🏽‍♂️ worker — Worker spawned by orchestrator
 - 🔗 linked — Part of a series or continuation
@@ -307,9 +290,6 @@ def get_emoji_reference() -> str:
 - 🗂️ organize — Organization, cleanup
 - 📝 planning — Planning, roadmapping
 
-### Parent Context [in brackets]
-Include when thread relates to a parent:
-- Build workers → [Build Title]
-- Continuation threads → [Parent Thread Title]
-- Build orchestrators → no brackets (they ARE the parent)
+### Entity
+Stable project name: Pulse build title for orchestrators/workers, Research category for research threads.
 """
