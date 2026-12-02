@@ -3,6 +3,7 @@ import hashlib
 import os
 import importlib.util
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -267,7 +268,10 @@ class InstallerTests(unittest.TestCase):
         shutil.copytree(ROOT, source, ignore=shutil.ignore_patterns(".git"))
         name = "N5/personas/operator.md"
         path = source / name
-        path.write_text(path.read_text().replace("version: '4.1'", "version: '4.2'"))
+        text = path.read_text()
+        edited = re.sub(r"^version: .*$", "version: 'metadata-only-test'", text, count=1, flags=re.M)
+        self.assertNotEqual(text, edited)
+        path.write_text(edited)
         manifest = source / "installer/manifest.json"
         state = json.loads(manifest.read_bytes())
         state["files"][name]["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()

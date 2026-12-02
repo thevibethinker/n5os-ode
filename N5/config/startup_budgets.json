@@ -51,5 +51,36 @@
         "reason": "Conversation-local debug log; exists only during debugging."
       }
     }
-  }
+  },
+  "persona_word_limits": {
+    "operator": 1150,
+    "builder": 1300,
+    "debugger": 1400,
+    "designer": 1100,
+    "illustrator": 1100,
+    "writer": 1550,
+    "researcher": 900,
+    "strategist": 1050,
+    "architect": 1200,
+    "teacher": 900,
+    "level-upper": 750
+  },
+  "persona_total_word_limit": 12500,
+  "rule_word_limits": {
+    "safety": 40,
+    "ingress": 65,
+    "completion": 35,
+    "markdown": 20,
+    "communication": 50,
+    "persona-routing": 85,
+    "workspace": 55,
+    "engineering": 55,
+    "external": 55,
+    "economy": 50,
+    "model-execution": 30,
+    "provider": 45,
+    "research": 45
+  },
+  "rule_total_word_limit": 650,
+  "rule_count_limit": 20
 }

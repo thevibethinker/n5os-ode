@@ -7,7 +7,7 @@
     },
     "AGENTS.md": {
       "mode": 420,
-      "sha256": "f739ac36a348c3db24664afe60f8b48a85040226448718e5db3fca4fdbc6a41a",
+      "sha256": "12076f7ee4e0d19112d8bf590374f0f69354d3c2b0b1538a4516617cfa535fcf",
       "source": "AGENTS.md"
     },
     "BOOTLOADER.prompt.md": {
@@ -22,17 +22,17 @@
     },
     "CLAUDE.md": {
       "mode": 420,
-      "sha256": "1162f383e320f04a833f9bee6952aebc649cee157ca38708ab19027525bc87ea",
+      "sha256": "cb47914fed25075c3c4c4b6d69690418fa4facbcf75452fb5de4cb2410a62832",
       "source": "CLAUDE.md"
     },
     "CODEX.md": {
       "mode": 420,
-      "sha256": "5487b43d87d2322c463aa77412218d55bdc1b900e4f5661ab44082f27ca031d0",
+      "sha256": "2fa9ea2f73d0dba6a59ce536419561d0b25e234610df5253c4eb5a946f78e7c2",
       "source": "CODEX.md"
     },
     "Documents/System/Maintainer-Playbook.md": {
       "mode": 420,
-      "sha256": "88e284b55a0f9d3c2a8917ac39eb8ce11289345fa923e4b71e0f47f348e23a54",
+      "sha256": "b4324b21bf07e993bae966e7711dd754a7701520097d8276e7e5e1d1826a8646",
       "source": "Documents/System/Maintainer-Playbook.md"
     },
     "Knowledge/README.md": {
@@ -67,7 +67,7 @@
     },
     "N5/HARNESS_CONTRACT.md": {
       "mode": 420,
-      "sha256": "378f7eea7b4d1df030a3243fb975591ba7c87864ee997508c9af34fa18f14428",
+      "sha256": "0bf5ad467f053b602b9369946c31df1560b00cf0d79a7b96c02b9f51192024f0",
       "source": "N5/HARNESS_CONTRACT.md"
     },
     "N5/README.md": {
@@ -95,6 +95,11 @@
       "sha256": "0a5a19eeeb395e6b729599e047cf06b766747182f9b0957134dd753ad885f54b",
       "source": "N5/cognition/schema.sql"
     },
+    "N5/config/boot_manifest.json": {
+      "mode": 420,
+      "sha256": "4fa346990f801a76b34b2f93909f0f019040afd17fb955366542d10600c5706b",
+      "source": "N5/config/boot_manifest.json"
+    },
     "N5/config/commit_targets.json": {
       "mode": 420,
       "sha256": "5e5cad98d3a48685e28f32ae1713ce582c1fa920722e7a51f6b36ada1a8fd945",
@@ -119,6 +124,11 @@
       "mode": 420,
       "sha256": "668fab3fee477842756c81a05edd08b2f5ed8938c91b7685efdca57d0c4b9777",
       "source": "N5/config/safety_exceptions.json"
+    },
+    "N5/config/startup_budgets.json": {
+      "mode": 420,
+      "sha256": "b183f7fa5d4a7afaa0f10274975c8f82c9ef2a4275a449d783da8206b66d5a82",
+      "source": "N5/config/startup_budgets.json"
     },
     "N5/data/.gitkeep": {
       "mode": 420,
@@ -242,67 +252,67 @@
     },
     "N5/personas/README.md": {
       "mode": 420,
-      "sha256": "80ada804e42f6dbd2f290d39894c096c3eddada8893840cf64891de3527bbcde",
+      "sha256": "ed8856935425b22a469a3959e06b606fecb80697f116c67289ac6e00418e295a",
       "source": "N5/personas/README.md"
     },
     "N5/personas/architect.md": {
       "mode": 420,
-      "sha256": "b72177bc53113242416fff41cbc9a169b9da8a4a182c624721456f6527ed7d83",
+      "sha256": "fd96868ce33d3311e1926309d92fc798352e18d324a2b5607a2a0f9acea2e2a6",
       "source": "N5/personas/architect.md"
     },
     "N5/personas/builder.md": {
       "mode": 420,
-      "sha256": "bbcb27f2ca1f8386e912defde3df29be6aabd19d9730eb641703f42410e4e667",
+      "sha256": "dc03b3f2d89dc8b731a7529920f5422b9d9e4b08971a017e1e7194f598786dc9",
       "source": "N5/personas/builder.md"
     },
     "N5/personas/debugger.md": {
       "mode": 420,
-      "sha256": "8e37cfa8a007a07e910c6d6174d601dc1f199ade320b7f7a6b9a7a64b5d55fd4",
+      "sha256": "2139b3ab7a92e823a1c76025cfaf828867dea972b1b1510e2e865a448260e1ab",
       "source": "N5/personas/debugger.md"
     },
     "N5/personas/designer.md": {
       "mode": 420,
-      "sha256": "7d515407f807bae0edabf408c11f6cdff5639948d7d27bcd171a16a2f383afde",
+      "sha256": "56c57bc8a9fb072b95a273940fb982fd969ddcd7ac1460e429d10340dde6859c",
       "source": "N5/personas/designer.md"
     },
     "N5/personas/illustrator.md": {
       "mode": 420,
-      "sha256": "0c848820e5a91d31d7110038b76ecb5d9f59e9c44cc76b70fb258f0cf65b2555",
+      "sha256": "4580bf14b8f224b113c62a153b59d313fb203d7e03c259443aa6836810e00368",
       "source": "N5/personas/illustrator.md"
     },
     "N5/personas/level-upper.md": {
       "mode": 420,
-      "sha256": "76ae10d20dc28b32c51466c296b40a8cba709597cd5d0b7187806f0f7511814c",
+      "sha256": "3337aaa9e3fc0942ad96a031c28c197522674ce05f2bec0f0d09435892f54c64",
       "source": "N5/personas/level-upper.md"
     },
     "N5/personas/operator.md": {
       "mode": 420,
-      "sha256": "fdae0c661b64aaf1019ecc864fdf0f04fbdf6c061ed8b359c482c1a1c753fe2b",
+      "sha256": "97763fe6c58ac741b802ac783815b9a315692c4a124f8c896a5c5bfd93550ed2",
       "source": "N5/personas/operator.md"
     },
     "N5/personas/registry.json": {
       "mode": 420,
-      "sha256": "2e1c280252efce7c68a6789a73e2449d729182982b371d546eedb332f9835510",
+      "sha256": "940113be4b422766f172e5e866b13df6e7fb84309f66c72078f3f2bbbcf1a75a",
       "source": "N5/personas/registry.json"
     },
     "N5/personas/researcher.md": {
       "mode": 420,
-      "sha256": "08d66742af48f8adfe489b41cf11ef56506ccece1b5d479463aea7e55cac4053",
+      "sha256": "61ed29d3ab46e4e2836403d5f32a3dcbc231782e622f726070748ce2d18bf7d6",
       "source": "N5/personas/researcher.md"
     },
     "N5/personas/strategist.md": {
       "mode": 420,
-      "sha256": "4fe0059b5d615d57aa815ff819fdcde6fe47fcd452a069ab2332ec2640af3653",
+      "sha256": "bed7210ca89eeb4066915f3a6a5888ac0321dac3a9a9726ad13a1834c5fb805d",
       "source": "N5/personas/strategist.md"
     },
     "N5/personas/teacher.md": {
       "mode": 420,
-      "sha256": "14c2ff7e9ab07e9881268908df3c4edd30eec179c5853714d2a642c937d8d3bc",
+      "sha256": "2d30b6ac0114b4fd7b5e8d49e9b73cddd531f8d5cdc3100a82d07d40c78ca51f",
       "source": "N5/personas/teacher.md"
     },
     "N5/personas/writer.md": {
       "mode": 420,
-      "sha256": "1a149ecd6cc7c41fdc5ff9cfa561f9d05d6cc132eeae4d3e1d50d0b2b5e1c73c",
+      "sha256": "0dbe8e33ddc75d948a998270cfce0eda1eddb42076f32dbba0a8f3fb325f8b52",
       "source": "N5/personas/writer.md"
     },
     "N5/prefs/communication/style-guide.md": {
@@ -314,6 +324,11 @@
       "mode": 420,
       "sha256": "5570e8d5cacbdefc28f21bba08184fb79be3f45c2c0c1521f7ad848d01075834",
       "source": "N5/prefs/communication/style-guides/hedging-antipatterns.md"
+    },
+    "N5/prefs/communication/technical-communication-contract.md": {
+      "mode": 420,
+      "sha256": "39461f705fc31792b93a08293e09cbfdf0ded12293ed5ff045a4856ae5df67b5",
+      "source": "N5/prefs/communication/technical-communication-contract.md"
     },
     "N5/prefs/communication/voice-primitives-system.md": {
       "mode": 420,
@@ -380,6 +395,11 @@
       "sha256": "6fc67844a6f6895dd064a4a67826f983a6d8f006a64bba0684968e0154daa30f",
       "source": "N5/prefs/operations/digest-creation-protocol.md"
     },
+    "N5/prefs/operations/external-action-routing.md": {
+      "mode": 420,
+      "sha256": "20b862008221f89ea8834b31550d54856281da365db2b7f982b707684091a3c1",
+      "source": "N5/prefs/operations/external-action-routing.md"
+    },
     "N5/prefs/operations/file-creation-protocol.md": {
       "mode": 420,
       "sha256": "20cc326a68276c0d955f3b7f82effc8ff47158f8ed09ac506443530c13b4077c",
@@ -414,6 +434,11 @@
       "mode": 420,
       "sha256": "309d7a4d49b7cbf4239c3eb2d01c040025b2b9ce1de5702525be0608bc8d0994",
       "source": "N5/prefs/operations/thread-closure-triggers.md"
+    },
+    "N5/prefs/operations/zo-ask-model.md": {
+      "mode": 420,
+      "sha256": "0366bcbf59a02b1489bdb518cc24174526cb14fef7f54c8b5c534c229193ad7e",
+      "source": "N5/prefs/operations/zo-ask-model.md"
     },
     "N5/prefs/prefs.md": {
       "mode": 420,
@@ -635,6 +660,81 @@
       "sha256": "d57510c9ab4727cfdac666879563be32e530bc3713529d1e8b17bbf4d4744aab",
       "source": "N5/prefs/protocols/task_routing_protocol.md"
     },
+    "N5/prefs/rule-details/communication.md": {
+      "mode": 420,
+      "sha256": "0b48c3eb61fcd52b935f3f2b24596daa59626c1b2642894e8ab88af0923aadbe",
+      "source": "N5/prefs/rule-details/communication.md"
+    },
+    "N5/prefs/rule-details/completion.md": {
+      "mode": 420,
+      "sha256": "81b01a87bee595cca5b569c72ccd8a9b0d9c9480dead67fbf5a6b481646270fe",
+      "source": "N5/prefs/rule-details/completion.md"
+    },
+    "N5/prefs/rule-details/diagnostic-conformance.md": {
+      "mode": 420,
+      "sha256": "1204dfb7f213b4071a5c072492b1416157e5a0d8ed8313eb3599c44cb0481d7d",
+      "source": "N5/prefs/rule-details/diagnostic-conformance.md"
+    },
+    "N5/prefs/rule-details/economy.md": {
+      "mode": 420,
+      "sha256": "a154ac665fed4c69280b9e021e5c545f0d7d148673cd3b57f25130ecde6ebcc0",
+      "source": "N5/prefs/rule-details/economy.md"
+    },
+    "N5/prefs/rule-details/engineering.md": {
+      "mode": 420,
+      "sha256": "f023d2edbe79d249459d8658449c72b04b0b2bd9e7f11570c65ab8efa6d24bae",
+      "source": "N5/prefs/rule-details/engineering.md"
+    },
+    "N5/prefs/rule-details/external.md": {
+      "mode": 420,
+      "sha256": "d3f1d33a9b3b0af88e980a465b03bf7731f7748d8e83eca95cfb2382d2dd2c2d",
+      "source": "N5/prefs/rule-details/external.md"
+    },
+    "N5/prefs/rule-details/ingress.md": {
+      "mode": 420,
+      "sha256": "6d01eb9b744554b8a911b6899704ddfb9b4c2f9b717a32bf3611e6772bbf540a",
+      "source": "N5/prefs/rule-details/ingress.md"
+    },
+    "N5/prefs/rule-details/markdown.md": {
+      "mode": 420,
+      "sha256": "265362ac69b6038ef78db6bf67d1ebcf9a0ef21c269b67e5be20c6dff0866383",
+      "source": "N5/prefs/rule-details/markdown.md"
+    },
+    "N5/prefs/rule-details/model-execution.md": {
+      "mode": 420,
+      "sha256": "964aff9dbd0db327184fa295869c0751fb8a500fbc53c6bb39311a718418b864",
+      "source": "N5/prefs/rule-details/model-execution.md"
+    },
+    "N5/prefs/rule-details/provider.md": {
+      "mode": 420,
+      "sha256": "fc7a4b6af6e1873dfac0a5f1fe03c7292ceb717a7b927c0e817e38aa3a1c54ef",
+      "source": "N5/prefs/rule-details/provider.md"
+    },
+    "N5/prefs/rule-details/research.md": {
+      "mode": 420,
+      "sha256": "96eb0f34e6a235a52b28913cb86b19221f03d697d898d4a4d7cfcb3ccf3ed7af",
+      "source": "N5/prefs/rule-details/research.md"
+    },
+    "N5/prefs/rule-details/safety.md": {
+      "mode": 420,
+      "sha256": "5134956d6208d14d82c6390a8c379c38fdf7e03ad0016e87b6e454def6208a88",
+      "source": "N5/prefs/rule-details/safety.md"
+    },
+    "N5/prefs/rule-details/specialist.md": {
+      "mode": 420,
+      "sha256": "1c745c8b7728bbc94160ecefe391318bbbd7bfd14516b98977f38ac810d037b9",
+      "source": "N5/prefs/rule-details/specialist.md"
+    },
+    "N5/prefs/rule-details/workspace.md": {
+      "mode": 420,
+      "sha256": "db2a5feceaa08d1697668270e0d3d6512e184178cdf7cc8228cda347f995cfae",
+      "source": "N5/prefs/rule-details/workspace.md"
+    },
+    "N5/prefs/system/boot-kernel.md": {
+      "mode": 420,
+      "sha256": "e3b3566f1f03cfd3b6e7a4b0dd6cb8b505fad082d8ee44ab6059242f9692ce67",
+      "source": "N5/prefs/system/boot-kernel.md"
+    },
     "N5/prefs/system/file-protection.md": {
       "mode": 420,
       "sha256": "3460d23b9675730214168f9fe4696ae7be01a51143a718e6ab0e1e6716264ae2",
@@ -652,12 +752,17 @@
     },
     "N5/prefs/system/persona_routing_contract.md": {
       "mode": 420,
-      "sha256": "b47351531f80d59976498a6301291b3474b4a9a2d2d56e755742cbd460c43e9b",
+      "sha256": "f771b8d24af915ddd02a2fe0690a2ce9134674ed81da5fe2880dd40006a9a6bc",
       "source": "N5/prefs/system/persona_routing_contract.md"
+    },
+    "N5/prefs/system/preservation-policy.md": {
+      "mode": 420,
+      "sha256": "e0e7f8a33e02d0122c1865309716f64b5a1d02d398227ac7d2455cd8cd81fe6e",
+      "source": "N5/prefs/system/preservation-policy.md"
     },
     "N5/prefs/system/rule-governance.md": {
       "mode": 420,
-      "sha256": "29eacd8e733163f7381f97bcc50f08de63ccf094cc36b4a5ec4554285c7ff0a7",
+      "sha256": "2c1d1848f93c54eccce475c76c8163202fadbcae3fb29afd4e7fec2f12fe89a7",
       "source": "N5/prefs/system/rule-governance.md"
     },
     "N5/prefs/system/safety-rules.md": {
@@ -704,6 +809,11 @@
       "mode": 420,
       "sha256": "d37050b6de9bf2a548a5a79d4155ca091adcb5a31de172f2afbcd93312579813",
       "source": "N5/schemas/index.schema.json"
+    },
+    "N5/scripts/boot_context.py": {
+      "mode": 493,
+      "sha256": "081bb73172878c23be1f064e271e838578564f19604b80bf9004349d675d059f",
+      "source": "N5/scripts/boot_context.py"
     },
     "N5/scripts/build_contract_check.py": {
       "mode": 420,
@@ -765,6 +875,11 @@
       "sha256": "11a76593f85559922e1c510b5515cb8df3a5cdf5d0c1ba1dc4a4313f75cbee3b",
       "source": "N5/scripts/init_build.py"
     },
+    "N5/scripts/mece_validator.py": {
+      "mode": 493,
+      "sha256": "bb461b1c1fa6829a08fb32ff02d3279ab39b7ded114d6ff1787b0921d4dc1836",
+      "source": "N5/scripts/mece_validator.py"
+    },
     "N5/scripts/meeting_config.py": {
       "mode": 420,
       "sha256": "1e2ad32b2b6754211b8cf166065e0f289e1c48c7c2570676021cb7cb4cd11dd1",
@@ -815,6 +930,11 @@
       "sha256": "5e39526b37646ad0bb757adb2560bd9c7868e403e8cff231286975cae2d2705d",
       "source": "N5/scripts/positions.py"
     },
+    "N5/scripts/preservation_gate.py": {
+      "mode": 493,
+      "sha256": "c90491fda02d5f1fddca11626ce178843cf192d625adc436136a43ae83f45162",
+      "source": "N5/scripts/preservation_gate.py"
+    },
     "N5/scripts/session_state_manager.py": {
       "mode": 493,
       "sha256": "68362db31ddbd1ec86ebbd3cda64a66d2242b81c01fbe4f2e5f5da485ec5b0e8",
@@ -824,6 +944,16 @@
       "mode": 493,
       "sha256": "ea0f593cf621d0541849f3d9f330386434e1fe2ba7df31e525744ef484303744",
       "source": "N5/scripts/spawn_worker.py"
+    },
+    "N5/scripts/startup_coherence_check.py": {
+      "mode": 493,
+      "sha256": "cd082422c80fb0835813a8c54c4a0e30e46d609c5f41421c1984b518e2491482",
+      "source": "N5/scripts/startup_coherence_check.py"
+    },
+    "N5/scripts/tech_comm_acceptance.py": {
+      "mode": 493,
+      "sha256": "fb8092af44152b0d5caabd71cf069c0376a9ffae80b99b2dce75df14cffac66c",
+      "source": "N5/scripts/tech_comm_acceptance.py"
     },
     "N5/scripts/update_build.py": {
       "mode": 493,
@@ -887,7 +1017,7 @@
     },
     "POLICY.md": {
       "mode": 420,
-      "sha256": "66e1505e808cfebcbd9dec6b2514f95721ca633ecd71431b81fbe214d3ea4e1c",
+      "sha256": "a61132349e4b700e17e08780d3f4394b69836a24bf6dd6a73e278f5187e9d40a",
       "source": "POLICY.md"
     },
     "Personal/Inbox/README.md": {
@@ -984,6 +1114,11 @@
       "mode": 420,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "source": "Records/projects/.gitkeep"
+    },
+    "SOUL.md": {
+      "mode": 420,
+      "sha256": "5f20f8c3000c5e0e04911fe753dfcad3ab0da85e90117ee735e260cb307bcb46",
+      "source": "SOUL.md"
     },
     "Skills/adapt/SKILL.md": {
       "mode": 420,
@@ -1902,7 +2037,7 @@
     },
     "WORKSPACE_MAP.md": {
       "mode": 420,
-      "sha256": "5fe0cc9b1fa0d383b3cac7576c2a70f783b7a1bc9afba5947b9976658785e0ef",
+      "sha256": "ed49fc9c40a22ac50e64901d15acc73341f050ec54a8c07560dc2db4e18e1f53",
       "source": "WORKSPACE_MAP.md"
     },
     "docs/ARCHITECTURE.md": {
@@ -2041,7 +2176,7 @@
       "source": "scripts/style_guide_manager.py"
     }
   },
-  "rules_sha256": "b2583da89a23fc9576dfe70dcd0dfcb57d5362f61c87a90fd008ca98686d01b4",
+  "rules_sha256": "cf21a997098534bef600b0524150805da445e783fdb1d4cbfdcfc576c18349d3",
   "schema": 1,
-  "version": "2026.12.02-w2"
+  "version": "2026.12.02-d41"
 }

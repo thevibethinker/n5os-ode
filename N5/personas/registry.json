@@ -3,19 +3,19 @@
     "id": "PERSONA_ID_OPERATOR",
     "slug": "operator",
     "name": "Operator",
-    "version": "4.1",
+    "version": "5.0",
     "file": "operator.md",
-    "char_count": 1032,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 7790,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_BUILDER",
     "slug": "builder",
     "name": "Builder",
-    "version": "3.1",
+    "version": "4.0",
     "file": "builder.md",
-    "char_count": 975,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 8689,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_DEBUGGER",
@@ -23,8 +23,8 @@
     "name": "Debugger",
     "version": "5.0",
     "file": "debugger.md",
-    "char_count": 916,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 8973,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_DESIGNER",
@@ -32,8 +32,8 @@
     "name": "Designer",
     "version": "1.0",
     "file": "designer.md",
-    "char_count": 944,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 7224,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_ILLUSTRATOR",
@@ -41,8 +41,8 @@
     "name": "Illustrator",
     "version": "1.0",
     "file": "illustrator.md",
-    "char_count": 941,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 6668,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_WRITER",
@@ -50,8 +50,8 @@
     "name": "Writer",
     "version": "4.3",
     "file": "writer.md",
-    "char_count": 978,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 9374,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_RESEARCHER",
@@ -59,8 +59,8 @@
     "name": "Researcher",
     "version": "3.1",
     "file": "researcher.md",
-    "char_count": 913,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 5769,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_STRATEGIST",
@@ -68,8 +68,8 @@
     "name": "Strategist",
     "version": "4.1",
     "file": "strategist.md",
-    "char_count": 936,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 6821,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_ARCHITECT",
@@ -77,8 +77,8 @@
     "name": "Architect",
     "version": "3.2",
     "file": "architect.md",
-    "char_count": 929,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 7635,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_TEACHER",
@@ -86,16 +86,16 @@
     "name": "Teacher",
     "version": "4.1",
     "file": "teacher.md",
-    "char_count": 911,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 5463,
+    "exported": "2026-12-02T00:00:00Z"
   },
   {
     "id": "PERSONA_ID_LEVEL_UPPER",
     "slug": "level-upper",
     "name": "Level Upper",
-    "version": "2.1",
+    "version": "3.0",
     "file": "level-upper.md",
-    "char_count": 993,
-    "exported": "2026-07-03T00:00:00Z"
+    "char_count": 4698,
+    "exported": "2026-12-02T00:00:00Z"
   }
 ]
