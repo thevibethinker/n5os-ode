@@ -417,6 +417,17 @@ def create_record(
         now,
         1 if content else 0,
     ))
+    for tag in (tags or "").split(","):
+        token = tag.strip()
+        if not token:
+            continue
+        key, separator, value = token.partition(":")
+        if not separator:
+            key, value = "category", key
+        conn.execute(
+            "INSERT OR IGNORE INTO tags (item_id, tag_key, tag_value) VALUES (?, ?, ?)",
+            (record_id, key.strip(), value.strip()),
+        )
     conn.commit()
     
     return record_id

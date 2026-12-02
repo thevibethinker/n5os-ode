@@ -38,7 +38,7 @@
     },
     "Knowledge/README.md": {
       "mode": 420,
-      "sha256": "db3f874426cdfd28e7530aa17a9d52cbb1b3b7790cf850798195cda72ca95fa5",
+      "sha256": "b9fdf164503ad6c03d8959efa8006ed037be75bf68b937ac07e88e97664e140f",
       "source": "Knowledge/README.md"
     },
     "Knowledge/architectural/building_fundamentals.md": {
@@ -893,17 +893,17 @@
     },
     "N5/scripts/content_ingest.py": {
       "mode": 420,
-      "sha256": "1dbfb028353e2b41e8382cef252747f19fa0ff3626651200c7f2704c7e0476c8",
+      "sha256": "7a35928ae5b732a6a5255b1632b56a17ead51cea0b46bb40c90120c54b724325",
       "source": "N5/scripts/content_ingest.py"
     },
     "N5/scripts/content_library.py": {
       "mode": 420,
-      "sha256": "d61e3622926127a454e49438ce2f486e48d721660e1a71e10a276c1c11a5f3bb",
+      "sha256": "d00c7d3bd7cba2e228c3f0c4c6ed16da773d70e06fa20d6585cde848b0b07701",
       "source": "N5/scripts/content_library.py"
     },
     "N5/scripts/content_query.py": {
       "mode": 420,
-      "sha256": "df340513a9f3379d64c85bb6bcd6d1a7f9bc2e033d4f5d6460bb7d66fed23a0c",
+      "sha256": "5d85e147eaa4e3ecd43ea574ddabcd2153301845916c8ba3e5a63f015e16f151",
       "source": "N5/scripts/content_query.py"
     },
     "N5/scripts/conversation_end_router.py": {
@@ -1793,7 +1793,7 @@
     },
     "docs/content-library-quick-reference.md": {
       "mode": 420,
-      "sha256": "8ab8b84796e6da4ebfa0303e5318019e45c8ccff7f3795af88f76bac02c0fe70",
+      "sha256": "cc05582f34b5d8442ddbeb0215d948a09a4e76227ed7c3aa78915a72d2679fd9",
       "source": "docs/content-library-quick-reference.md"
     },
     "docs/licenses/anthropic-APACHE-2.0": {

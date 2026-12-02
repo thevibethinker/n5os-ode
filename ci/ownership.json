@@ -955,7 +955,6 @@
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
         "N5/scripts/content_library.py",
-        "N5/scripts/content_query.py",
         "docs/content-library-quick-reference.md"
       ]
     },

@@ -1,7 +1,7 @@
 ---
 created: 2026-01-15
-last_edited: 2026-01-15
-version: 1.0
+last_edited: 2026-12-02
+version: 1.1
 provenance: n5os-ode-v1
 ---
 
@@ -34,22 +34,18 @@ This directory stores long-term reference material — things you want to keep, 
 Knowledge/
 ├── content-library/        # Ingested content
 │   ├── articles/           # Web articles
-│   └── notes/              # Your notes
+│   └── snippets/           # Short text notes
 └── [your categories]/      # Custom folders
 ```
 
 ### Content Library
 
-The `content-library/` subdirectory is managed by the content ingest system:
+The content ingester records local text files in the library database. Source
+files stay in place unless `--move` is explicitly requested. Web-saving tools
+and semantic indexes require separate integration.
 
-```
-# Save an article
-@save_webpage https://example.com/great-article
-
-# The article is automatically:
-# 1. Downloaded as markdown
-# 2. Moved to content-library/articles/
-# 3. Indexed in the database
+```bash
+python3 N5/scripts/content_ingest.py /path/to/article.md --type article --dry-run
 ```
 
 ### Custom Folders
@@ -98,11 +94,8 @@ See [SEMANTIC_MEMORY.md](../docs/SEMANTIC_MEMORY.md) for setup.
 
 ### From Web
 
-When you save articles using `@save_webpage`, they're automatically:
-1. Downloaded as markdown
-2. Moved to `content-library/articles/`
-3. Added to the database (if configured)
-4. Indexed for semantic search (if enabled)
+After a separately authorized web save, pass the resulting local Markdown file
+to the ingester. Saving a webpage does not automatically update this library.
 
 ### Manual Addition
 
@@ -114,9 +107,9 @@ Knowledge/
     └── my-notes-on-databases.md
 ```
 
-For semantic indexing, run:
+For local library indexing, run:
 ```bash
-python3 N5/scripts/content_ingest.py "Knowledge/technical/my-notes.md" --type note
+python3 N5/scripts/content_ingest.py "Knowledge/technical/my-notes.md" --type snippet
 ```
 
 ---
@@ -136,7 +129,7 @@ Include metadata for future reference:
 ---
 created: 2026-01-15
 source: https://example.com/article
-tags: [databases, architecture]
+tags: topic:databases,category:architecture
 ---
 ```
 

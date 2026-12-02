@@ -15,8 +15,7 @@ import json
 import sqlite3
 from datetime import datetime
 from pathlib import Path
-
-DB_PATH = Path(os.environ.get("N5OS_WORKSPACE", ".")) / "N5/data/content_library.db"
+from content_library import ContentLibrary, DB_PATH
 
 
 def format_duration(seconds: int | None) -> str:
@@ -46,7 +45,7 @@ def query_items(
     
     Args:
         content_type: Filter by content_type (article, audio, video, image, etc.)
-        tag: Filter by tag (needs-transcription, transcribed, etc.)
+        tag: Filter by tag (key:value; a plain value uses the category key)
         search: Search in title and content
         limit: Max results
         include_deprecated: Include deprecated items
@@ -55,6 +54,7 @@ def query_items(
     Returns:
         List of matching items
     """
+    ContentLibrary(DB_PATH)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
@@ -71,8 +71,11 @@ def query_items(
         params.append(content_type)
     
     if tag:
-        conditions.append("tags LIKE ?")
-        params.append(f'%"{tag}"%')
+        key, separator, value = tag.partition(":")
+        if not separator:
+            key, value = "category", key
+        conditions.append("EXISTS (SELECT 1 FROM tags t WHERE t.item_id = items.id AND t.tag_key = ? AND t.tag_value = ?)")
+        params.extend([key.strip(), value.strip()])
     
     if search:
         conditions.append("(title LIKE ? OR content LIKE ?)")
@@ -80,10 +83,12 @@ def query_items(
     
     where_clause = " AND ".join(conditions) if conditions else "1=1"
     
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(items)")}
+    media_columns = ", ".join(name if name in columns else f"NULL AS {name}" for name in (
+        "file_path", "mime_type", "duration_seconds", "dimensions", "transcript_path"))
     query = f"""
-        SELECT id, title, content_type, tags, created_at, updated_at,
-               file_path, mime_type, duration_seconds, dimensions,
-               transcript_path, source_file_path, url
+        SELECT id, title, content_type, created_at, updated_at,
+               {media_columns}, source_file_path, url
         FROM items
         WHERE {where_clause}
         ORDER BY updated_at DESC
@@ -93,19 +98,13 @@ def query_items(
     
     cursor.execute(query, params)
     rows = cursor.fetchall()
-    conn.close()
-    
     items = []
     for row in rows:
         item = dict(row)
-        # Parse tags JSON
-        if item.get("tags"):
-            try:
-                item["tags"] = json.loads(item["tags"])
-            except:
-                item["tags"] = []
+        item["tags"] = [f"{tag['tag_key']}:{tag['tag_value']}" for tag in conn.execute(
+            "SELECT tag_key, tag_value FROM tags WHERE item_id = ? ORDER BY tag_key, tag_value", (item["id"],))]
         items.append(item)
-    
+    conn.close()
     return items
 
 
@@ -139,7 +138,7 @@ def print_brief(items: list[dict]):
     
     for item in items:
         duration = format_duration(item.get("duration_seconds"))
-        loc = item.get("file_path") or item.get("url") or "-"
+        loc = item.get("file_path") or item.get("source_file_path") or item.get("url") or "-"
         print(f"[{item['content_type']}] {item['title']} ({duration}) - {loc}")
 
 
@@ -154,7 +153,7 @@ def main():
     )
     parser.add_argument(
         "--tag",
-        help="Filter by tag (needs-transcription, transcribed, etc.)"
+        help="Filter by tag (key:value; a plain value uses the category key)"
     )
     parser.add_argument(
         "--search", "-s",

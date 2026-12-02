@@ -1,235 +1,76 @@
 ---
 created: 2025-11-17
-last_edited: 2026-03-18
-version: 2.0
+last_edited: 2026-12-02
+version: 3.0
+provenance: ode-core D5.1; corrected against current CLI and offline fixtures
 ---
-
 # Content Library Quick Reference
 
-**Database:** `N5/data/content_library.db`  
-**CLI Tools:**
-- `N5/scripts/content_library.py` — DB operations (search, add, get, stats)
-- `N5/scripts/content_query.py` — Quick query interface
-- `N5/scripts/content_ingest.py` — File ingestion with normalization pipeline
+The local SQLite library is stored in `N5/data/content_library.db` under the
+installed workspace. `N5OS_WORKSPACE` can select another workspace explicitly.
+The first ingest creates an empty schema. Existing incompatible schemas require
+a separately reviewed migration; the tools do not migrate them automatically.
 
-**Status:** Active (v5 normalization pipeline)
-
----
-
-## Ingesting Content
+## Ingest a text file
 
 ```bash
-# Auto-detect type and ingest
-python3 N5/scripts/content_ingest.py /path/to/article.md
-
-# Specify type explicitly
-python3 N5/scripts/content_ingest.py /path/to/file.md --type article
-
-# Preview without changes
-python3 N5/scripts/content_ingest.py /path/to/file.md --dry-run
-
-# Ingest and move to canonical location
-python3 N5/scripts/content_ingest.py /path/to/file.md --move
-
-# Add tags
-python3 N5/scripts/content_ingest.py /path/to/file.md --tags "authored,medium"
-
-# Skip normalization (keep raw content)
-python3 N5/scripts/content_ingest.py /path/to/file.md --no-normalize
+python3 N5/scripts/content_ingest.py /path/to/article.md --type article --dry-run
+python3 N5/scripts/content_ingest.py /path/to/article.md --type article --tags "topic:research,audience:team"
 ```
 
-### Content Types
-| Type | Canonical Location | Auto-Detection |
-|------|-------------------|----------------|
-| `article` | `Knowledge/content-library/articles/` | Substack, Medium, news sites |
-| `link` | `Knowledge/content-library/links/` | URLs with frontmatter (default) |
-| `social-post` | `Knowledge/content-library/social-posts/` | X/Twitter, LinkedIn URLs |
-| `profile` | `Knowledge/content-library/profiles/` | LinkedIn /in/ pages |
-| `resource` | `Knowledge/content-library/resources/` | Docs, GitHub repos |
-| `snippet` | `Knowledge/content-library/snippets/` | Short text blocks |
-| `reflection` | `Knowledge/content-library/reflections/` | Personal reflections |
-| `conversation` | `Knowledge/content-library/conversations/` | Chat transcripts |
+The source stays in place by default. `--move` explicitly moves it to a canonical
+folder under `Knowledge/content-library/` and refuses an existing destination.
+`--dry-run` writes no database, source or log changes. Re-ingesting the same
+source path skips its existing record. `--no-normalize` preserves raw body text
+in the stored representation. `--quiet` returns JSON and still exits nonzero on
+failure.
 
-### Normalization Pipeline (v5)
-When `--normalize` is enabled (default):
-1. **Classification** — Detect content mode (article, link, profile, social)
-2. **Trafilatura extraction** — Extract clean text from HTML companion files
-3. **Boilerplate removal** — Strip navigation, ads, cookie banners
-4. **Summary generation** — Extract first meaningful paragraph as summary
+The ingester reads UTF-8 text; a content-type label does not add binary PDF,
+audio or video extraction. Its accepted labels are article, deck, paper, book,
+framework, social-post, inspiration, link, snippet, podcast, video, quote,
+personal and transcript. Use a label only for records authorized in this
+workspace. Labels do not grant transfer permission.
 
----
+Comma-separated ingestion tags use `key:value`. A plain value uses the category
+key. Prefer distinct keys when using the dictionary-shaped item API. Tags are
+stored in the canonical tags table and can be searched after ingestion.
 
-## Searching the Library
+Normalization uses local heuristics and extracts the first useful paragraph;
+it makes no AI call. HTML companion extraction additionally needs the optional
+Trafilatura package. This script does not wire web-saving tools or semantic
+search automatically.
+
+## Search and inspect
 
 ```bash
-# Text search
-python3 N5/scripts/content_library.py search --query "trial"
-
-# Filter by type
-python3 N5/scripts/content_library.py search --query "trial" --type link
-
-# Search by tag
-python3 N5/scripts/content_library.py search --tag purpose=scheduling
-
-# Combined search
-python3 N5/scripts/content_library.py search --query "demo" --tag audience=prospects
+python3 N5/scripts/content_library.py search --query "trial" --json
+python3 N5/scripts/content_library.py search --content-type article --tags topic:research audience:team
+python3 N5/scripts/content_library.py search --query "demo" --tags audience:team
+python3 N5/scripts/content_library.py search --limit 50
+python3 N5/scripts/content_library.py get ITEM_ID --json
+python3 N5/scripts/content_library.py tags
+python3 N5/scripts/content_library.py list-types
+python3 N5/scripts/content_library.py stats
 ```
 
-### Get specific item
-```bash
-python3 N5/scripts/content_library.py get --id trial_code_general
-```
+All supplied tag filters must match. `--content-type` accepts the stored label;
+`--type` is a legacy alias with a narrower fixed choice list. There are no
+`add`, `list`, `deprecate` or `sync` CLI commands. The Python API provides
+`add` and `deprecate` for explicitly authorized code use.
 
-### Add new item
-```bash
-# Add link
-python3 N5/scripts/content_library.py add \
-  --id new_link \
-  --type link \
-  --title "New Link Title" \
-  --url "https://example.com" \
-  --tag purpose=demo \
-  --tag entity=your_company
-
-# Add snippet
-python3 N5/scripts/content_library.py add \
-  --id bio_short \
-  --type snippet \
-  --title "Short Bio" \
-  --content "Example bio snippet..." \
-  --tag audience=investors
-```
-
-### List all items
-```bash
-python3 N5/scripts/content_library.py list --limit 50
-```
-
-### Deprecate item
-```bash
-python3 N5/scripts/content_library.py deprecate --id old_link
-```
-
----
-
-## Database Statistics
+The separate display CLI supports JSON, a table, or brief lines:
 
 ```bash
-# View item counts
-sqlite3 N5/data/content_library.db "
-SELECT 
-  COUNT(*) as total,
-  SUM(CASE WHEN type='link' THEN 1 ELSE 0 END) as links,
-  SUM(CASE WHEN type='snippet' THEN 1 ELSE 0 END) as snippets
-FROM items WHERE deprecated=0;
-"
-
-# View all tags
-sqlite3 N5/data/content_library.db "
-SELECT DISTINCT tag_key FROM tags ORDER BY tag_key;
-"
-
-# View items by tag
-sqlite3 N5/data/content_library.db "
-SELECT i.title, t.tag_value 
-FROM items i 
-JOIN tags t ON i.id = t.item_id 
-WHERE t.tag_key='purpose' 
-ORDER BY i.title;
-"
+python3 N5/scripts/content_query.py --search "trial" --type article --tag topic:research --format json
+python3 N5/scripts/content_query.py --limit 20 --format brief
 ```
 
----
+Optional media columns are returned as null when the database has no media
+extension. The core distribution does not install a media ingestion pipeline.
 
-## Common Link Categories
+## Storage
 
-### Meeting Scheduling
-- **Tag:** `purpose=scheduling`
-- **Examples:** Calendly links, meeting booking URLs
-
-### Product Trials
-- **Query:** `trial`
-- **Examples:** Signup links, trial access codes
-
-### Demos & Resources
-- **Query:** `demo`
-- **Examples:** Product walkthroughs, demo videos
-
-### Company Info
-- **Tag:** `entity=your_company`
-- **Examples:** Homepage, LinkedIn, pitch decks
-
----
-
-## Integration with Follow-Up Email Generator
-
-The Follow-Up Email Generator automatically queries the database when generating emails:
-
-**Workflow:**
-1. AI reads meeting commitments from S-shape meeting artifacts (especially S02)
-2. AI detects promise to share link
-3. AI queries database: `search --query "[keyword]"`
-4. AI inserts correct URL into email
-
-**No manual lookup required!**
-
----
-
-## Maintenance Tips
-
-### Weekly
-- Review recent items: `list --limit 20`
-- Check for duplicates
-
-### Monthly
-- Audit deprecated items
-- Verify URLs still valid
-- Update tags as needed
-
-### When adding new links
-- Use consistent naming: `entity_category_specifics`
-- Add relevant tags: `purpose`, `audience`, `entity`
-- Include notes for context
-
----
-
-## Schema Reference
-
-**Items table:**
-- `id`: Unique identifier
-- `type`: "link" or "snippet"
-- `title`: Human-readable name
-- `content`: Snippet text (for snippets) or URL (for links)
-- `url`: URL (for links)
-- `deprecated`: 0 (active) or 1 (deprecated)
-- `tags`: Multi-value tags in separate table
-
-**Common tags:**
-- `purpose`: scheduling, trial, demo, reference, etc.
-- `audience`: general, investors, prospects, friends, etc.
-- `entity`: owner, your_company, etc.
-- `duration`: 15min, 30min, 45min (for meeting links)
-
----
-
-## Examples
-
-### Find meeting booking link for 30-minute calls
-```bash
-python3 N5/scripts/content_library.py search --tag duration=30min
-```
-
-### Find all company-related links
-```bash
-python3 N5/scripts/content_library.py search --tag entity=your_company
-```
-
-### Get trial link for career centers
-```bash
-python3 N5/scripts/content_library.py get --id trial_code_career_centers
-```
-
----
-
-*Last updated: 2026-03-18*
-
+`items.content_type` is the current type; `items.type` is a legacy field.
+`source_file_path` records the ingested file. The separate `tags` table stores
+item ID, key and value. Runtime records are private to the installed workspace;
+public Ode contains no database or company records.

@@ -248,13 +248,13 @@ class ContentLibrary:
         # Parse tag filter and build SQL conditions
         tag_filter = self._parse_tag_filter(tags)
         tag_join = ""
+        tag_params = []
         if tag_filter:
             # For each tag requirement, we need to join to ensure ALL tags match
             for i, (key, value) in enumerate(tag_filter.items()):
                 alias = f"t{i}"
                 tag_join += f" JOIN tags {alias} ON i.id = {alias}.item_id AND {alias}.tag_key = ? AND {alias}.tag_value = ?"
-                params.insert(len(params), key)
-                params.insert(len(params), value)
+                tag_params.extend([key, value])
         
         where_clause = " AND ".join(conditions) if conditions else "1=1"
         
@@ -265,7 +265,7 @@ class ContentLibrary:
             ORDER BY i.updated_at DESC
             LIMIT ?
         """
-        params.append(limit)
+        params = tag_params + params + [limit]
         
         rows = conn.execute(sql, params).fetchall()
         

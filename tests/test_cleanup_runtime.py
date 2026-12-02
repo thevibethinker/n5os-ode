@@ -140,3 +140,73 @@ def test_quiet_ingestion_reports_missing_input_as_failure(tmp_path):
     assert result.returncode == 1
     assert json.loads(result.stdout)["status"] == "error"
     assert not (tmp_path / "recipient").exists()
+
+
+@pytest.mark.parametrize("filters", [
+    {"query": "Wanted"},
+    {"item_type": "article"},
+    {"content_type": "article"},
+    {"subtype": "brief"},
+    {"query": "Wanted", "content_type": "article", "subtype": "brief"},
+])
+def test_combined_tag_search_respects_each_filter(tmp_path, filters):
+    library = module("content_library", "N5/scripts/content_library.py")
+    lib = library.ContentLibrary(tmp_path / "library.db")
+    lib.add("wanted", "article", "Wanted note", subtype="brief",
+            tags={"topic": "research", "audience": "team"})
+    lib.add("wrong-tag", "article", "Wanted unrelated", subtype="brief",
+            tags={"topic": "other", "audience": "team"})
+    lib.add("wrong-filter", "paper", "Unrelated note", subtype="long",
+            tags={"topic": "research", "audience": "team"})
+    found = lib.search(tags=["topic:research", "audience:team"], **filters)
+    assert [item.id for item in found] == ["wanted"]
+    assert found[0].tags == {"topic": "research", "audience": "team"}
+
+
+def test_ingested_tags_are_searchable_and_read_back(tmp_path):
+    source = tmp_path / "tagged.md"
+    content = "---\ntitle: Wanted note\ntags: audience:team\n---\nResearch fixture.\n"
+    source.write_text(content)
+    workspace = tmp_path / "recipient"
+    workspace.mkdir()
+    env = {**os.environ, "N5OS_WORKSPACE": str(workspace), "ZO_ASK_DISABLED": "1"}
+    command = [sys.executable, str(ROOT / "N5/scripts/content_ingest.py"), str(source),
+               "--type", "article", "--tags", "topic:research,fixture", "--quiet"]
+    preview = subprocess.run(command + ["--dry-run"], env=env, capture_output=True, text=True)
+    assert preview.returncode == 0, preview.stderr
+    assert list(workspace.iterdir()) == []
+    first = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert first.returncode == 0, first.stderr
+    record_id = json.loads(first.stdout)["record_id"]
+    library = module("content_library", "N5/scripts/content_library.py")
+    lib = library.ContentLibrary(workspace / "N5/data/content_library.db")
+    assert lib.list_tags() == ["audience:team", "category:fixture", "topic:research"]
+    assert lib.get(record_id).tags == {"audience": "team", "category": "fixture", "topic": "research"}
+    assert [item.id for item in lib.search(query="Wanted", content_type="article", tags={"topic": "research"})] == [record_id]
+    again = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert again.returncode == 0, again.stderr
+    assert json.loads(again.stdout)["status"] == "skipped"
+    assert lib.list_tags() == ["audience:team", "category:fixture", "topic:research"]
+    assert source.read_text() == content
+
+
+def test_content_query_reads_fresh_library_without_media_extension(tmp_path):
+    library = module("content_library", "N5/scripts/content_library.py")
+    workspace = tmp_path / "recipient"
+    lib = library.ContentLibrary(workspace / "N5/data/content_library.db")
+    lib.add("fixture", "article", "Fixture note", tags={"topic": "research"})
+    env = {**os.environ, "N5OS_WORKSPACE": str(workspace), "ZO_ASK_DISABLED": "1"}
+    command = [sys.executable, str(ROOT / "N5/scripts/content_query.py"),
+               "--search", "Fixture", "--type", "article", "--tag", "topic:research"]
+    result = subprocess.run(command + ["--format", "json"], env=env, cwd=tmp_path,
+                            capture_output=True, text=True)
+    assert result.returncode == 0, result.stderr
+    rows = json.loads(result.stdout)
+    assert [item["id"] for item in rows] == ["fixture"]
+    assert rows[0]["tags"] == ["topic:research"]
+    assert rows[0]["duration_seconds"] is None
+    for output_format in ["table", "brief"]:
+        rendered = subprocess.run(command + ["--format", output_format], env=env,
+                                  cwd=tmp_path, capture_output=True, text=True)
+        assert rendered.returncode == 0, rendered.stderr
+        assert "Fixture note" in rendered.stdout
