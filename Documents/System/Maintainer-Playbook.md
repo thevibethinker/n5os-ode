@@ -2,7 +2,7 @@
 created: 2026-05-12
 last_edited: 2026-05-15
 version: 1.1
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Maintainer Playbook
@@ -25,7 +25,7 @@ Maintainer handles:
 - index maintenance (formerly Librarian)
 
 Maintainer does not:
-- delete, move, restore, push, publish, or externally commit without Owner's explicit authorization
+- delete, move, restore, push, publish, or externally commit without the owner's explicit authorization
 - replace Operator, Builder, Pulse, or close skills
 - make semantic build judgments that belong to the active specialist
 
@@ -108,7 +108,7 @@ Prefer incremental commits when the change has a coherent rollback boundary. Avo
    python3 N5/scripts/n5_git_check.py --dry-run
    ```
 6. Stage only the coherent unit being committed.
-7. Commit only when Owner has explicitly authorized the commit or the active workflow already includes commit authorization.
+7. Commit only when the owner has explicitly authorized the commit or the active workflow already includes commit authorization.
 8. Report:
    - what was committed or left uncommitted
    - what was ignored or should be ignored

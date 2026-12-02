@@ -11,7 +11,7 @@ metadata:
 created: 2026-06-10
 last_edited: 2026-06-10
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Pulse Interview
@@ -68,7 +68,7 @@ These are strategic quality gates at high-risk junctures.
 | Frontend | After components, before deploy |
 | Integration | After both sides built, before E2E |
 
-### 6. What should Owner learn from this build?
+### 6. What should the owner learn from this build?
 These inform the Learning Landscape in the plan.
 - Which technical concepts are new?
 - Which decisions have the highest pedagogical value?

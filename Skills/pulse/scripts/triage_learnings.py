@@ -130,7 +130,7 @@ SYSTEM (infrastructure/tooling - goes to SYSTEM_LEARNINGS.json):
 - Channel constraints (SMS limits, etc.)
 - Parsing/data format handling
 
-PERSONAL (domain knowledge - goes to Owner's Knowledge base):
+PERSONAL (domain knowledge - goes to the owner's Knowledge base):
 - Product design insights
 - UX principles
 - Research findings about human behavior
@@ -325,7 +325,7 @@ def generate_review_batch(scored_learnings: list[dict], category: str, threshold
         process_cmd = f"python3 Skills/pulse/scripts/process_learning_review.py N5/review/learnings/{date_str}_system-learnings-review.md"
     else:
         title = "Personal Knowledge Promotion Review"
-        description = "Domain expertise, frameworks, and insights → Owner's Knowledge Base"
+        description = "Domain expertise, frameworks, and insights → the owner's Knowledge Base"
         destination = "`Personal/Knowledge/Learnings/` (indexed to N5 Brain)"
         process_cmd = f"python3 Skills/pulse/scripts/process_learning_review.py N5/review/learnings/{date_str}_personal-learnings-review.md"
     

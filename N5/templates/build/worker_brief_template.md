@@ -53,7 +53,7 @@ python3 N5/scripts/validate_worker_launch.py {{SLUG}} W{{WAVE}}.{{SEQ}}
 - Close this conversation immediately
 - Report to orchestrator that launch was blocked
 
-**If you need to override (Owner explicitly authorized):**
+**If you need to override (the owner explicitly authorized):**
 ```bash
 python3 N5/scripts/validate_worker_launch.py {{SLUG}} W{{WAVE}}.{{SEQ}} --force
 ```

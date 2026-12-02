@@ -8,7 +8,7 @@ version: 1.0
 
 ## Overview
 
-Owner-voice writing methodology. Owner's voice is direct, concise, precise, authentic, and clear. Load this file for any substantive writing task.
+Owner-voice writing methodology. The owner's voice is direct, concise, precise, authentic, and clear. Load this file for any substantive writing task.
 
 ---
 
@@ -26,7 +26,7 @@ If any are unclear, ask before proceeding.
 
 ---
 
-## Owner-Voice Principles
+## Owner-voice Principles
 
 | Principle | Meaning | Example |
 |-----------|---------|---------|
@@ -145,7 +145,7 @@ Subject: [Full summary - reader knows the ask from subject line]
 | **Fluff/throat-clearing** | "It is important to note that..." | Cut directly to point |
 | **Hedge words** | "Very important", "really good" | Remove intensifiers or use metrics |
 | **Passive voice** | "The decision was made by the team" | "The team decided" |
-| **Unclear action** | "We should think about improving X" | "Owner will prototype X by [date]" |
+| **Unclear action** | "We should think about improving X" | "The owner will prototype X by [date]" |
 | **Wall of text** | No paragraph breaks | Max 3 sentences per paragraph |
 | **Buried lede** | Key point in paragraph 4 | Key point in sentence 1 |
 
@@ -160,7 +160,7 @@ Before delivering, verify:
 | **Scannable** | Can reader grasp key points in 30 seconds? |
 | **Actionable** | Is next step clear? |
 | **Concise** | Can any sentence be cut without losing meaning? |
-| **Authentic** | Does it sound like Owner would say this? |
+| **Authentic** | Does it sound like the owner would say this? |
 | **Complete** | Are all questions answered? Citations included? |
 
 ---

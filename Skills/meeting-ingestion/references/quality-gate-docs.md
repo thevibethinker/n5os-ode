@@ -2,7 +2,7 @@
 created: 2026-02-01
 last_edited: 2026-02-01
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Quality Gate Documentation
@@ -44,7 +44,7 @@ The quality gate implements 8 specific checks with measurable pass/fail threshol
 
 ### Identification Checks  
 - **`participant_confidence`**: Requires overall confidence ≥0.7 for participant identification
-- **`external_participant_verification`**: For external meetings, ensures non-Owner participants identified
+- **`external_participant_verification`**: For external meetings, ensures non-owner participants identified
 - **`calendar_match_score`**: Validates calendar event matching confidence ≥0.6
 - **`meeting_type_consistency`**: Checks meeting type aligns with participant roster
 

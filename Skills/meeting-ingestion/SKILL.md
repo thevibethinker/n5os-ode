@@ -334,7 +334,7 @@ Meeting Ingestion v3 now emits a stable S-shape bundle for future meetings.
 
 ## HITL Queue System
 
-When automated processing cannot complete reliably, items are escalated to the **Human-In-The-Loop (HITL) queue** for Owner's review.
+When automated processing cannot complete reliably, items are escalated to the **Human-In-The-Loop (HITL) queue** for the owner's review.
 
 ### Queue Location
 `N5/review/meetings/hitl-queue.jsonl`
@@ -352,7 +352,7 @@ When automated processing cannot complete reliably, items are escalated to the *
 - **P2 (Batch)**: Minor validation issues, borderline scores
 
 ### SMS Notifications
-Owner receives SMS notifications for:
+The owner receives SMS notifications for:
 - P0 items (immediately)
 - P1 items (hourly digest) 
 - Weekly digest of all HITL activity
@@ -369,7 +369,7 @@ The quality gate performs **16 distinct checks** across 4 pipeline stages:
 
 ### Identification Stage (5 checks)  
 - **participant_confidence**: Overall confidence ≥0.7
-- **external_participant_verification**: External meetings have ≥1 non-Owner participant
+- **external_participant_verification**: External meetings have ≥1 non-owner participant
 - **calendar_match_score**: Match confidence ≥0.6 or manual override
 - **meeting_type_consistency**: Type aligns with participant roster
 

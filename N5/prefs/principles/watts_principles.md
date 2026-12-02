@@ -2,7 +2,7 @@
 created: 2026-01-26
 last_edited: 2026-01-26
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Prompt Engineering Principles
@@ -163,7 +163,7 @@ Before any build starts, Pulse runs:
 
 If safety checks fail:
 - Build status set to `blocked`
-- SMS sent to Owner with blockers
+- SMS sent to the owner with blockers
 - Build does not proceed until resolved
 
 ## Sentinel Monitoring (During Build)

@@ -2,7 +2,7 @@
 created: 2026-01-24
 last_edited: 2026-02-21
 version: 3.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Filter Criteria
@@ -138,7 +138,7 @@ Evaluate whether the Drop used the right tool for the job:
 ### 7. Learning Annotations (Advisory)
 Evaluate whether the Drop captured learning-relevant metadata:
 - Did the deposit include `concepts_exercised`?
-- If the Drop involved a Decision Point, was Owner's decision recorded?
+- If the Drop involved a Decision Point, was the owner's decision recorded?
 
 ## Filter Prompt Template
 
@@ -217,7 +217,7 @@ When Filter returns FAIL:
 1. SMS sent immediately with drop_id, satisfaction score, and failed scenarios
 2. Build continues (other Drops not blocked unless dependent)
 3. Auto-retry with scenario-specific feedback injected into brief
-4. After 2 failed retries: escalate to Owner for human review
+4. After 2 failed retries: escalate to the owner for human review
 
 ## Escalation on WARN
 

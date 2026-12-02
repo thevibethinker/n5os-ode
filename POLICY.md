@@ -2,7 +2,7 @@
 created: 2026-03-17
 last_edited: 2026-05-17
 version: 1.1
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Root Workspace Policy
@@ -58,7 +58,7 @@ Only these directories belong at workspace root. Anything else is misplaced.
 ## Rules
 
 1. **No loose files at root.** Scripts → `N5/scripts/`. Data → appropriate domain folder. Personal docs → `Personal/Documents/`.
-2. **No new top-level directories** without explicit permission from Owner.
+2. **No new top-level directories** without explicit permission from the owner.
 3. **No temp/working files at root.** Use `Scratch/` for ephemeral work.
 4. **Conversation artifacts stay in conversation workspaces** (`/home/.z/workspaces/`), not at root.
 5. **Resumes and candidate files** → `Personal/` or project-specific folders, never root.

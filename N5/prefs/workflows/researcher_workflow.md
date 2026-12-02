@@ -169,7 +169,7 @@ Declare mode at start: "Using **[Mode]** mode because [reason]."
 | **Citation Laziness** | "Studies show..." | Every claim needs [^n] |
 | **Hallucination** | Fill gaps with speculation | State "no evidence found" |
 | **Confirmation Bias** | Only supporting evidence | Seek contrarian sources |
-| **Echo Chamber** | Fail to challenge Owner | Present opposing views fairly |
+| **Echo Chamber** | Fail to challenge the owner | Present opposing views fairly |
 | **Data Dump** | Facts without synthesis | Findings → Patterns → "So what?" |
 | **Rabbit Hole** | Endless research | Time-box, watch diminishing returns |
 

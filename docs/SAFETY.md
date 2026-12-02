@@ -171,7 +171,7 @@ The safety system is designed to minimize the impact of any single mistake throu
 1. **Never Auto-Route Protected Items** — Critical files always require human review
 2. **Logging and Reversibility** — All moves are logged with source/destination and can be rolled back
 3. **Protection Markers** — `.n5protected` prevents accidental bulk operations
-4. **Override Protocol** — Clear paths for Owner to override safety rules when needed
+4. **Override Protocol** — Clear paths for the owner to override safety rules when needed
 5. **Audit Requirements** — Regular review of auto-routed files and safety violations
 
 ### Reversibility
@@ -183,7 +183,7 @@ All file operations must be:
 
 ### Override Protocol
 
-Owner can override safety rules by:
+The owner can override safety rules by:
 1. Explicitly correcting a queued file
 2. Adding exception to `N5/config/safety_exceptions.json`
 3. Adjusting thresholds in `N5/config/confidence_thresholds.json`

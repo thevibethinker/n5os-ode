@@ -83,7 +83,7 @@ Build words: if I weren't doing X, would love to build, side project
 | **Just different** | Parking lot idea |
 
 ### Dimension 4: Resource Intensity
-| Level | Feasibility for Owner |
+| Level | Feasibility for the owner |
 |-------|-------------------|
 | **Bootstrappable** | Could side-project |
 | **Needs funding** | Would need to raise |
@@ -168,7 +168,7 @@ def enrich_venture_idea(transcript_key_concepts: list[str]) -> dict:
 **Time to MVP:** [Rough estimate]
 
 ### [USER]'s Position
-**Unfair advantage:** [What edge Owner has]
+**Unfair advantage:** [What edge the owner has]
 **Interest level:** [Serious | Curious | Just noting]
 **Blocking factors:** [What prevents pursuit]
 

@@ -21,7 +21,7 @@ trigger:
   - Evaluating language for specific task
 
 directive: |
-  Select language based on: 1) Task requirements, 2) Ecosystem fit, 3) Owner's ability to maintain.
+  Select language based on: 1) Task requirements, 2) Ecosystem fit, 3) the owner's ability to maintain.
   Default to Python for scripts/analysis. Use specialized languages when clear advantage exists.
 
 pattern: |
@@ -34,7 +34,7 @@ pattern: |
   - Specialized: When ecosystem/performance demands it
   
   Always consider:
-  - Owner's maintenance burden (non-technical founder)
+  - The owner's maintenance burden (non-technical founder)
   - Library ecosystem for task
   - Performance requirements
   - Team familiarity
@@ -42,7 +42,7 @@ pattern: |
 
 examples:
   good:
-    - Python for data processing script (rich ecosystem, Owner can read it)
+    - Python for data processing script (rich ecosystem, the owner can read it)
     - TypeScript for web app (type safety, modern tooling)
     - Bash for simple file operations (direct, no dependencies)
   bad:

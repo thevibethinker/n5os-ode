@@ -2,7 +2,7 @@
 created: 2026-05-15
 last_edited: 2026-05-15
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 # N5OS Environment — Codex Adapter
 
@@ -58,7 +58,7 @@ Key invariants:
 
 - Prefer `rg` / `rg --files` for repository search.
 - Use `apply_patch` for manual text/code edits.
-- Keep edits scoped and respect dirty worktrees; never revert changes you did not make unless Owner explicitly asks.
+- Keep edits scoped and respect dirty worktrees; never revert changes you did not make unless the owner explicitly asks.
 - For multi-file shared-code edits under `N5/`, `Skills/`, `Prompts/`, or `Integrations/`, run dependency graph review before editing unless the change is a trivial docs typo.
 - Use `Documents/System/Maintainer-Playbook.md` for cleanup, git hygiene, ignore/protection alignment, commit cadence, and state/coherence/index checks.
 

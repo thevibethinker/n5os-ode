@@ -2,7 +2,7 @@
 created: 2026-06-10
 last_edited: 2026-06-10
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # X Voice Fingerprint

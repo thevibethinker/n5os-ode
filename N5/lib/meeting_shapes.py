@@ -488,7 +488,7 @@ def build_shape_prompt(shape_code: str, transcript: str, context: dict[str, Any]
 
             Rules:
             - Only claim domain authority where firsthand knowledge appeared in the transcript.
-            - Keep Owner context minimal unless needed for relationship signal.
+            - Keep the owner context minimal unless needed for relationship signal.
             - No CRM commands, no speculative web research, no external enrichment.
             """
         ).strip()
@@ -545,7 +545,7 @@ def build_shape_prompt(shape_code: str, transcript: str, context: dict[str, Any]
         return dedent(
             f"""
             You are generating the ZO_DIRECTIVES shape for a meeting intelligence system.
-            Detect only instructions directed at Zo by Owner.
+            Detect only instructions directed at Zo by the owner.
 
             {shared_context}
 
@@ -557,7 +557,7 @@ def build_shape_prompt(shape_code: str, transcript: str, context: dict[str, Any]
             - Optional Notes section
 
             Rules:
-            - ONLY Owner can trigger directives.
+            - ONLY the owner can trigger directives.
             - Detect warm intro, blurb, follow-up, research, crm_contact, deal_add, deal_update, list_add, intro_lead, directive, custom.
             - Use execution_policy `inline` for directive and `auto_execute` for the rest unless the transcript clearly says otherwise.
             - If there are none, still output an empty jsonl block and note `No Zo directives detected.`
@@ -575,7 +575,7 @@ def build_shape_prompt(shape_code: str, transcript: str, context: dict[str, Any]
             Output markdown starting with `# ZO_INTEL`.
 
             Rules:
-            - External voices only. Owner explaining or praising Zo is context, not intel.
+            - External voices only. The owner explaining or praising Zo is context, not intel.
             - Keep total output between 40 and 60 lines.
             - Include Key Intel, Notable Quotes, Intelligence Breakdown, Actionable Takeaways, Signal Summary.
             - Be honest about negative or critical feedback.

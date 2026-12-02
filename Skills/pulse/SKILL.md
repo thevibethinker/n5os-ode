@@ -130,7 +130,7 @@ N5/builds/<slug>/artifacts/grill_gate.json
 ```
 
 Use the report to fix the plan and briefs before `start`. If `grill` exits
-non-zero, treat that as a "do not start yet" signal unless Owner explicitly
+non-zero, treat that as a "do not start yet" signal unless the owner explicitly
 overrides it.
 
 ## Implementation Notes
@@ -261,19 +261,19 @@ This gives the model a clean slate with better context rather than compounding e
 
 ## Manual Drops & Launchers
 
-Some Drops need human oversight — close prompting control, high-risk changes, or work requiring Owner's judgment.
+Some Drops need human oversight — close prompting control, high-risk changes, or work requiring the owner's judgment.
 
 ### spawn_mode Options
 
 | Mode | Behavior | Use When |
 |------|----------|----------|
 | `auto` (default) | Pulse spawns via `/zo/ask` headless | Standard automated execution |
-| `manual` | Pulse generates launcher, waits for Owner to execute | High-risk, requires judgment, voice-sensitive |
+| `manual` | Pulse generates launcher, waits for the owner to execute | High-risk, requires judgment, voice-sensitive |
 
 ### Automatic Recommendation
 
 If a Drop's `spawn_mode` is not explicitly set, Pulse analyzes the brief and recommends:
-- **Manual** if brief contains: "preferences", "voice protocol", "HITL", "requires Owner review", "brand voice", "ask Owner", "judgment", "sensitive"
+- **Manual** if brief contains: "preferences", "voice protocol", "HITL", "requires owner review", "brand voice", "ask the owner", "judgment", "sensitive"
 - **Auto** otherwise
 
 The recommendation is stored as `spawn_recommendation` and applied if no explicit mode is set.
@@ -288,8 +288,8 @@ The recommendation is stored as `spawn_recommendation` and applied if no explici
    ## Awaiting Manual (1)
    - [ ] D1.2 → run: `python3 Skills/pulse/scripts/pulse.py launch <slug> D1.2`
    ```
-5. **Owner runs the launch command** (or opens launcher file directly)
-6. **Owner pastes prompt into new thread**, executes, writes deposit
+5. **The owner runs the launch command** (or opens launcher file directly)
+6. **The owner pastes prompt into new thread**, executes, writes deposit
 7. **Next tick detects deposit**, runs Filter, advances
 
 ### Launcher File Format
@@ -789,40 +789,40 @@ When `build_mode: "learning"` in meta.json (the default):
 
 ### Orchestrator Responsibilities
 
-1. **Generate Learning Landscape** — During planning, read `N5/config/understanding_bank.json` and analyze plan concepts against Owner's levels. Flag Decision Points and tag Drops.
+1. **Generate Learning Landscape** — During planning, read `N5/config/understanding_bank.json` and analyze plan concepts against the owner's levels. Flag Decision Points and tag Drops.
 
 2. **Present Decision Points** — Before launching Drops that involve flagged decisions:
    - Present the question in plain language
-   - Offer 2-3 options with tradeoffs explained at Owner's level
+   - Offer 2-3 options with tradeoffs explained at the owner's level
    - Include a recommendation with reasoning
-   - Support multi-round Socratic dialogue if Owner wants to explore
+   - Support multi-round Socratic dialogue if the owner wants to explore
    - Log resolved decisions to `DECISIONS.md` in the build folder
 
-3. **Spawn Learning Drops** — When Owner says "I want to deep dive into X":
+3. **Spawn Learning Drops** — When the owner says "I want to deep dive into X":
    - Create an L-prefix Drop brief using `references/learning-drop-template.md`
    - The Learning Drop is always manual spawn
    - It never blocks the build — other Drops continue
-   - When Owner completes the Learning Drop, integrate conclusions into subsequent briefs
+   - When the owner completes the Learning Drop, integrate conclusions into subsequent briefs
 
 4. **Generate Wave Reviews** — At wave boundaries:
    - Summarize what was accomplished
-   - List concepts Owner was exposed to
+   - List concepts the owner was exposed to
    - Ask ONE Socratic question testing the most important concept
-   - Owner can opt to deep dive (spawns Learning Drop) or continue
+   - The owner can opt to deep dive (spawns Learning Drop) or continue
 
-5. **Default Manual Spawn** — Pedagogical Drops use `spawn_mode: manual`. Owner opens them in new threads. Mechanical Drops (tagged in Learning Landscape) can be auto-spawned with Owner's approval.
+5. **Default Manual Spawn** — Pedagogical Drops use `spawn_mode: manual`. The owner opens them in new threads. Mechanical Drops (tagged in Learning Landscape) can be auto-spawned with the owner's approval.
 
 ### Rush Mode Override
 
-Owner can override learning mode at any scope:
+The owner can override learning mode at any scope:
 - **Per-Drop:** "Run D1.2 headless"
 - **Per-Wave:** "Auto-spawn wave 2"
-- **Per-Build:** `build_mode: "rush"` in meta.json, or Owner says "rush mode"
+- **Per-Build:** `build_mode: "rush"` in meta.json, or the owner says "rush mode"
 
 Rush mode reverts to Pulse v2 behavior: auto-spawn, no Decision Points, no Wave Reviews.
 
 ### Understanding Bank Integration
 
 - **Read at plan time:** Architect reads `N5/config/understanding_bank.json` to calibrate Learning Landscape
-- **Update at build close:** Pedagogical AAR updates concept levels based on Owner's demonstrated understanding
+- **Update at build close:** Pedagogical AAR updates concept levels based on the owner's demonstrated understanding
 - **Updated by Learning Drops:** L-prefix deposits include `understanding_update` assessments

@@ -2,7 +2,7 @@
 created: 2025-12-26
 last_edited: 2025-12-26
 version: 1
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 type: template
 ---
 # Gold Standard SESSION_STATE Example

@@ -2,7 +2,7 @@
 created: 2026-02-14
 last_edited: 2026-05-15
 version: 1.4
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Workspace Operating Contract
@@ -94,7 +94,7 @@ Every remote feature branch should have one of these dispositions:
 - `cherry-pick`: extract useful commits, then delete the branch
 - `archive/delete`: obsolete, duplicate, stale, or superseded
 
-Before deleting remote branches, produce a disposition table with evidence and wait for approval unless Owner has already explicitly authorized that deletion batch.
+Before deleting remote branches, produce a disposition table with evidence and wait for approval unless the owner has already explicitly authorized that deletion batch.
 
 ### Lane Declaration (Required)
 

@@ -185,4 +185,4 @@ This protocol enforces:
 
 **Authority:** Vibe Builder Persona  
 **Status:** ACTIVE  
-**Incident Reference:** 2025-10-28 Meeting Data Loss (RCA: file '/home/.z/workspaces/CONVERSATION_EXAMPLE/ROOT_CAUSE_ANALYSIS.md')
+**Incident Reference:** 2025-10-28 Meeting Data Loss (root-cause analysis kept in the owner's private workspace)

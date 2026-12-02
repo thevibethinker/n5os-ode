@@ -1128,7 +1128,7 @@ async def send_sms(message: str):
         print(f"[SMS SKIPPED - no token] {message}")
         return
     
-    prompt = f"Send this SMS to Owner immediately, no commentary: {message}"
+    prompt = f"Send this SMS to the owner immediately, no commentary: {message}"
 
     try:
         timeout = aiohttp.ClientTimeout(total=20)

@@ -62,7 +62,7 @@ All moves must be:
 
 ## Override Protocol
 
-Owner can override safety rules by:
+The owner can override safety rules by:
 1. Explicitly correcting a queued file
 2. Adding exception to file 'N5/config/safety_exceptions.json'
 3. Adjusting thresholds in file 'N5/config/confidence_thresholds.json'

@@ -2,7 +2,7 @@
 created: 2026-02-21
 last_edited: 2026-02-21
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Holdout Scenarios
@@ -17,7 +17,7 @@ Holdout scenarios are acceptance criteria that workers CANNOT see. They test whe
 
 **When to write holdouts:**
 - During Architect planning phase (after scenarios are approved)
-- Owner can also write holdouts during or after planning
+- The owner can also write holdouts during or after planning
 - Holdouts should test the *intent* behind scenarios, not just restate them differently
 
 ## Template
@@ -26,7 +26,7 @@ Holdout scenarios are acceptance criteria that workers CANNOT see. They test whe
 # holdout_scenarios/D1.1_holdouts.yaml
 drop_id: D1.1
 created: YYYY-MM-DD
-author: architect  # or "Owner"
+author: architect  # or "owner"
 
 scenarios:
   - id: H1
@@ -76,9 +76,9 @@ Don't write holdouts that:
 
 ## Who Writes Holdouts
 
-**Decision:** The Architect writes holdouts during planning. Owner can add more during or after.
+**Decision:** The Architect writes holdouts during planning. The owner can add more during or after.
 
 **Philosophical note:** There's a tension — the same "system" (Zo) writes both the brief and the holdouts. This is mitigated by:
 1. Holdouts are written during *planning* (Architect mode), evaluated during *filtering* (different context)
 2. Workers are separate `/zo/ask` invocations with no access to holdout files
-3. Owner can always add holdouts that the Architect wouldn't think of
+3. The owner can always add holdouts that the Architect wouldn't think of

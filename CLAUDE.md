@@ -2,7 +2,7 @@
 created: 2026-05-15
 last_edited: 2026-05-15
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # N5OS Environment — Claude Code Adapter
@@ -22,7 +22,7 @@ Claude Code has access to three N5OS MCP tools:
 | Tool | Purpose | When to Use |
 |------|---------|-------------|
 | `n5_protect_check` | Warns before destructive ops on protected paths | Before delete/move on `N5/`, `Sites/`, `Personal/`, `Prompts/`, `Knowledge/` |
-| `n5_log_bio` | Logs significant milestones to Owner's bio timeline | Major life/career events, not routine task completions |
+| `n5_log_bio` | Logs significant milestones to the owner's bio timeline | Major life/career events, not routine task completions |
 | `n5_close_conversation` | Logs session to N5OS alongside Zo conversations | At session close via `/n5-close` or the Stop hook |
 
 These tools warn but do not block. You decide whether to proceed based on context.

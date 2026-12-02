@@ -12,7 +12,7 @@ status: draft
 
 **Trigger:** {{WHAT_PROMPTED_THIS_BUILD}}
 
-**Key Design Principle:** Plans are FOR AI execution, not human review. Owner sets up the plan; Zo reads and executes it step-by-step without human intervention.
+**Key Design Principle:** Plans are FOR AI execution, not human review. The owner sets up the plan; Zo reads and executes it step-by-step without human intervention.
 
 ---
 
@@ -177,14 +177,14 @@ Run validator: python3 N5/scripts/mece_validator.py {{SLUG}}
 | Drop | Tag | Rationale |
 |------|-----|-----------|
 | W1.1 | pedagogical | Involves {{CONCEPT}} at {{LEVEL}} level |
-| W1.2 | mechanical | Pure file operations, concepts Owner knows |
+| W1.2 | mechanical | Pure file operations, concepts the owner knows |
 
 ### Suggested Learning Drops
 
-<!-- Only for concepts where deep dive would significantly advance Owner's understanding -->
+<!-- Only for concepts where deep dive would significantly advance the owner's understanding -->
 | Concept | When to Trigger | Brief Path |
 |---------|-----------------|------------|
-| {{CONCEPT}} | If Owner wants deep dive during DP-{{N}} | `drops/L{{X}}.{{Y}}-{{slug}}.md` |
+| {{CONCEPT}} | If the owner wants deep dive during DP-{{N}} | `drops/L{{X}}.{{Y}}-{{slug}}.md` |
 
 ---
 

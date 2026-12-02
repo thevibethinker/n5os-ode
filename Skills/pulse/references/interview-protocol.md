@@ -2,7 +2,7 @@
 created: 2026-01-24
 last_edited: 2026-02-21
 version: 3.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Pulse Interview Protocol
@@ -60,12 +60,12 @@ Checkpoints are **strategic quality gates** at high-risk junctures.
 | Frontend | After components, before deploy |
 | Integration | After both sides built, before E2E |
 
-### 6. What should Owner learn from this build?
+### 6. What should the owner learn from this build?
 These inform the **Learning Landscape** in the plan.
-- Which technical concepts in this build are new to Owner? (Check `N5/config/understanding_bank.json`)
+- Which technical concepts in this build are new to the owner? (Check `N5/config/understanding_bank.json`)
 - Which decisions have the highest pedagogical value?
-- What level of engagement does Owner want? (minimal / standard / full)
-- Are there concepts Owner specifically wants to deep dive into?
+- What level of engagement does the owner want? (minimal / standard / full)
+- Are there concepts the owner specifically wants to deep dive into?
 
 ### 7. What does "working" look like? (Scenarios)
 These become **Scenarios** in each Drop brief — the primary acceptance criteria.

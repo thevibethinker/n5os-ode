@@ -37,7 +37,7 @@ def extract_conversation_content(content: str) -> str:
         if re.match(r'^-{3,}$', line.strip()):
             continue
             
-        # Process speaker lines with timestamps like "**Owner [00:00:15]:**"
+        # Process speaker lines with timestamps like "**Name [00:00:15]:**"
         speaker_match = re.match(r'\*\*([A-Za-z\s]+)\s*\[[\d:]+\]:\*\*\s*(.*)', line)
         if speaker_match:
             spoken_text = speaker_match.group(2).strip()
@@ -305,7 +305,7 @@ class ExternalParticipantVerificationCheck(QualityCheck):
         identified = participants.get('identified', [])
         
         if meeting_type == 'external':
-            # External meetings should have at least one non-Owner participant
+            # External meetings should have at least one non-owner participant
             external_participants = [p for p in identified if p.get('name', '').lower() != 'v']
             has_external = len(external_participants) > 0
             
@@ -322,7 +322,7 @@ class ExternalParticipantVerificationCheck(QualityCheck):
                 self.passed = False
             else:
                 self.score = 0.0
-                self.errors.append("External meeting with only Owner identified")
+                self.errors.append("External meeting with only the owner identified")
                 self.escalate_hitl = True
                 self.passed = False
         

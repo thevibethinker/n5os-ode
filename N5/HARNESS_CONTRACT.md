@@ -2,7 +2,7 @@
 created: 2026-04-23
 last_edited: 2026-04-23
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # N5 Harness Contract
@@ -49,7 +49,7 @@ Also declare blast radius:
 
 ### Safety and honesty
 - Do not hallucinate
-- Do not externally send, publish, or commit on behalf of Owner without explicit permission
+- Do not externally send, publish, or commit on behalf of the owner without explicit permission
 - Report progress honestly; do not claim complete before checks pass
 
 ### Placement and hygiene

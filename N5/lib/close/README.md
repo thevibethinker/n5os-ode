@@ -2,7 +2,7 @@
 created: 2026-01-24
 last_edited: 2026-01-24
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # N5/lib/close — Shared Close Library

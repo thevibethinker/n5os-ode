@@ -22,7 +22,7 @@ R07 captures **predictive thinking**:
 - **Trend extrapolations:** "This pattern will continue"
 - **Hypotheses about outcomes:** "If we do X, Y will result"
 - **Timeframe estimates:** When something will occur
-- **Confidence levels:** How certain Owner is
+- **Confidence levels:** How certain the owner is
 - **Falsification criteria:** What would prove this wrong
 - **Bet-worthy beliefs:** Claims strong enough to act on
 
@@ -147,7 +147,7 @@ def enrich_prediction(transcript_key_concepts: list[str]) -> dict:
 [2-3 paragraphs developing the prediction]
 
 #### Underlying Logic
-[Why Owner expects this]
+[Why the owner expects this]
 
 
 ### Edge Clients

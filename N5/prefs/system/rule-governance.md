@@ -2,7 +2,7 @@
 created: 2026-05-25
 last_edited: 2026-05-25
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Rule Governance
@@ -20,7 +20,7 @@ Classify every proposed rule before creating or retaining it:
 | Procedural detail | No | Move to a skill, `AGENTS.md`, `POLICY.md`, or `N5/prefs/` |
 | Folder policy | No, unless trigger is needed | Put in the most specific `AGENTS.md` or `POLICY.md` |
 | Persona style | Usually no | Put in persona or communication prefs unless cross-persona enforcement is required |
-| Obsolete behavior | No | Delete after Owner confirms decommissioning |
+| Obsolete behavior | No | Delete after the owner confirms decommissioning |
 
 ## Migration Standard
 
@@ -29,7 +29,7 @@ Do not delete a rule just because its procedure exists elsewhere. Delete only wh
 - a retained thin router rule;
 - shared bootstrap docs;
 - a skill trigger that is reliably available in the active harness;
-- explicit decommissioning by Owner.
+- explicit decommissioning by the owner.
 
 ## Router Consolidation
 
@@ -53,7 +53,7 @@ Preferred live rule shape:
 
 Use count as a diagnostic, not a goal. A healthy ruleset is usually about **12-20 rules**: enough always-loaded routing to prevent silent failure, but not enough procedural detail to become a second workspace manual.
 
-Only push below that range when scenario tests prove trigger discovery still works. Exceed that range when a trigger would otherwise be reliably missed, a safety boundary would weaken, or Owner explicitly chooses redundancy over context reduction.
+Only push below that range when scenario tests prove trigger discovery still works. Exceed that range when a trigger would otherwise be reliably missed, a safety boundary would weaken, or the owner explicitly chooses redundancy over context reduction.
 
 The goal is not arbitrary deletion. The goal is a rule layer that routes to executable memory without carrying full procedures or one-off workflow manuals.
 
@@ -70,4 +70,4 @@ Representative scenarios:
 - site publishing or service creation;
 - research artifact creation;
 - saved article ingestion;
-- public-facing writing that mentions Owner.
+- public-facing writing that mentions the owner.

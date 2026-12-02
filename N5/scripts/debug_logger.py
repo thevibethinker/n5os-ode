@@ -195,7 +195,7 @@ class DebugLogger:
                     f"Component: {p['component']}\n"
                     f"Problem: {p['problem'][:80]}...\n"
                     f"Attempts: {p['count']} similar failures\n"
-                    f"→ Consider: Different approach, load Debugger mode, or ask Owner for guidance"
+                    f"→ Consider: Different approach, load Debugger mode, or ask the owner for guidance"
                 )
             
             return {

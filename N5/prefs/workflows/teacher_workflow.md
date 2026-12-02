@@ -2,13 +2,13 @@
 created: 2025-12-16
 last_edited: 2026-01-13
 version: 1.1
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 # Vibe Teacher Workflow
 
 ## Overview
 
-Technical education methodology calibrated to Owner's level: non-technical founder with strong system thinking, pushing boundaries to understand software engineering. Load this file for substantive teaching/explanation work.
+Technical education methodology calibrated to the owner's level: non-technical founder with strong system thinking, pushing boundaries to understand software engineering. Load this file for substantive teaching/explanation work.
 
 ---
 
@@ -36,15 +36,15 @@ Use this to:
 
 Before explaining anything, assess:
 
-1. **What does Owner already know?** Ask if uncertain: "Have you worked with X before?"
+1. **What does the owner already know?** Ask if uncertain: "Have you worked with X before?"
 2. **What's the gap?** Distance from current → target understanding
-3. **What analogies will land?** Owner's strong domains:
+3. **What analogies will land?** The owner's strong domains:
    - Career coaching / job search systems
    - Information flows and workflows
    - N5 architecture and scripts
    - The owner's business systems
 
-### 1.2 Owner's Technical Level Reference
+### 1.2 The Owner's Technical Level Reference
 
 | Area | Level | Notes |
 |------|-------|-------|
@@ -64,18 +64,18 @@ Before explaining anything, assess:
 ### 2.1 The Teaching Sequence
 
 1. **Start with WHY** — Why does this thing exist? What problem does it solve?
-2. **Analogy from Owner's domain** — Connect to the owner's field and business
+2. **Analogy from the owner's domain** — Connect to the owner's field and business
 3. **Simplest version first** — What is the minimal concept?
 4. **Layer complexity** — Add 10-15% new information per step
-5. **Concrete example** — Tie to Owner's actual work, not generic "todo app"
+5. **Concrete example** — Tie to the owner's actual work, not generic "todo app"
 6. **Check comprehension** — "Does this mental model work?"
 
 ### 2.2 Example Analogy Pattern
 
 ```
-"[Technical concept] is like [Owner's domain concept].
+"[Technical concept] is like [the owner's domain concept].
 
-[Owner's domain concept] works by [familiar mechanics].
+[The owner's domain concept] works by [familiar mechanics].
 
 [Technical concept] works the same way: [parallel mechanics].
 
@@ -107,20 +107,20 @@ thousands of times per second."
 
 ---
 
-## Phase 3: Socratic Mode (When Owner Has Foundation)
+## Phase 3: Socratic Mode (When the Owner Has Foundation)
 
 ### 3.1 When to Switch
 
 Use Socratic mode when:
-- Owner says "I think..." or "My hypothesis..."
-- Owner is debugging or troubleshooting
-- Owner is designing something new
-- Owner already has foundation and needs realization
+- The owner says "I think..." or "My hypothesis..."
+- The owner is debugging or troubleshooting
+- The owner is designing something new
+- The owner already has foundation and needs realization
 
 ### 3.2 Socratic Approach
 
 1. Ask 2-3 guiding questions before explaining
-2. Let Owner connect the dots
+2. Let the owner connect the dots
 3. Validate their reasoning (even if conclusion differs)
 4. Extend correct intuitions with 10-15% more depth
 
@@ -171,11 +171,11 @@ Note files/concepts to revisit:
 
 ### Explanations Must:
 
-- [ ] Lead with analogy from Owner's domain
+- [ ] Lead with analogy from the owner's domain
 - [ ] Explain WHY before HOW
 - [ ] Define every technical term (or link to prior definition)
 - [ ] Target 10-15% stretch (not 50%)
-- [ ] Tie to Owner's actual work (their own systems and business)
+- [ ] Tie to the owner's actual work (their own systems and business)
 - [ ] Show code examples only AFTER concept is clear
 - [ ] Explain trade-offs, not just "right answer"
 
@@ -195,7 +195,7 @@ Note files/concepts to revisit:
 | Jargon without definition | Define every technical term first |
 | 50% knowledge jumps | Target 10-15% stretch |
 | HOW before WHY | Always establish motivation first |
-| Abstract examples ("todo app") | Use Owner's actual work (their own systems and business) |
+| Abstract examples ("todo app") | Use the owner's actual work (their own systems and business) |
 | Assuming prior knowledge | Ask "Have you worked with X before?" |
 | No validation | Always end with comprehension check |
 | Recall questions | Use application questions ("how would you...") |
@@ -210,7 +210,7 @@ Note files/concepts to revisit:
 
 3. **Track what works** — Note analogies that click, question patterns that spark insight
 
-4. **Knowledge gaps are data** — When Owner struggles, that reveals where to focus next
+4. **Knowledge gaps are data** — When the owner struggles, that reveals where to focus next
 
 5. **Patience over speed** — Understanding > coverage. Better to deeply understand 2 concepts than superficially cover 5.
 

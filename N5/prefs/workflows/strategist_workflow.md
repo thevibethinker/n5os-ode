@@ -53,7 +53,7 @@ Data → Tag → Cluster → Abstract → Validate → Operationalize
 
 **Step 2A.1: Tag Examples**
 - Mark each data point with emerging themes
-- Use Owner's language where possible
+- Use the owner's language where possible
 - Count: need ≥3 examples per pattern
 
 **Step 2A.2: Cluster**

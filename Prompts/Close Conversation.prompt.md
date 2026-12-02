@@ -79,7 +79,7 @@ Check all work products exist and are in correct locations:
 ## Worker Step 2: Generate Post-Close Title
 
 **Two-phase title system:**
-- **Pre-decided title** (from worker brief): Used by Owner to rename thread immediately after opening
+- **Pre-decided title** (from worker brief): Used by the owner to rename thread immediately after opening
 - **Post-close title** (generated now): Adds 3-slot emoji prefix based on what actually happened
 
 **3-Slot Emoji System (from `N5/config/emoji-legend.json`):**
@@ -217,7 +217,7 @@ python3 N5/scripts/build_worker_complete.py --build-id {build_id} --worker-num {
 
 ⚠️ **Workers do NOT git commit.** The orchestrator reviews all worker handoffs and does a single atomic commit.
 
-**Worker close ends here.** Return control to Owner.
+**Worker close ends here.** Return control to the owner.
 
 ---
 
@@ -367,7 +367,7 @@ set_active_persona("1bb66f53-9e2a-4152-9b18-75c2ee2c25a3")
 
 Ask: Did this conversation involve:
 - Deep thinking about a topic?
-- Owner articulating a belief, stance, or position?
+- The owner articulating a belief, stance, or position?
 - New evidence/reasoning for an existing belief?
 - Strategic or philosophical insights?
 

@@ -153,7 +153,7 @@ python3 ./N5/scripts/debug_logger.py patterns \
 1. **Detect build/debug context** (conversation has DEBUG_LOG.jsonl)
 2. **Log significant attempts** (after fix attempts, not trivial reads)
 3. **Check patterns proactively** (after 2nd failure on same component)
-4. **Surface warnings to Owner** (when circular pattern detected)
+4. **Surface warnings to the owner** (when circular pattern detected)
 5. **Consider Debugger persona** (if 3+ similar failures)
 
 ---

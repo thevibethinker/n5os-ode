@@ -2,7 +2,7 @@
 created: 2026-01-25
 last_edited: 2026-01-25
 version: 1.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 template_type: checkpoint
 ---
 
@@ -70,7 +70,7 @@ priority: critical        # critical = pause build on failure
 
 1. Write deposit with `status: "fail"` and detailed `concerns`
 2. If `priority: critical`:
-   - Email Owner immediately with findings
+   - Email the owner immediately with findings
    - Downstream Drops should NOT proceed
 3. Include specific remediation guidance
 

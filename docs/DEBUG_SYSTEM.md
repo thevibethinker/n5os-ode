@@ -214,7 +214,7 @@ The Vibe Operator persona should:
 1. **Detect build/debug context** — Check if `DEBUG_LOG.jsonl` exists in the workspace
 2. **Log significant attempts** — After fix attempts (not trivial reads)
 3. **Check patterns proactively** — After 2nd failure on same component
-4. **Surface warnings to Owner** — When circular pattern is detected
+4. **Surface warnings to the owner** — When circular pattern is detected
 5. **Consider Debugger persona** — If 3+ similar failures
 
 ---

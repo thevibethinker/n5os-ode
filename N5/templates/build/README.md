@@ -28,7 +28,7 @@ Based on Ben Guo's Velocity Coding approach:
 
 ## Key Principles
 
-- **Plans are for AI execution** - Owner sets up; Zo executes autonomously
+- **Plans are for AI execution** - the owner sets up; Zo executes autonomously
 - **No exploration in plans** - Research done BEFORE plan creation
 - **2-4 phases max** - Logically stacking, not overly granular
 - **Tests inline with phases** - Not separate "testing phase"

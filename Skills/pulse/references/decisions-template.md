@@ -7,7 +7,7 @@ provenance: learning-engaged-builds
 
 # Decisions Log Template
 
-Placed in each build folder as `DECISIONS.md`. Records Owner's engagement with technical decisions.
+Placed in each build folder as `DECISIONS.md`. Records the owner's engagement with technical decisions.
 
 ---
 
@@ -19,7 +19,7 @@ build_slug: {{SLUG}}
 
 # Decisions Log: {{TITLE}}
 
-Tracks technical decisions Owner engaged with during this build.
+Tracks technical decisions the owner engaged with during this build.
 
 ## Decision Points
 
@@ -30,8 +30,8 @@ Tracks technical decisions Owner engaged with during this build.
   1. **{{OPTION_A}}** — {{TRADEOFF_A}}
   2. **{{OPTION_B}}** — {{TRADEOFF_B}}
   3. **{{OPTION_C}}** — {{TRADEOFF_C}} *(if applicable)*
-- **Owner's Choice:** {{CHOICE}}
-- **Owner's Reasoning:** {{Owner_REASONING}}
+- **The owner's Choice:** {{CHOICE}}
+- **The owner's Reasoning:** {{OWNER_REASONING}}
 - **Concepts Involved:** {{CONCEPTS}}
 - **Dialogue Rounds:** {{N}}
 - **Understanding Evidence:** {{WHAT_Owner_DEMONSTRATED}}

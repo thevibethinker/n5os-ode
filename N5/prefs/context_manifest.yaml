@@ -52,8 +52,8 @@ groups:
     files: []
     # This group is intentionally empty in the base distribution.
     # After personalization, add your own health files:
-    # - "Records/private-example/synthesis/Bio-Context.md"
-    # - "Records/private-example/stack/current_medications.yaml"
+    # - "path/to/your/health-context.md"
+    # - "path/to/your/health-notes.yaml"
 
   general:
     description: "Fallback for novel or undefined tasks"

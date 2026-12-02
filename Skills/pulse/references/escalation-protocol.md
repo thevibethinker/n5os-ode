@@ -2,7 +2,7 @@
 created: 2026-01-24
 last_edited: 2026-02-09
 version: 2.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Escalation Protocol
@@ -42,8 +42,8 @@ Auto-retries (R1, R2) are logged silently — no notification unless they exhaus
 ## Message Guidelines
 
 1. **Be terse.** SMS has character limits.
-2. **Include slug and drop_id.** Owner needs to know what to look at.
-3. **Include actionable info.** What does Owner need to do?
+2. **Include slug and drop_id.** The owner needs to know what to look at.
+3. **Include actionable info.** What does the owner need to do?
 4. **No spam.** Batch multiple events if they occur within 60 seconds.
 
 ## Batching Rules
@@ -72,7 +72,7 @@ async def send_sms(message: str):
     """Send SMS via Zo's send_sms_to_user"""
     # Uses /zo/ask to invoke SMS capability
     prompt = f'''
-    Send this SMS to Owner immediately:
+    Send this SMS to the owner immediately:
     
     {message}
     
@@ -83,7 +83,7 @@ async def send_sms(message: str):
 
 ## [USER]'s Response Options
 
-When Owner receives an escalation, they can:
+When the owner receives an escalation, they can:
 
 1. **Check STATUS.md** — Refresh `N5/builds/{slug}/STATUS.md` in Zo
 2. **Manual intervention** — Open new conversation, paste failed Drop brief, debug

@@ -62,7 +62,7 @@ In `meta.json`:
 This is a **discipline**, not an enforcement. If the orchestrator violates delegate-only mode:
 
 1. The build's audit trail is compromised
-2. Owner may not notice which changes came from Drops vs. orchestrator
+2. The owner may not notice which changes came from Drops vs. orchestrator
 3. Git blame becomes unreliable
 
 **Self-check**: Before any file edit, the orchestrator should ask: "Is this a pulse.py command, a brief, or meta.json? If not, don't touch it."
@@ -71,7 +71,7 @@ This is a **discipline**, not an enforcement. If the orchestrator violates deleg
 
 The orchestrator MAY break delegate-only for:
 - **Critical safety issues** (e.g., Drop is about to delete protected files)
-- **Owner's explicit override** ("Go ahead and fix it directly")
+- **The owner's explicit override** ("Go ahead and fix it directly")
 - **Build-blocking infrastructure** (e.g., pulse.py itself is broken)
 
 Document any exceptions in the build's STATUS.md with reason.

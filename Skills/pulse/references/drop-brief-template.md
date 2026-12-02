@@ -2,7 +2,7 @@
 created: 2026-01-24
 last_edited: 2026-02-21
 version: 2.0
-provenance: CONVERSATION_EXAMPLE
+provenance: n5os-ode
 ---
 
 # Drop Brief Template
@@ -18,7 +18,7 @@ build_slug: <slug>
 drop_type: code  # code | debug | checkpoint | research | docs | learning
 stream: <n>
 depends_on: []
-spawn_mode: auto  # Options: auto (default) = /zo/ask headless | manual = Owner pastes into new thread
+spawn_mode: auto  # Options: auto (default) = /zo/ask headless | manual = the owner pastes into new thread
 spec_completeness: full  # full | partial | ambiguous — auto-spawn requires "full"
 thread_title: "[<slug>] D<stream>.<seq>: <Task Name>"
 quality_contract:
@@ -55,14 +55,14 @@ debug_contract:
 
 ## Technical Concepts
 
-<!-- From the Learning Landscape. Helps Owner understand what they'll encounter. -->
+<!-- From the Learning Landscape. Helps the owner understand what they'll encounter. -->
 | Concept | Owner's Level | Why It Matters Here |
 |---------|-----------|---------------------|
 | {{CONCEPT}} | {{LEVEL}} | {{RELEVANCE_TO_DROP}} |
 
 ## Decision Points in This Drop
 
-<!-- Decisions the orchestrator should surface to Owner before/during execution -->
+<!-- Decisions the orchestrator should surface to the owner before/during execution -->
 | ID | Question | Options | Value |
 |----|----------|---------|-------|
 | DP-{{N}} | {{QUESTION}} | {{COUNT}} | ★ / Medium / Low |

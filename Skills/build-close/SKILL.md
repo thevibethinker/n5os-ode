@@ -166,7 +166,7 @@ When a build has `build_mode: "learning"` in its meta.json, append this section 
 |---------|------------------------|----------------|-------------------|
 | <concept> | D1.1, D1.3 | learning | familiar |
 
-### Decisions Made by Owner
+### Decisions Made by the Owner
 <!-- Aggregated from DECISIONS.md in the build folder -->
 | Decision | Owner's Choice | Reasoning | Concepts |
 |----------|-----------|-----------|----------|
@@ -181,13 +181,13 @@ When a build has `build_mode: "learning"` in its meta.json, append this section 
 **Action:** Update `N5/config/understanding_bank.json` with these level changes.
 
 ### Application Questions
-<!-- 3 Socratic questions testing whether Owner can apply what was learned -->
+<!-- 3 Socratic questions testing whether the owner can apply what was learned -->
 1. <Question testing conceptual understanding in a new context>
 2. <Question testing ability to evaluate tradeoffs>
-3. <Question connecting build concepts to Owner's broader technical growth>
+3. <Question connecting build concepts to the owner's broader technical growth>
 
 ### Next Learning Frontier
-<!-- Based on this build, what should Owner tackle next? -->
+<!-- Based on this build, what should the owner tackle next? -->
 - <Concept that appeared but wasn't deeply explored>
 - <Adjacent concept that would deepen understanding>
 ```
