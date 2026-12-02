@@ -13,18 +13,18 @@ def _write_index(tmp_path: Path, *, synced_at: str) -> Path:
         "synced_at": synced_at,
         "people": [
             {
-                "id": "person-ahmed",
-                "first_name": "Ahmed",
-                "last_name": "Rashad",
+                "id": "person-omar",
+                "first_name": "Omar",
+                "last_name": "Hale",
                 "email": "contact@example.com",
                 "job_title": "Founder",
-                "company": "company-perle",
+                "company": "company-acmedata",
                 "linkedin": "",
             },
             {
-                "id": "person-teddy",
-                "first_name": "Teddy",
-                "last_name": "Schoenfeld",
+                "id": "person-taylor",
+                "first_name": "Taylor",
+                "last_name": "Brooks",
                 "email": "contact@example.com",
                 "job_title": "Founder",
                 "company": "company-sentience",
@@ -69,9 +69,9 @@ def _write_index(tmp_path: Path, *, synced_at: str) -> Path:
         ],
         "companies": [
             {
-                "id": "company-perle",
-                "name": "Perle.ai",
-                "domain": "perle.ai",
+                "id": "company-acmedata",
+                "name": "Acmedata.ai",
+                "domain": "acmedata.ai",
                 "description": "",
             },
             {
@@ -103,10 +103,10 @@ def _write_index(tmp_path: Path, *, synced_at: str) -> Path:
 def test_email_based_exact_match(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_person(name="Ahmed", email="contact@example.com")
+    resolution = resolver.resolve_person(name="Omar", email="contact@example.com")
 
     assert resolution.tier == EXACT
-    assert resolution.local_record_id == "person-ahmed"
+    assert resolution.local_record_id == "person-omar"
     assert resolution.confidence_score == 1.0
     assert resolution.reason == "email match"
 
@@ -114,10 +114,10 @@ def test_email_based_exact_match(tmp_path):
 def test_full_name_and_company_is_strong(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_person(name="Teddy Schoenfeld", company="Sentience")
+    resolution = resolver.resolve_person(name="Taylor Brooks", company="Sentience")
 
     assert resolution.tier == STRONG
-    assert resolution.local_record_id == "person-teddy"
+    assert resolution.local_record_id == "person-taylor"
     assert resolution.reason == "full name and company match"
 
 
@@ -138,17 +138,17 @@ def test_first_name_only_without_company_stays_uncertain(tmp_path):
 def test_first_name_plus_company_can_be_strong(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_person(name="Ahmed", company="Perle")
+    resolution = resolver.resolve_person(name="Omar", company="Acmedata")
 
     assert resolution.tier == STRONG
-    assert resolution.local_record_id == "person-ahmed"
+    assert resolution.local_record_id == "person-omar"
     assert resolution.reason == "first name and company match"
 
 
 def test_first_name_with_conflicting_company_remains_uncertain(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_person(name="Ahmed", company="Sentience")
+    resolution = resolver.resolve_person(name="Omar", company="Sentience")
 
     assert resolution.tier == UNCERTAIN
     assert resolution.local_record_id is None
@@ -158,7 +158,7 @@ def test_first_name_with_conflicting_company_remains_uncertain(tmp_path):
 def test_no_match_is_unmatched(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_person(name="Yakaira Núñez")
+    resolution = resolver.resolve_person(name="Priya Núñez")
 
     assert resolution.tier == UNMATCHED
     assert resolution.candidates == []
@@ -168,10 +168,10 @@ def test_no_match_is_unmatched(tmp_path):
 def test_company_alias_normalization(tmp_path):
     resolver = IdentityResolver(str(_write_index(tmp_path, synced_at="2026-04-09T14:00:00+00:00")))
 
-    resolution = resolver.resolve_company(name="Perle")
+    resolution = resolver.resolve_company(name="Acmedata")
 
     assert resolution.tier == STRONG
-    assert resolution.local_record_id == "company-perle"
+    assert resolution.local_record_id == "company-acmedata"
     assert resolution.reason == "company alias match"
 
 
@@ -203,10 +203,10 @@ def test_resolve_entities_handles_normalized_payload_shape(tmp_path):
     resolutions = resolver.resolve_entities(
         {
             "people": [
-                {"name": "Teddy Schoenfeld", "company_hint": "Sentience"},
+                {"name": "Taylor Brooks", "company_hint": "Sentience"},
                 {"name": "Primary User"},
             ],
-            "companies": [{"name": "Perle", "domain_hint": None}],
+            "companies": [{"name": "Acmedata", "domain_hint": None}],
         }
     )
 

@@ -41,7 +41,6 @@ ROOT_EXCLUDES = {
     ".gitignore",
     "Trash",
     "Inbox",
-    "ExampleCompany5",  # transient overlay area
     "Zo",       # owner profile area, narrative-only
 }
 

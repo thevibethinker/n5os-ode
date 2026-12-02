@@ -6,7 +6,7 @@ description: >
   sequences, and a prompt-based installer. No dependencies required.
 compatibility: "Created for Zo Computer"
 metadata:
-  author: owner@example.com
+  author: n5os-ode
   framework: "De Bono Six Thinking Hats (1985)"
   version: "1.0"
 ---

@@ -16,7 +16,6 @@ Only these directories belong at workspace root. Anything else is misplaced.
 | `Articles/` | Saved web articles |
 | `Assets/` | Shared media assets |
 | `Build Exports/` | Exportable build packages (n5os-ode) |
-| `ExampleCompany2/` | ExampleCompany2 business files |
 | `Databases/` | Structured datasets (DuckDB, SQLite) |
 | `Documents/` | Documents, drafts, deliverables |
 | `Images/` | Generated/stored images |
@@ -34,8 +33,6 @@ Only these directories belong at workspace root. Anything else is misplaced.
 | `Skills/` | Deployed skill definitions |
 | `Trash/` | Deleted items |
 | `Zo/` | Zo identity and journal |
-| `ZoATS/` | ZoATS project material |
-| `ExampleCompany5/` | Virtual office platform |
 
 ## Allowed Top-Level Files
 

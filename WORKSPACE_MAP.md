@@ -43,7 +43,6 @@ Fast navigation index for `/home/workspace`. Use this file first, then load only
 | `Articles/` | Saved articles and webpage captures intended for later ingestion or reference |
 | `Assets/` | Shared static assets that are not tied to a single site or generated image batch |
 | `Build Exports/` | Exportable build packages and backups |
-| `ExampleCompany2/` | ExampleCompany2-specific project files and operating material |
 | `Databases/` | Canonical data folders and local datasets |
 | `Documents/` | Documents, drafts, deliverables, and system references |
 | `Images/` | Generated, captured, and reusable image assets |

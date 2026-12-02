@@ -6,7 +6,7 @@ description: |
   categorizes activity into buckets (personal, work-project, zo, physical-intelligence, other) using a relevance rubric.
 compatibility: Created for Zo Computer
 metadata:
-  author: owner@example.com
+  author: n5os-ode
   version: "1.1"
 ---
 

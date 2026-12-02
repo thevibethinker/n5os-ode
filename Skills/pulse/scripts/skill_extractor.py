@@ -337,7 +337,7 @@ description: |
   Review and enhance the description.
 compatibility: Created for Zo Computer
 metadata:
-  author: owner@example.com
+  author: n5os-ode
   extracted_from: {candidate_id}
   extraction_date: {datetime.now().strftime("%Y-%m-%d")}
 ---

@@ -134,20 +134,20 @@ class TestNewContact:
 class TestRenewedContact:
     def test_reconnection_language(self):
         event = _make_event(
-            summary="Reconnecting with Ahmed after the conference. Haven't spoken since last year.",
-            people=["Ahmed"],
-            actions=[{"subject": "user", "verb": "messaging", "object": "Ahmed about reconnecting"}],
+            summary="Reconnecting with Omar after the conference. Haven't spoken since last year.",
+            people=["Omar"],
+            actions=[{"subject": "user", "verb": "messaging", "object": "Omar about reconnecting"}],
         )
         signals = extract_renewed_contact(event)
         assert len(signals) == 1
         assert signals[0].signal_type == "renewed_contact"
-        assert signals[0].details["person_name"] == "Ahmed"
+        assert signals[0].details["person_name"] == "Omar"
 
     def test_no_renewed_language_no_signal(self):
         event = _make_event(
-            summary="Chatting with Ahmed about the project update.",
-            people=["Ahmed"],
-            actions=[{"subject": "user", "verb": "messaging", "object": "Ahmed"}],
+            summary="Chatting with Omar about the project update.",
+            people=["Omar"],
+            actions=[{"subject": "user", "verb": "messaging", "object": "Omar"}],
         )
         signals = extract_renewed_contact(event)
         assert len(signals) == 0
@@ -166,27 +166,27 @@ class TestIntroduction:
     def test_s1_intro_email(self):
         """S1: Intro email produces introduction signal."""
         event = _make_event(
-            summary="Drafting email to introduce Yakaira to Ahmed",
+            summary="Drafting email to introduce Priya to Omar",
             title="Writing introduction email",
-            people=["Yakaira", "Ahmed"],
+            people=["Priya", "Omar"],
             actions=[
-                {"subject": "user", "verb": "drafting", "object": "email to introduce Yakaira to Ahmed"}
+                {"subject": "user", "verb": "drafting", "object": "email to introduce Priya to Omar"}
             ],
         )
         signals = extract_introduction(event)
         assert len(signals) == 1
         s = signals[0]
         assert s.signal_type == "introduction"
-        assert "Yakaira" in s.details["introduced_parties"]
-        assert "Ahmed" in s.details["introduced_parties"]
+        assert "Priya" in s.details["introduced_parties"]
+        assert "Omar" in s.details["introduced_parties"]
         assert s.details["introducer"] == "Owner"
 
     def test_needs_two_people(self):
         """Introduction needs at least 2 people."""
         event = _make_event(
-            summary="Introducing Yakaira to the team",
-            people=["Yakaira"],
-            actions=[{"subject": "user", "verb": "introducing", "object": "Yakaira"}],
+            summary="Introducing Priya to the team",
+            people=["Priya"],
+            actions=[{"subject": "user", "verb": "introducing", "object": "Priya"}],
         )
         signals = extract_introduction(event)
         assert len(signals) == 0
@@ -205,15 +205,15 @@ class TestFollowUpCommitment:
     def test_s1_follow_up_from_intro(self):
         """S1: Intro email with follow-up commitment language."""
         event = _make_event(
-            summary="Need to follow up with Ahmed about the data partnership after our intro email",
-            people=["Ahmed"],
-            actions=[{"subject": "user", "verb": "drafting", "object": "follow-up email to Ahmed"}],
+            summary="Need to follow up with Omar about the data partnership after our intro email",
+            people=["Omar"],
+            actions=[{"subject": "user", "verb": "drafting", "object": "follow-up email to Omar"}],
         )
         signals = extract_follow_up_commitment(event)
         assert len(signals) == 1
         s = signals[0]
         assert s.signal_type == "follow_up_commitment"
-        assert s.details["person_name"] == "Ahmed"
+        assert s.details["person_name"] == "Omar"
         assert "follow" in s.details["commitment_text"].lower()
 
     def test_with_deadline(self):
@@ -229,9 +229,9 @@ class TestFollowUpCommitment:
 
     def test_no_commitment_language(self):
         event = _make_event(
-            summary="Had a great meeting with Ahmed about the project",
-            people=["Ahmed"],
-            actions=[{"subject": "user", "verb": "discussing", "object": "project with Ahmed"}],
+            summary="Had a great meeting with Omar about the project",
+            people=["Omar"],
+            actions=[{"subject": "user", "verb": "discussing", "object": "project with Omar"}],
         )
         signals = extract_follow_up_commitment(event)
         assert len(signals) == 0
@@ -239,7 +239,7 @@ class TestFollowUpCommitment:
     def test_passive_browsing_no_signal(self):
         event = _make_event(
             summary="Reviewing follow up commitments in the project tracker",
-            people=["Ahmed"],
+            people=["Omar"],
             actions=[{"subject": "user", "verb": "reviewing", "object": "project task entries"}],
         )
         signals = extract_follow_up_commitment(event)
@@ -250,7 +250,7 @@ class TestCompanyIntelligence:
     def test_strategy_intel(self):
         event = _make_event(
             summary="Reviewing Physical Intelligence Stealth Strategy and hospital negotiations, MOU with KIMS group",
-            people=["Dr. Owner"],
+            people=["Dr. Example"],
             companies=["KIMS group of hospitals"],
             actions=[
                 {"subject": "user", "verb": "reviewing", "object": "notes on an MOU with KIMS group"}
@@ -300,23 +300,23 @@ class TestMeetingScheduled:
     def test_calendar_event(self):
         event = _make_event(
             source_type="calendar",
-            title="Sync with Ahmed Rashad",
-            summary="Calendar event: Sync with Ahmed Rashad",
-            people=["Ahmed Rashad"],
+            title="Sync with Omar Hale",
+            summary="Calendar event: Sync with Omar Hale",
+            people=["Omar Hale"],
             companies=[],
-            actions=[{"subject": "calendar", "verb": "scheduled", "object": "Sync with Ahmed Rashad"}],
+            actions=[{"subject": "calendar", "verb": "scheduled", "object": "Sync with Omar Hale"}],
         )
         signals = extract_meeting_scheduled(event)
         assert len(signals) == 1
         s = signals[0]
         assert s.signal_type == "meeting_scheduled"
-        assert s.details["person_name"] == "Ahmed Rashad"
+        assert s.details["person_name"] == "Omar Hale"
         assert s.confidence >= 0.8
 
     def test_google_meet_link_shared(self):
         event = _make_event(
             summary="Sending a Google Meet link to 'TAM too big, wallet too tight' chat",
-            people=["ExamplePerson3 Desai", "Anna M"],
+            people=["Ravi Patel", "Nora K"],
             actions=[
                 {"subject": "user", "verb": "sending", "object": "Google Meet link to 'TAM too big, wallet too tight' chat"}
             ],
@@ -327,9 +327,9 @@ class TestMeetingScheduled:
 
     def test_no_meeting_language(self):
         event = _make_event(
-            summary="Chatting with Ahmed about the project",
-            people=["Ahmed"],
-            actions=[{"subject": "user", "verb": "messaging", "object": "Ahmed"}],
+            summary="Chatting with Omar about the project",
+            people=["Omar"],
+            actions=[{"subject": "user", "verb": "messaging", "object": "Omar"}],
         )
         signals = extract_meeting_scheduled(event)
         assert len(signals) == 0
@@ -370,7 +370,7 @@ class TestS3RoutineScanningNoSignals:
         event = _make_event(
             summary="Reviewing WhatsApp chats and new messages",
             people=[
-                "Family Member", "ExamplePerson3 Desai", "Anna M",
+                "Family Member", "Ravi Patel", "Nora K",
                 "ExamplePerson2 Sachs", "Logan", "Nina",
             ],
             actions=[
@@ -385,10 +385,10 @@ class TestMultiSignalExtraction:
     def test_intro_plus_follow_up(self):
         """One event can produce both introduction and follow_up_commitment."""
         event = _make_event(
-            summary="Drafting email to introduce Yakaira to Ahmed. Need to follow up with both about the data partnership.",
-            people=["Yakaira", "Ahmed"],
+            summary="Drafting email to introduce Priya to Omar. Need to follow up with both about the data partnership.",
+            people=["Priya", "Omar"],
             actions=[
-                {"subject": "user", "verb": "drafting", "object": "email to introduce Yakaira to Ahmed"}
+                {"subject": "user", "verb": "drafting", "object": "email to introduce Priya to Omar"}
             ],
         )
         signals = extract_signals(event)
@@ -417,10 +417,10 @@ class TestProvenance:
     def test_all_signals_have_event_ids(self):
         event = _make_event(
             event_id="provenance-test-001",
-            summary="Drafting email to introduce Yakaira to Ahmed. Need to follow up by tomorrow.",
-            people=["Yakaira", "Ahmed"],
+            summary="Drafting email to introduce Priya to Omar. Need to follow up by tomorrow.",
+            people=["Priya", "Omar"],
             actions=[
-                {"subject": "user", "verb": "drafting", "object": "email to introduce Yakaira to Ahmed"}
+                {"subject": "user", "verb": "drafting", "object": "email to introduce Priya to Omar"}
             ],
         )
         signals = extract_signals(event)
@@ -442,7 +442,7 @@ class TestAdaptRawActivity:
             "category": "Communication",
             "significance": 0.5,
             "sentiment": "neutral",
-            "people": ["Ahmed"],
+            "people": ["Omar"],
             "companies": ["HumanX"],
             "tools": ["Zo"],
             "actions": [{"subject": "user", "verb": "drafting", "object": "content"}],
@@ -453,7 +453,7 @@ class TestAdaptRawActivity:
         adapted = adapt_raw_activity(raw)
         assert adapted["event_id"] == "screenshot_75608"
         assert adapted["source_type"] == "desktop"
-        assert adapted["entities"]["people"] == ["Ahmed"]
+        assert adapted["entities"]["people"] == ["Omar"]
         assert adapted["entities"]["companies"] == ["HumanX"]
 
     def test_gmail_inference(self):

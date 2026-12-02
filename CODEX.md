@@ -6,7 +6,7 @@ provenance: CONVERSATION_EXAMPLE
 ---
 # N5OS Environment — Codex Adapter
 
-**Owner:** Owner (Owner Owner)
+**Owner:** the workspace owner
 **System:** N5OS on Zo Computer
 **Fast map:** `file 'WORKSPACE_MAP.md'`
 **Shared constitution:** `file 'AGENTS.md'`

@@ -18,19 +18,19 @@ def test_desktop_memory_normalizes_to_canonical_contract():
             {
                 "appName": "Superhuman",
                 "windowTitle": "Drafting intro email",
-                "title": "Drafting intro email for Ahmed",
-                "summary": "Preparing an intro email connecting Ahmed and Yakaira about dance archive data.",
+                "title": "Drafting intro email for Omar",
+                "summary": "Preparing an intro email connecting Omar and Priya about dance archive data.",
                 "significance_score": 0.81,
                 "category": "Work",
                 "sentiment": {"overall": "focused"},
                 "facts": {
-                    "people": ["Ahmed Rashad", "Yakaira Nunez"],
-                    "companies": ["Perle.ai"],
+                    "people": ["Omar Hale", "Priya Stone"],
+                    "companies": ["Acmedata.ai"],
                     "tools": ["Superhuman"],
                     "actions": [
                         {"subject": "Owner", "verb": "drafting", "object": "intro email"}
                     ],
-                    "urls": ["https://perle.ai"],
+                    "urls": ["https://acmedata.ai"],
                 },
             }
         ),
@@ -48,10 +48,10 @@ def test_desktop_memory_normalizes_to_canonical_contract():
     assert first["category"] == "Work"
     assert first["sentiment"] == "focused"
     assert first["entities"] == {
-        "people": ["Ahmed Rashad", "Yakaira Nunez"],
-        "companies": ["Perle.ai"],
+        "people": ["Omar Hale", "Priya Stone"],
+        "companies": ["Acmedata.ai"],
         "tools": ["Superhuman"],
-        "urls": ["https://perle.ai"],
+        "urls": ["https://acmedata.ai"],
     }
 
 
@@ -65,9 +65,9 @@ def test_gmail_memory_extracts_subject_people_and_company_domains():
                 "Intro: Dev & Primary (4 messages)",
                 "",
                 "--- Message 1 of 4 ---",
-                "From: Dev Chandra <contact@example.com>",
+                "From: Sam Rivera <contact@example.com>",
                 "To: Primary User <primary@example.com>",
-                "Cc: Alex Caveny <contact@example.com>",
+                "Cc: Alex Morgan <contact@example.com>",
                 "Date: Thu, 26 Mar 2026 14:35:16 +0000",
                 "Subject: Intro: Dev & Primary",
                 "",
@@ -85,18 +85,18 @@ def test_gmail_memory_extracts_subject_people_and_company_domains():
     assert event["title"] == "Intro: Dev & Primary"
     assert event["summary"].startswith("Intro: Dev & Primary:")
     assert event["entities"]["people"] == [
-        "Dev Chandra",
+        "Sam Rivera",
         "Primary User",
-        "Alex Caveny",
+        "Alex Morgan",
     ]
     assert event["entities"]["companies"] == [
-        "startupintros.com",
-        "contextventures.com",
+        "samplegroup.com",
+        "harborventures.com",
     ]
     assert event["entities"]["tools"] == ["Gmail"]
     assert event["actions"] == [
         {
-            "subject": "Dev Chandra",
+            "subject": "Sam Rivera",
             "verb": "emailed",
             "object": "Intro: Dev & Primary",
         }
@@ -111,7 +111,7 @@ def test_calendar_memory_extracts_attendees_and_urls():
         "content": "\n".join(
             [
                 "Calendar Event: Sentience Private Beta Onboarding - Walk through onboarding flow",
-                "Attendees: Teddy Schoenfeld <contact@example.com>, Jerry Lu <contact@example.com>",
+                "Attendees: Taylor Brooks <contact@example.com>, Jordan Lee <contact@example.com>",
                 "Location: https://meet.google.com/example",
             ]
         ),
@@ -123,7 +123,7 @@ def test_calendar_memory_extracts_attendees_and_urls():
     assert event["event_id"] == sha256(b"calendar|calendar_123").hexdigest()
     assert event["source_type"] == "calendar"
     assert event["title"] == "Sentience Private Beta Onboarding"
-    assert event["entities"]["people"] == ["Teddy Schoenfeld", "Jerry Lu"]
+    assert event["entities"]["people"] == ["Taylor Brooks", "Jordan Lee"]
     assert event["entities"]["companies"] == ["sentience.ai"]
     assert event["entities"]["tools"] == ["Google Calendar"]
     assert event["entities"]["urls"] == ["https://meet.google.com/example"]

@@ -74,7 +74,7 @@ def optional(spec: SecretSpec) -> str | None:
 FATHOM_API_KEY = SecretSpec(
     "FATHOM_API_KEY",
     required=True,
-    description="Fathom external API key from v@example.com account",
+    description="Fathom external API key",
 )
 FATHOM_WEBHOOK_SECRET = SecretSpec(
     "FATHOM_WEBHOOK_SECRET",
@@ -126,7 +126,7 @@ def get_secret(
     if value is None:
         if required:
             logger.error(f"Required secret '{key}' not found in environment")
-            logger.error(f"Add this secret to Zo settings: https://owner@example.com/settings")
+            logger.error(f"Add this secret to Zo settings: Zo Settings > Advanced")
             raise ValueError(
                 f"Required secret '{key}' not found. "
                 f"Please add it to Zo secrets manager."
@@ -205,7 +205,7 @@ def validate_secrets(required_keys: list[str]) -> bool:
 
     if missing:
         logger.error(f"Missing required secrets: {', '.join(missing)}")
-        logger.error(f"Add these to Zo settings: https://owner@example.com/settings")
+        logger.error(f"Add these to Zo settings: Zo Settings > Advanced")
         return False
 
     logger.info(f"✓ All {len(required_keys)} required secrets present")

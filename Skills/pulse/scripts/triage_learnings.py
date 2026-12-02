@@ -136,7 +136,7 @@ PERSONAL (domain knowledge - goes to Owner's Knowledge base):
 - Research findings about human behavior
 - Assessment frameworks
 - Business logic patterns
-- Domain expertise (ADHD, hiring, etc.)
+- Domain expertise (the owner's field, hiring, etc.)
 - Strategic/philosophical insights
 
 SCORING CRITERIA:

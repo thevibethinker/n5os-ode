@@ -123,7 +123,7 @@ def promote_to_personal(learning: dict) -> Path:
     
     # Determine domain from tags or sources
     domain = "general"
-    domain_tags = ["adhd", "hiring", "ExampleCompany2", "product", "ux", "assessment", "research"]
+    domain_tags = ["hiring", "product", "ux", "assessment", "research"]
     for tag in learning["tags"]:
         if tag.lower() in domain_tags:
             domain = tag.lower()

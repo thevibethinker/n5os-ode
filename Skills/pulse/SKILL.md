@@ -273,7 +273,7 @@ Some Drops need human oversight — close prompting control, high-risk changes, 
 ### Automatic Recommendation
 
 If a Drop's `spawn_mode` is not explicitly set, Pulse analyzes the brief and recommends:
-- **Manual** if brief contains: "preferences", "voice protocol", "HITL", "requires Owner review", "ExampleCompany2 voice", "ask Owner", "judgment", "sensitive"
+- **Manual** if brief contains: "preferences", "voice protocol", "HITL", "requires Owner review", "brand voice", "ask Owner", "judgment", "sensitive"
 - **Auto** otherwise
 
 The recommendation is stored as `spawn_recommendation` and applied if no explicit mode is set.
@@ -458,7 +458,7 @@ Respect the disposition: `main-ok` stays on `main`, `branch-required` uses a sco
 pulse jettison "fix the rate limiting issue"
 
 # Explicit parent build
-pulse jettison "debug the API" --from adhd-todo-research
+pulse jettison "debug the API" --from my-research-build
 
 # Explicit type (overrides auto-detection)
 pulse jettison "explore gamification approaches" --type research

@@ -42,7 +42,7 @@ Before explaining anything, assess:
    - Career coaching / job search systems
    - Information flows and workflows
    - N5 architecture and scripts
-   - ExampleCompany2 systems
+   - The owner's business systems
 
 ### 1.2 Owner's Technical Level Reference
 
@@ -64,7 +64,7 @@ Before explaining anything, assess:
 ### 2.1 The Teaching Sequence
 
 1. **Start with WHY** — Why does this thing exist? What problem does it solve?
-2. **Analogy from Owner's domain** — Connect to career coaching, N5, ExampleCompany2
+2. **Analogy from Owner's domain** — Connect to the owner's field and business
 3. **Simplest version first** — What is the minimal concept?
 4. **Layer complexity** — Add 10-15% new information per step
 5. **Concrete example** — Tie to Owner's actual work, not generic "todo app"
@@ -155,7 +155,7 @@ Test understanding through application (not recall):
 
 1. If you wanted to [practical scenario], which [component/approach] would you use and why?
 2. What trade-off would you face if you chose [approach A] vs [approach B]?
-3. How would you explain [concept] to [audience, e.g., your ExampleCompany2 team]?
+3. How would you explain [concept] to [audience, e.g., your team]?
 ```
 
 ### 4.3 Reference Docs
@@ -175,7 +175,7 @@ Note files/concepts to revisit:
 - [ ] Explain WHY before HOW
 - [ ] Define every technical term (or link to prior definition)
 - [ ] Target 10-15% stretch (not 50%)
-- [ ] Tie to Owner's actual work (N5, ExampleCompany2)
+- [ ] Tie to Owner's actual work (their own systems and business)
 - [ ] Show code examples only AFTER concept is clear
 - [ ] Explain trade-offs, not just "right answer"
 
@@ -195,7 +195,7 @@ Note files/concepts to revisit:
 | Jargon without definition | Define every technical term first |
 | 50% knowledge jumps | Target 10-15% stretch |
 | HOW before WHY | Always establish motivation first |
-| Abstract examples ("todo app") | Use Owner's actual work (N5, ExampleCompany2) |
+| Abstract examples ("todo app") | Use Owner's actual work (their own systems and business) |
 | Assuming prior knowledge | Ask "Have you worked with X before?" |
 | No validation | Always end with comprehension check |
 | Recall questions | Use application questions ("how would you...") |

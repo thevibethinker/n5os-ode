@@ -6,7 +6,7 @@ description: >
   keep exported docs and prompts resolvable.
 compatibility: Created for Zo Computer
 metadata:
-  author: owner@example.com
+  author: n5os-ode
 ---
 
 # Frontend Visual Director

@@ -195,4 +195,3 @@ When drift is found, fix the documentation, not just the current run.
 
 | Date | System | Action | Details |
 |------|--------|--------|---------|
-| 2026-04-06 | Career Coaching Hotline (ExampleCompany6) | Decommissioned | Skill archived to `Skills/.backups/career-coaching-hotline.20260406`; services `SERVICE_ID_EXAMPLE` (vapi-webhook) and `SERVICE_ID_EXAMPLE` (career-intake-webhook) deleted; ports 4242, 8848, 8849 freed; replaced by ExampleCompany7 email assistant |

@@ -6,7 +6,7 @@ description: >
   for the agent to follow.
 compatibility: Created for Zo Computer
 metadata:
-  author: owner@example.com
+  author: n5os-ode
   version: "1.0.0"
 created: 2026-06-10
 last_edited: 2026-06-10
