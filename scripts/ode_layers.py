@@ -128,6 +128,19 @@ def current_stamp(value: tuple) -> dict | None:
     return None if value[0] is None else io.stamp(*value)
 
 
+def validate_snapshots(state: dict, profile: bytes | None, pack: bytes | None) -> None:
+    """Bind private snapshot bytes to the ownership generation that declares them."""
+    if state["schema"] == 2:
+        io.require(profile is None and pack is None, "legacy generation cannot declare private snapshots")
+        return
+    io.require(profile is not None and io.digest(profile) == state["profile_sha256"],
+               "generation profile snapshot does not match its digest")
+    layers = [item for item in state["layers"] if item["id"] != "core"]
+    io.require(len(layers) == (1 if pack is not None else 0)
+               and (pack is None or layers[0]["manifest_sha256"] == io.digest(pack)),
+               "generation pack snapshot does not match its digest")
+
+
 def private_meta(tree: io.Tree) -> None:
     with io.directory(tree.fd, [".ode"], create=True) as fd:
         os.fchmod(fd, 0o700)
@@ -172,7 +185,7 @@ def load_state(tree: io.Tree, args, identity: dict | None, binding: str,
         with io.directory(tree.fd, [".ode"]) as fd:
             io.require(fd is not None and stat.S_IMODE(os.fstat(fd).st_mode) == 0o700,
                        "metadata directory permissions must be private")
-        for name in ("manifest.json", "profile.json", "pack.json", "transaction.json"):
+        for name in ("manifest.json", "profile.json", "pack.json", "transaction.json", "rollback.json"):
             data, mode = tree.read_file(".ode/" + name)
             io.require(data is None or mode == 0o600, "metadata file permissions must be private")
     return state, raw
@@ -413,13 +426,23 @@ def rollback(args, receipt: dict) -> None:
                    "initial installation without preimages needs manual reconciliation")
         plan_hash = io.digest(io.encoded({"rollback": args.rollback, "snapshot": io.digest(saved)}))
         if journal is not None:
-            profiles.exact(journal, {"generation", "plan_sha256", "verified", "pending"}, "rollback journal")
+            profiles.exact(journal, {"generation", "plan_sha256", "verified", "pending", "metadata"}, "rollback journal")
             io.require(journal["generation"] == args.rollback and journal["plan_sha256"] == plan_hash
                        and type(journal["verified"]) is list
                        and all(type(key) is str for key in journal["verified"])
                        and len(set(journal["verified"])) == len(journal["verified"])
                        and (journal["pending"] is None or type(journal["pending"]) is str),
                        "rollback journal does not match the approved generation")
+            metadata = journal["metadata"]
+            profiles.exact(metadata, {"verified", "pending"}, "rollback metadata journal")
+            io.require(type(metadata["verified"]) is list
+                       and all(type(key) is str for key in metadata["verified"])
+                       and len(set(metadata["verified"])) == len(metadata["verified"])
+                       and set(metadata["verified"]) <= {"profile", "pack", "manifest"}
+                       and metadata["pending"] in {None, "profile", "pack", "manifest"},
+                       "invalid rollback metadata progress")
+        else:
+            metadata = {"verified": [], "pending": None}
         retained = []
         for key, prior in generation["preimages"].items():
             key_valid(key)
@@ -429,7 +452,8 @@ def rollback(args, receipt: dict) -> None:
                 retained.append(key)
         completed = state == previous
         io.require((state == result and state.get("generation") == args.rollback)
-                   or (journal is not None and completed),
+                   or (journal is not None and completed
+                       and (metadata["pending"] == "manifest" or "manifest" in metadata["verified"])),
                    "only the current completed or journaled generation may be reversed")
         receipt.update(version=previous["version"], adapter=args.adapter, dry_run=args.dry_run,
                        verified={}, planned=[], retired=[], retained=retained, plan_sha256=plan_hash)
@@ -437,12 +461,32 @@ def rollback(args, receipt: dict) -> None:
                    "rollback requires matching preview --confirm-plan")
         io.require(args.adapter == "offline" or args.dry_run or args.maintenance,
                    "remote rollback requires exclusive maintenance acknowledgement")
+        snapshots = {
+            "profile": (io.encoded(generation["profile"]), None if generation["previous_profile"] is None
+                        else io.encoded(generation["previous_profile"])),
+            "pack": (None if generation["pack"] is None else io.encoded(generation["pack"]),
+                     None if generation["previous_pack"] is None else io.encoded(generation["previous_pack"])),
+            "manifest": (io.encoded(result), io.encoded(previous)),
+        }
+        validate_snapshots(result, snapshots["profile"][0], snapshots["pack"][0])
+        validate_snapshots(previous, snapshots["profile"][1], snapshots["pack"][1])
+        for name, (before_bytes, after_bytes) in snapshots.items():
+            observed = tree.read(".ode/" + name + ".json")
+            if name in metadata["verified"]:
+                valid = observed == after_bytes
+            elif metadata["pending"] == name:
+                valid = observed == before_bytes or observed == after_bytes
+            else:
+                valid = observed == before_bytes
+            if not valid:
+                receipt["conflicted"].append("metadata/" + name)
         keys = previous["owned"].keys() | generation["preimages"].keys()
         if journal is not None:
             io.require(set(journal["verified"]) <= keys
                        and (journal["pending"] is None or journal["pending"] in keys),
                        "rollback journal contains an unknown entry")
         changes = {}
+        recovered = []
         for key in sorted(keys):
             key_valid(key)
             observed = observe(tree, adapter, key)
@@ -470,6 +514,8 @@ def rollback(args, receipt: dict) -> None:
             if desired[0] is None or observed == desired:
                 io.require(current == desired_stamp, "retained ownership disagrees with readback")
                 receipt["verified"][key] = current
+                if journal is not None and journal["pending"] == key:
+                    recovered.append(key)
                 continue
             if args.adapter == "zo" and not key.startswith("file/"):
                 adapter.request("check", key, expected=io.decode(observed[0]), value=io.decode(desired[0]))
@@ -478,8 +524,13 @@ def rollback(args, receipt: dict) -> None:
         if args.dry_run or receipt["conflicted"] or receipt["failed"]:
             return
         if journal is None:
-            journal = {"generation": args.rollback, "plan_sha256": plan_hash, "verified": [], "pending": None}
+            journal = {"generation": args.rollback, "plan_sha256": plan_hash,
+                       "verified": [], "pending": None, "metadata": metadata}
             tree.write(journal_name, io.encoded(journal), create_only=True)
+        elif recovered:
+            journal["verified"] = sorted(set(journal["verified"]) | set(recovered))
+            journal["pending"] = None
+            tree.write(journal_name, io.encoded(journal))
         for key, (current, desired) in changes.items():
             io.require(observe(tree, adapter, key) == current, "entry changed during rollback")
             journal["pending"] = key
@@ -497,14 +548,19 @@ def rollback(args, receipt: dict) -> None:
         for key, expected in previous["owned"].items():
             io.require(current_stamp(observe(tree, adapter, key)) == expected,
                        "restored ownership readback mismatch")
-        if generation["previous_profile"] is None:
-            remove_metadata(tree, "profile.json")
-        else:
-            tree.write(".ode/profile.json", io.encoded(generation["previous_profile"]))
-        if generation["previous_pack"] is None:
-            remove_metadata(tree, "pack.json")
-        else:
-            tree.write(".ode/pack.json", io.encoded(generation["previous_pack"]))
-        tree.write(".ode/manifest.json", io.encoded(previous))
+        for name, (_, desired_bytes) in snapshots.items():
+            if name in metadata["verified"]:
+                continue
+            metadata["pending"] = name
+            tree.write(journal_name, io.encoded(journal))
+            if desired_bytes is None:
+                remove_metadata(tree, name + ".json")
+            else:
+                tree.write(".ode/" + name + ".json", desired_bytes)
+            io.require(tree.read(".ode/" + name + ".json") == desired_bytes,
+                       "rollback metadata readback mismatch")
+            metadata["verified"].append(name)
+            metadata["pending"] = None
+            tree.write(journal_name, io.encoded(journal))
         remove_metadata(tree, "rollback.json")
         receipt["planned"] = []

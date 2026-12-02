@@ -453,6 +453,117 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual((self.target / "README.md").read_bytes(), (ROOT / "README.md").read_bytes())
                 self.assertFalse((self.target / ".ode/rollback.json").exists())
 
+    def test_rollback_successive_interruptions_preserve_progress(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        source = self.copied_source()
+        self.modify_release(source, "README.md", b"Updated README.\n")
+        self.modify_release(source, "CHANGELOG.md", b"Updated CHANGELOG.\n")
+        scenarios = [
+            ["CHANGELOG.md", "README.md", ".ode/profile.json", ".ode/pack.json", ".ode/manifest.json"],
+            ["pending-first", "CHANGELOG.md", "recovered-first", "README.md", "metadata-pending-profile",
+             ".ode/profile.json", "metadata-verified-profile", ".ode/pack.json", "metadata-verified-pack",
+             ".ode/manifest.json"],
+        ]
+        for index, checkpoints in enumerate(scenarios):
+            with self.subTest(scenario=index):
+                self.target = self.tmp / ("target-" + str(index))
+                self.install("--pack", str(pack))
+                self.cli("--update", source=source)
+                generation = self.state()["generation"]
+                preview = self.cli("--update", "--rollback", generation, "--dry-run")
+                for checkpoint in checkpoints:
+                    write = io.Tree.write
+                    def interrupted(tree, name, data, mode=0o600, create_only=False):
+                        write(tree, name, data, mode, create_only)
+                        match = name == checkpoint
+                        if name == ".ode/rollback.json":
+                            value = io.decode(data)
+                            if checkpoint == "pending-first":
+                                match = value["pending"] == "file/CHANGELOG.md"
+                            elif checkpoint == "recovered-first":
+                                match = "file/CHANGELOG.md" in value["verified"] and value["pending"] is None
+                            elif checkpoint.startswith("metadata-pending-"):
+                                match = value["metadata"]["pending"] == checkpoint.removeprefix("metadata-pending-")
+                            elif checkpoint.startswith("metadata-verified-"):
+                                match = (checkpoint.removeprefix("metadata-verified-") in value["metadata"]["verified"]
+                                         and value["metadata"]["pending"] is None)
+                        if match:
+                            raise OSError("synthetic successive interruption at " + checkpoint)
+                    with patch.object(io.Tree, "write", interrupted):
+                        with self.assertRaisesRegex(OSError, "synthetic successive"):
+                            layers.rollback(self.args(update=True, profile=None, rollback=generation,
+                                                      confirm_plan=preview["plan_sha256"]), self.receipt())
+                self.cli("--update", "--rollback", generation)
+                self.assertEqual((self.target / "README.md").read_bytes(), (ROOT / "README.md").read_bytes())
+                self.assertEqual((self.target / "CHANGELOG.md").read_bytes(), (ROOT / "CHANGELOG.md").read_bytes())
+                self.assertFalse((self.target / ".ode/rollback.json").exists())
+
+    def test_rollback_refuses_private_metadata_drift(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        self.install("--pack", str(pack))
+        source = self.copied_source()
+        self.modify_release(source)
+        self.cli("--update", source=source)
+        generation = self.state()["generation"]
+        preview = self.cli("--update", "--rollback", generation, "--dry-run")
+        for name, field, changed in [("profile", "timezone", "Europe/Paris"), ("pack", "release", "local-edit")]:
+            with self.subTest(metadata=name):
+                path = self.target / (".ode/" + name + ".json")
+                original = path.read_bytes()
+                value = io.decode(original)
+                value[field] = changed
+                path.write_bytes(io.encoded(value))
+                before = self.snapshot()
+                for flags in [["--dry-run"], ["--confirm-plan", preview["plan_sha256"]]]:
+                    result = self.cli("--update", "--rollback", generation, *flags, success=False)
+                    self.assertIn("metadata/" + name, result["conflicted"])
+                    self.assertEqual(self.snapshot(), before)
+                path.write_bytes(original)
+
+    def test_rollback_recovery_preserves_unrecognized_metadata_drift(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        self.install("--pack", str(pack))
+        changed = copy.deepcopy(COMPANY)
+        changed["timezone"] = "Europe/Paris"
+        self.save_profile(changed)
+        spec_path = pack / "pack.json"
+        spec = io.decode(spec_path.read_bytes())
+        spec["release"] = "two"
+        spec_path.write_bytes(io.encoded(spec))
+        preview = self.cli("--update", "--profile", str(self.profile), "--change-profile", "--pack", str(pack), "--dry-run")
+        self.cli("--update", "--profile", str(self.profile), "--change-profile", "--pack", str(pack),
+                 "--confirm-plan", preview["plan_sha256"])
+        generation = self.state()["generation"]
+        preview = self.cli("--update", "--rollback", generation, "--dry-run")
+        write = io.Tree.write
+        def interrupted(tree, name, data, mode=0o600, create_only=False):
+            write(tree, name, data, mode, create_only)
+            if name == ".ode/profile.json":
+                raise OSError("synthetic profile metadata interruption")
+        with patch.object(io.Tree, "write", interrupted):
+            with self.assertRaisesRegex(OSError, "metadata interruption"):
+                layers.rollback(self.args(update=True, profile=None, rollback=generation,
+                                          confirm_plan=preview["plan_sha256"]), self.receipt())
+        for name, field, changed_value in [("profile", "timezone", "Asia/Tokyo"), ("pack", "release", "local-edit")]:
+            path = self.target / (".ode/" + name + ".json")
+            original = path.read_bytes()
+            value = io.decode(original)
+            value[field] = changed_value
+            path.write_bytes(io.encoded(value))
+            before = self.snapshot()
+            for flags in [["--dry-run"], []]:
+                result = self.cli("--update", "--rollback", generation, *flags, success=False)
+                self.assertIn("metadata/" + name, result["conflicted"])
+                self.assertEqual(self.snapshot(), before)
+            path.write_bytes(original)
+        self.cli("--update", "--rollback", generation)
+        self.assertEqual(io.decode((self.target / ".ode/profile.json").read_bytes()), COMPANY)
+        self.assertEqual(io.decode((self.target / ".ode/pack.json").read_bytes())["release"], "one")
+        self.assertFalse((self.target / ".ode/rollback.json").exists())
+
     def test_uncertain_remote_rollback_is_held_without_resend(self):
         original = io.Adapter.request
         def offline_command(adapter, operation, key, **fields):
