@@ -30,55 +30,23 @@ Think of N5OS Ode as firmware for your AI. Out of the box, Zo is a powerful but 
 
 ## Quick Start
 
-### 1. Install to Workspace Root
+### 1. Install to a scratch workspace
 
-> ⚠️ **IMPORTANT:** N5OS Ode files must live at your workspace ROOT, not inside a subfolder.
-> The `Prompts/`, `N5/`, `Knowledge/` folders should be directly in `./`, NOT in `./n5os-ode/`.
-
-**One command does everything:**
+Keep the checkout outside the target directory. From the checkout run:
 
 ```bash
-git clone https://github.com/thevibethinker/n5os-ode.git && cd n5os-ode && bash install.sh
+bash install.sh --target /path/to/empty-workspace --adapter offline
 ```
 
-This clones the repo, moves all contents to your workspace root, and cleans up the `n5os-ode/` folder.
+The offline adapter writes file-backed personas and rules under the target's `.ode/offline/`. The JSON receipt lists installed, skipped, conflicted and failed entries. A nonzero exit indicates work requiring attention. The target's `.ode/manifest.json` records file ownership, hashes and the last fully installed version.
 
-**Verify it worked:** You should see `Prompts/`, `N5/`, `BOOTLOADER.prompt.md` etc. directly in your workspace root — NOT inside an `n5os-ode/` folder.
-
-### Existing Users: Update Path
-
-If you already installed N5OS Ode from an older package, update from the public repo instead of reinstalling destructively:
+### 2. Update and verify
 
 ```bash
-tmp="$(mktemp -d)"
-git clone https://github.com/thevibethinker/n5os-ode.git "$tmp/n5os-ode"
-WORKSPACE_ROOT="$PWD" bash "$tmp/n5os-ode/install.sh" --update
-python3 N5/scripts/validate_repo.py
+bash install.sh --update --target /path/to/installed-workspace --adapter offline
 ```
 
-Then open a new Zo conversation and re-run:
-
-```
-@BOOTLOADER.prompt.md
-```
-
-The update path refreshes root prompt/docs and merges missing packaged files without intentionally overwriting your personal state in `N5/`, `Knowledge/`, `Prompts/`, `Skills/`, or `Personal/`. After updating, verify `Knowledge/architectural/building_fundamentals.md` exists and review persona tool scopes in Settings > AI > Personas if your Zo account exposes scope metadata.
-
-### 2. Run the Bootloader
-
-Open a new Zo conversation and type:
-
-```
-@BOOTLOADER.prompt.md
-```
-
-The bootloader will:
-- Install 11 specialist personas
-- Create 13 behavioral rules  
-- Set up the folder structure (N5/, Knowledge/, Records/, Prompts/)
-- Initialize configuration files
-
-Takes about 2-3 minutes.
+Updates preserve locally edited or removed files and user-created rules and personas. A pre-manifest installation needs a fresh target and manual reconciliation. The installer keeps retired files and lists their keys in the receipt. See `installer/README.md` for adapter and release instructions.
 
 ### 3. Personalize
 
@@ -415,7 +383,7 @@ Check if the persona/rule is installed: Settings > Your AI
 Edit personas and rules in Settings, or modify the prompts directly
 
 **Need to start over?**
-Re-run @BOOTLOADER — it's idempotent (safe to run multiple times)
+Review the installer receipt and run the update command above.
 
 ---
 
