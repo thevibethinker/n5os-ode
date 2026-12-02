@@ -211,6 +211,7 @@
       "ci/check_templates.py",
       "ci/ownership.json",
       "ci/privacy.py",
+      "ci/template_technical_locations.json",
       "ci/verify_install.py",
       "installer/rules.json"
     ],

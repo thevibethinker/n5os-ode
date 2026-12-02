@@ -1,7 +1,7 @@
 ---
 created: 2026-03-17
 last_edited: 2026-12-02
-version: 2.0
+version: 2.1
 provenance: n5os-ode foundation port 2026-12
 ---
 
@@ -13,6 +13,7 @@ Only the folders and files below belong at the workspace root. Anything else is 
 
 | Directory | Purpose | Install profile |
 |-----------|---------|-----------------|
+| `Company/` | Shared company records, company contract and namespaced private pack files | company |
 | `Documents/` | Documents, drafts, deliverables and system references | all |
 | `Integrations/` | Integration-specific code, adapters and service glue | all |
 | `Knowledge/` | Curated knowledge artifacts | all |
@@ -32,7 +33,7 @@ Only the folders and files below belong at the workspace root. Anything else is 
 | `scripts/` | Ode utility scripts installed with the release | all |
 | `.ode/` | Installer state: installed manifest, receipts and stamps (do not edit by hand) | all |
 
-`Personal/` belongs to a personal installation. On a shared company machine, keep company material under `Documents/`, `Projects/` and `Records/`; every member who can use the machine can read it.
+`Personal/` belongs to a personal installation and is omitted from company installs. On a shared company machine, keep company business records under `Company/`; every member who can use the machine may be able to read them. Core operating documents and tooling retain their declared paths above. The company contract governs within `Company/`, and private pack files stay within `Company/Packs/`.
 
 ## Allowed Top-Level Files
 
@@ -55,7 +56,7 @@ Only the folders and files below belong at the workspace root. Anything else is 
 
 ## Rules
 
-1. **No loose files at root.** Scripts → `N5/scripts/`. Data → the matching domain folder. Documents → `Documents/`.
+1. **No loose files at root.** Scripts → `N5/scripts/`. Data → the matching domain folder. Company business documents and records → `Company/`; other documents → `Documents/`.
 2. **No new top-level directories** without explicit permission from the owner.
 3. **No temp/working files at root.** Use `Scratch/` or the conversation workspace for ephemeral work.
 4. **Conversation artifacts stay in conversation workspaces**, not at root.

@@ -1,7 +1,7 @@
 ---
 created: 2026-04-27
 last_edited: 2026-12-02
-version: 2.0
+version: 2.1
 provenance: n5os-ode foundation port 2026-12
 ---
 # Workspace Map
@@ -63,6 +63,8 @@ Load specialized protocols only when needed.
 ## Workspace Roots
 
 See `POLICY.md` for the allowed top-level folders and files for personal and company installs.
+
+Company installations place business records in the Company namespace and private pack files beneath Company/Packs. The installer adds the company contract there and omits Personal. Core operating documents keep their declared locations.
 
 ## Common Commands
 

@@ -1,5 +1,6 @@
 """Check canonical registered identity locations without writing a rendered tree."""
 import json
+import hashlib
 from pathlib import Path
 import sys
 
@@ -14,21 +15,33 @@ def check(root: Path) -> None:
         profiles.render(version, files, objects, tree, example)
         registry = io.decode(tree.read("installer/templates.json"))
     declared = {key[5:] for key in registry["entries"] if key.startswith("file/")}
-    technical = {"scripts/ode_profiles.py", "ci/check_templates.py", "ci/verify_install.py", "installer/templates.json",
-                 "tests/test_foundation.py", "tests/test_profiles.py"}
+    technical = json.loads((root / "ci/template_technical_locations.json").read_text())
+    io.require(type(technical) is dict and set(technical) == {"schema", "locations"}
+               and type(technical["schema"]) is int and technical["schema"] == 1
+               and type(technical["locations"]) is list, "invalid technical template declarations")
+    expected = {}
+    for item in technical["locations"]:
+        io.require(type(item) is dict and set(item) == {"file", "line", "context_sha256"},
+                   "invalid technical template location")
+        key = (io.relative(item["file"]), item["line"])
+        io.require(type(key[1]) is int and key[1] > 0 and key not in expected
+                   and type(item["context_sha256"]) is str and io.HASH.fullmatch(item["context_sha256"]),
+                   "invalid or duplicate technical template location")
+        expected[key] = item["context_sha256"]
+    observed = {}
     for path in root.rglob("*"):
         if not path.is_file() or ".git" in path.parts or path.suffix not in {".md", ".py", ".json", ".yaml", ".yml", ".sh"}:
             continue
         relative = str(path.relative_to(root))
-        text = path.read_text(errors="replace")
-        if "{{ode" in text and relative not in declared | technical:
-            raise ValueError("profile syntax outside a registered or reviewed technical location: " + relative)
-        if relative in technical:
-            allowed = set(profiles.SLOTS)
-            if relative in {"tests/test_profiles.py", "ci/check_templates.py"}:
-                allowed.add("{{ode.secret}}")
-            if set(profiles.TOKEN.findall(text)) - allowed:
-                raise ValueError("unknown technical profile slot: " + relative)
+        if relative in declared:
+            continue
+        lines = path.read_text(errors="replace").splitlines(keepends=True)
+        for index, line in enumerate(lines):
+            if "{{ode" in line:
+                key = (relative, index + 1)
+                context = "".join(lines[max(0, index - 2):index + 3]).encode()
+                observed[key] = hashlib.sha256(context).hexdigest()
+    io.require(observed == expected, "technical template locations changed or undeclared syntax appeared")
 
 
 if __name__ == "__main__":

@@ -145,6 +145,60 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(json.loads((self.target / "N5/config/preferences.json").read_bytes())["response_style"], "detailed")
         self.assertNotIn("Nia Moss", json.dumps(result))
         self.assertNotIn("Hazel Lantern", json.dumps(result))
+        policy = (self.target / "POLICY.md").read_text()
+        self.assertIn("| `Company/` |", policy)
+        self.assertIn("company business records under `Company/`", policy)
+
+    def test_stored_pack_drift_is_not_adopted(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        self.install("--pack", str(pack))
+        path = self.target / ".ode/pack.json"
+        original = path.read_bytes()
+        value = json.loads(original)
+        value["overrides"][0]["value"] = "concise"
+        path.write_bytes(io.encoded(value))
+        before = self.snapshot()
+        result = self.cli("--update", success=False)
+        self.assertIn("stored pack snapshot drift", result["failed"][0]["error"])
+        self.assertEqual(self.snapshot(), before)
+        path.write_bytes(original)
+        spec_path = pack / "pack.json"
+        spec = json.loads(spec_path.read_bytes())
+        spec["overrides"][0]["value"] = "concise"
+        spec["release"] = "two"
+        spec_path.write_bytes(io.encoded(spec))
+        self.cli("--update", "--pack", str(pack))
+        self.assertEqual(json.loads((self.target / "N5/config/preferences.json").read_bytes())["response_style"], "concise")
+
+    def test_remote_conflict_preflight_does_not_create_target(self):
+        operations = []
+        def request(adapter, operation, key, **fields):
+            operations.append(operation)
+            if operation != "get":
+                raise AssertionError("preflight attempted mutation")
+            return {"condition": "always", "instruction": "foreign rule"} if key == "rule/safety" else None
+        receipt = self.receipt()
+        with patch.object(io.Adapter, "request", request):
+            layers.sync(self.args(adapter="command", adapter_command="/synthetic/adapter", maintenance=True), receipt)
+        self.assertIn("rule/safety", receipt["conflicted"])
+        self.assertFalse(self.target.exists())
+        self.assertTrue(operations)
+
+    def test_template_checker_rejects_extra_technical_syntax(self):
+        source = self.copied_source()
+        snippets = [b"# {{ode.owner.name}}\n", b"# {{ode.unknown}}\n", b"# {{ode.malformed\n"]
+        for name in ["scripts/ode_profiles.py", "ci/verify_install.py", "ci/check_templates.py", "tests/test_foundation.py"]:
+            path = source / name
+            original = path.read_bytes()
+            for snippet in snippets:
+                with self.subTest(name=name, snippet=snippet):
+                    path.write_bytes(original + b"\n" + snippet)
+                    result = subprocess.run([sys.executable, str(ROOT / "ci/check_templates.py"), str(source)],
+                                            capture_output=True, text=True)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("technical template locations changed", result.stderr)
+            path.write_bytes(original)
 
     def test_conflict_preflight_preserves_all_files(self):
         self.install()
@@ -208,6 +262,78 @@ class ProfileTests(unittest.TestCase):
         self.cli("--update", "--profile", str(self.profile), "--change-profile", "--confirm-plan", result["plan_sha256"])
         self.assertIn("Tara Reed", (self.target / "CODEX.md").read_text())
 
+    def test_profile_source_inside_target_is_immutable_and_refused(self):
+        self.install()
+        profile = self.target / ".ode/profile.json"
+        profile.write_text(json.dumps(PERSONAL, indent=4))
+        before = self.snapshot()
+        for flags in [[], ["--dry-run"]]:
+            result = self.cli("--update", "--profile", str(profile), *flags, success=False)
+            self.assertIn("outside the installation target", result["failed"][0]["error"])
+            self.assertEqual(self.snapshot(), before)
+
+    def test_pack_withdrawal_resumes_after_pack_metadata_disappears(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        self.install("--pack", str(pack))
+        remove = layers.remove_metadata
+        write = io.Tree.write
+        first = True
+        for checkpoint in (".ode/profile.json", "pack.json", ".ode/generations/", ".ode/manifest.json"):
+            for explicit in (False, True):
+                with self.subTest(checkpoint=checkpoint, explicit=explicit):
+                    if not first:
+                        self.cli("--update", "--pack", str(pack))
+                    first = False
+                    preview = self.cli("--update", "--remove-pack", "--dry-run")
+                    def interrupted(tree, name):
+                        remove(tree, name)
+                        if checkpoint == name:
+                            raise OSError("synthetic withdrawal interruption")
+                    def interrupted_write(tree, name, data, mode=0o600, create_only=False):
+                        write(tree, name, data, mode, create_only)
+                        matches = name == checkpoint or (checkpoint == ".ode/generations/" and name.startswith(checkpoint))
+                        if name == ".ode/manifest.json":
+                            matches = matches and len(io.decode(data)["layers"]) == 1
+                        if matches:
+                            raise OSError("synthetic withdrawal interruption")
+                    with patch.object(layers, "remove_metadata", interrupted), patch.object(io.Tree, "write", interrupted_write):
+                        with self.assertRaisesRegex(OSError, "withdrawal"):
+                            layers.sync(self.args(update=True, profile=None, remove_pack=True,
+                                                  confirm_plan=preview["plan_sha256"]), self.receipt())
+                    if checkpoint != ".ode/profile.json":
+                        self.assertFalse((self.target / ".ode/pack.json").exists())
+                    self.assertTrue((self.target / ".ode/transaction.json").exists())
+                    before = self.snapshot()
+                    self.cli("--update", "--pack", str(pack), success=False)
+                    self.assertEqual(self.snapshot(), before)
+                    flags = ["--remove-pack", "--confirm-plan", preview["plan_sha256"]] if explicit else []
+                    result = self.cli("--update", *flags)
+                    self.assertEqual(result["plan_sha256"], preview["plan_sha256"])
+                    self.assertFalse((self.target / ".ode/transaction.json").exists())
+                    self.assertFalse((self.target / ".ode/pack.json").exists())
+                    self.assertEqual([item["id"] for item in self.state()["layers"]], ["core"])
+
+    def test_approved_profile_change_resumes_without_reapproving(self):
+        self.install()
+        value = copy.deepcopy(PERSONAL)
+        value["owner"]["name"] = "Tara Reed"
+        self.save_profile(value)
+        preview = self.cli("--update", "--profile", str(self.profile), "--change-profile", "--dry-run")
+        original = io.Tree.write
+        def interrupted(tree, name, data, mode=0o600, create_only=False):
+            original(tree, name, data, mode, create_only)
+            if name == "CODEX.md":
+                raise OSError("synthetic profile interruption")
+        with patch.object(io.Tree, "write", interrupted):
+            with self.assertRaisesRegex(OSError, "profile interruption"):
+                layers.sync(self.args(update=True, change_profile=True,
+                                      confirm_plan=preview["plan_sha256"]), self.receipt())
+        result = self.cli("--update")
+        self.assertEqual(result["plan_sha256"], preview["plan_sha256"])
+        self.assertEqual(json.loads((self.target / ".ode/profile.json").read_bytes()), value)
+        self.assertFalse((self.target / ".ode/transaction.json").exists())
+
     def test_fake_owner_and_extra_slot_fail_before_target(self):
         source = self.copied_source()
         self.modify_release(source, "CODEX.md", (source / "CODEX.md").read_bytes().replace(b"{{ode.owner.name}}", b"Unknown Name"))
@@ -230,6 +356,29 @@ class ProfileTests(unittest.TestCase):
         (self.target / "README.md").write_text("local edit after install")
         self.cli("--update", "--rollback", generation, "--dry-run", success=False)
         self.assertEqual((self.target / "README.md").read_text(), "local edit after install")
+
+    def test_pack_removal_rollback_checks_retained_additions(self):
+        self.save_profile(COMPANY)
+        pack = self.pack(True)
+        self.install("--pack", str(pack))
+        preview = self.cli("--update", "--remove-pack", "--dry-run")
+        self.cli("--update", "--remove-pack", "--confirm-plan", preview["plan_sha256"])
+        generation = self.state()["generation"]
+        preview = self.cli("--update", "--rollback", generation, "--dry-run")
+        guide = self.target / "Company/Packs/company-pack/guide.md"
+        original = guide.read_bytes()
+        guide.write_bytes(b"Locally revised private procedure.\n")
+        before = self.snapshot()
+        result = self.cli("--update", "--rollback", generation,
+                          "--confirm-plan", preview["plan_sha256"], success=False)
+        self.assertIn("file/Company/Packs/company-pack/guide.md", result["conflicted"])
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse((self.target / ".ode/pack.json").exists())
+        guide.write_bytes(original)
+        self.cli("--update", "--rollback", generation, "--confirm-plan", preview["plan_sha256"])
+        self.assertTrue((self.target / ".ode/pack.json").exists())
+        self.assertEqual(self.state()["owned"]["file/Company/Packs/company-pack/guide.md"],
+                         io.stamp(guide.read_bytes(), guide.stat().st_mode & 0o777))
 
     def args(self, **changes):
         value = dict(target=str(self.target), adapter="offline", adapter_command=None, zo_namespace=None,
@@ -255,6 +404,93 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("Mira Vale", (self.target / "CODEX.md").read_text())
         histories = [json.loads(path.read_bytes()) for path in (self.target / ".ode/generations").glob("*.json")]
         self.assertTrue(any(value["previous_state"]["schema"] == 2 for value in histories))
+
+    def test_legacy_migration_rollback_restores_preimages_and_resumes_finalization(self):
+        io.sync(self.args(profile=None), self.receipt())
+        original = (self.target / "CODEX.md").read_bytes()
+        preview = self.cli("--update", "--migrate", "--profile", str(self.profile), "--dry-run")
+        self.cli("--update", "--migrate", "--profile", str(self.profile), "--confirm-plan", preview["plan_sha256"])
+        generation = self.state()["generation"]
+        preview = self.cli("--update", "--rollback", generation, "--dry-run")
+        write = io.Tree.write
+        def interrupted(tree, name, data, mode=0o600, create_only=False):
+            write(tree, name, data, mode, create_only)
+            if name == ".ode/manifest.json" and io.decode(data)["schema"] == 2:
+                raise OSError("synthetic legacy finalization interruption")
+        with patch.object(io.Tree, "write", interrupted):
+            with self.assertRaisesRegex(OSError, "legacy finalization"):
+                layers.rollback(self.args(update=True, profile=None, rollback=generation,
+                                          confirm_plan=preview["plan_sha256"]), self.receipt())
+        self.cli("--update", "--rollback", generation)
+        self.assertEqual(self.state()["schema"], 2)
+        self.assertEqual((self.target / "CODEX.md").read_bytes(), original)
+        self.assertFalse((self.target / ".ode/profile.json").exists())
+        self.assertFalse((self.target / ".ode/rollback.json").exists())
+
+    def test_interrupted_local_rollback_resumes_verified_progress(self):
+        self.install()
+        source = self.copied_source()
+        self.modify_release(source)
+        for checkpoint in ("README.md", ".ode/manifest.json"):
+            with self.subTest(checkpoint=checkpoint):
+                self.cli("--update", source=source)
+                generation = self.state()["generation"]
+                preview = self.cli("--update", "--rollback", generation, "--dry-run")
+                original = io.Tree.write
+                def interrupted(tree, name, data, mode=0o600, create_only=False):
+                    original(tree, name, data, mode, create_only)
+                    if name == checkpoint:
+                        raise OSError("synthetic rollback interruption")
+                with patch.object(io.Tree, "write", interrupted):
+                    with self.assertRaisesRegex(OSError, "rollback interruption"):
+                        layers.rollback(self.args(update=True, profile=None, rollback=generation,
+                                                  confirm_plan=preview["plan_sha256"]), self.receipt())
+                before = self.snapshot()
+                self.cli("--update", success=False)
+                self.cli("--update", "--rollback", generation, "--dry-run")
+                self.assertEqual(self.snapshot(), before)
+                self.cli("--update", "--rollback", generation)
+                self.assertEqual((self.target / "README.md").read_bytes(), (ROOT / "README.md").read_bytes())
+                self.assertFalse((self.target / ".ode/rollback.json").exists())
+
+    def test_uncertain_remote_rollback_is_held_without_resend(self):
+        original = io.Adapter.request
+        def offline_command(adapter, operation, key, **fields):
+            return original(io.Adapter(adapter.root, None), operation, key, **fields)
+        args = self.args(adapter="command", adapter_command="/synthetic/adapter", maintenance=True)
+        with patch.object(io.Adapter, "request", offline_command):
+            layers.sync(args, self.receipt())
+        source = self.copied_source()
+        rules_path = source / "installer/rules.json"
+        rules = io.decode(rules_path.read_bytes())
+        rules["safety"]["instruction"] += " Confirm the concrete action."
+        rules_path.write_bytes(io.encoded(rules))
+        manifest_path = source / "installer/manifest.json"
+        manifest = io.decode(manifest_path.read_bytes())
+        manifest["rules_sha256"] = io.digest(io.encoded(rules))
+        manifest_path.write_bytes(io.encoded(manifest))
+        args.update = True; args.profile = None
+        with patch.object(io, "SOURCE", source), patch.object(io.Adapter, "request", offline_command):
+            layers.sync(args, self.receipt())
+        args.rollback = self.state()["generation"]
+        args.dry_run = True
+        preview = self.receipt()
+        with patch.object(io.Adapter, "request", offline_command):
+            layers.rollback(args, preview)
+        args.dry_run = False; args.confirm_plan = preview["plan_sha256"]
+        writes = []
+        def uncertain(adapter, operation, key, **fields):
+            if operation == "put":
+                writes.append(key)
+                raise OSError("uncertain remote rollback")
+            return offline_command(adapter, operation, key, **fields)
+        with patch.object(io.Adapter, "request", uncertain):
+            with self.assertRaisesRegex(OSError, "uncertain remote"):
+                layers.rollback(args, self.receipt())
+            retried = self.receipt()
+            layers.rollback(args, retried)
+        self.assertEqual(writes, ["rule/safety"])
+        self.assertTrue(any("unconfirmed remote rollback" in item["error"] for item in retried["failed"]))
 
     def test_pending_legacy_operations_and_retired_rules_hold_migration(self):
         io.sync(self.args(profile=None), self.receipt())

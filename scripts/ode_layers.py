@@ -1,6 +1,7 @@
 """Profile-aware installation with preflight, private layers and recoverable generations."""
 import base64
 import copy
+from contextlib import ExitStack
 import fcntl
 import json
 import os
@@ -142,7 +143,8 @@ def remove_metadata(tree: io.Tree, name: str) -> None:
                 pass
 
 
-def load_state(tree: io.Tree, args, identity: dict | None, binding: str) -> tuple[dict, bytes | None]:
+def load_state(tree: io.Tree, args, identity: dict | None, binding: str,
+               rollback_recovery: bool = False) -> tuple[dict, bytes | None]:
     raw = tree.read(".ode/manifest.json")
     if raw is None:
         with io.directory(tree.fd, [".ode"]) as fd:
@@ -161,9 +163,10 @@ def load_state(tree: io.Tree, args, identity: dict | None, binding: str) -> tupl
             key_valid(key)
             io.validate_stamp(value)
     if state["schema"] == 2:
-        io.require(args.migrate and args.profile and not state["pending"],
-                   "legacy install requires --migrate --profile and resolved pending operations")
-        state.update(schema=3, generation=None, profile_sha256=None, layers=[], contributors={})
+        if not rollback_recovery:
+            io.require(args.migrate and args.profile and not state["pending"],
+                       "legacy install requires --migrate --profile and resolved pending operations")
+            state.update(schema=3, generation=None, profile_sha256=None, layers=[], contributors={})
     else:
         io.require(not args.migrate, "installation already migrated")
         with io.directory(tree.fd, [".ode"]) as fd:
@@ -192,6 +195,10 @@ def sync(args, receipt: dict) -> None:
     target = Path(args.target).absolute()
     io.require(".." not in target.parts and target != io.SOURCE and target not in io.SOURCE.parents
                and io.SOURCE not in target.parents, "target overlaps source or uses parent components")
+    if args.profile:
+        profile_path = Path(args.profile).absolute()
+        io.require(profile_path != target and target not in profile_path.parents,
+                   "supplied profile must be outside the installation target")
     with io.open_tree(io.SOURCE) as source:
         version, files, objects = io.package(source)
         registry = io.decode(source.read("installer/templates.json"))
@@ -209,6 +216,14 @@ def sync(args, receipt: dict) -> None:
             saved_profile = initial.read(".ode/profile.json")
             txn_raw = initial.read(".ode/transaction.json")
             transaction = io.decode(txn_raw) if txn_raw else None
+            remove_pack = args.remove_pack
+            if transaction:
+                saved_removal = transaction.get("remove_pack", transaction["pack"] is None
+                                                and transaction["previous_pack"] is not None)
+                io.require(type(saved_removal) is bool and (not args.remove_pack or saved_removal)
+                           and (not saved_removal or not args.pack),
+                           "unfinished plan differs; reconcile before changing plan")
+                remove_pack = saved_removal
             stored = profiles.parse(saved_profile) if saved_profile else None
             if stored is not None and state["profile_sha256"]:
                 io.require(io.digest(io.encoded(stored)) == state["profile_sha256"]
@@ -219,16 +234,23 @@ def sync(args, receipt: dict) -> None:
             changed_profile = stored is not None and supplied != stored
             io.require(stored is None or stored["kind"] == supplied["kind"],
                        "profile kind change requires a fresh target and explicit data migration")
-            io.require(not changed_profile or args.change_profile, "profile change requires --change-profile")
+            io.require(not changed_profile or args.change_profile or transaction is not None,
+                       "profile change requires --change-profile")
             io.require(not args.change_profile or args.profile, "profile change requires explicit profile")
             if supplied["kind"] == "company":
                 with io.directory(initial.fd, ["Personal"]) as personal:
                     io.require(personal is None, "company target contains Personal; reconcile privately before migration")
             pack_raw = initial.read(".ode/pack.json")
             old_pack = io.decode(pack_raw) if pack_raw else None
-            if transaction and not args.pack and not args.remove_pack:
-                old_pack = transaction["pack"]
-            if args.remove_pack:
+            if transaction is None:
+                pack_layers = [item for item in state["layers"] if item["id"] != "core"]
+                io.require(len(pack_layers) == (1 if old_pack else 0)
+                           and (old_pack is None or (pack_layers[0]["id"] == old_pack["id"]
+                                and pack_layers[0]["manifest_sha256"] == io.digest(io.encoded(old_pack)))),
+                           "stored pack snapshot drift; restore its verified snapshot before updating")
+            if transaction and not args.pack:
+                old_pack = transaction["previous_pack"] if remove_pack else transaction["pack"]
+            if remove_pack:
                 io.require(old_pack is not None, "no private pack installed")
                 pack = None
             else:
@@ -243,18 +265,19 @@ def sync(args, receipt: dict) -> None:
             effective, contributors = apply_pack(core, pack, registry, source_hashes)
     desired_stamps = {key: io.stamp(*value) for key, value in effective.items()}
     plan_data = {"version": version, "source_manifest": io.digest(spec_bytes), "profile": supplied,
-                 "pack": pack, "desired": desired_stamps, "remove_pack": args.remove_pack}
+                 "pack": pack, "desired": desired_stamps, "remove_pack": remove_pack}
     plan_hash = io.digest(io.encoded(plan_data))
     receipt.update(version=version, adapter=args.adapter, dry_run=args.dry_run, verified={}, planned=[],
                    retired=[], plan_sha256=plan_hash)
-    special = args.remove_pack or changed_profile or args.migrate
-    io.require(args.dry_run or not special or args.confirm_plan == plan_hash,
+    special = remove_pack or changed_profile or args.migrate
+    if transaction:
+        io.require(transaction["plan_sha256"] == plan_hash, "unfinished plan differs; reconcile before changing plan")
+    io.require(args.dry_run or transaction is not None or not special or args.confirm_plan == plan_hash,
                "migration, profile change or pack removal requires matching preview --confirm-plan")
     io.require(args.adapter == "offline" or args.dry_run or args.maintenance,
                "remote writes require --maintenance exclusive access acknowledgement")
-    if transaction:
-        io.require(transaction["plan_sha256"] == plan_hash, "unfinished plan differs; reconcile before changing plan")
-    with io.open_tree(target, create=not args.dry_run and not args.update) as tree:
+    with ExitStack() as stack:
+        tree = stack.enter_context(io.open_tree(target))
         if tree.fd is not None:
             fcntl.flock(tree.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         binding, adapter = binding_and_adapter(args, tree)
@@ -300,6 +323,18 @@ def sync(args, receipt: dict) -> None:
                 receipt["failed"].append({"key": key, "error": "retired host rule requires explicit reconciliation; deletion unsupported"})
         if receipt["failed"] or receipt["conflicted"] or args.dry_run:
             return
+        if tree.fd is None:
+            io.require(not args.update, "update target disappeared")
+            tree = stack.enter_context(io.open_tree(target, create=True))
+            fcntl.flock(tree.fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            info = os.fstat(tree.fd)
+            identity = {"path": str(target), "device": info.st_dev, "inode": info.st_ino}
+            binding, adapter = binding_and_adapter(args, tree)
+            state, appeared = load_state(tree, args, identity, binding)
+            io.require(appeared is None, "installation appeared after preflight")
+            for key in effective:
+                io.require(observe(tree, adapter, key) == unpacked(before[key]),
+                           "target changed after preflight")
         profile_bytes = io.encoded(supplied)
         layers = [{"id": "core", "release": version, "manifest_sha256": io.digest(spec_bytes)}]
         if pack is not None:
@@ -311,7 +346,8 @@ def sync(args, receipt: dict) -> None:
             tree.write(".ode/manifest.json", io.encoded(state), create_only=True)
         if transaction is None:
             transaction = {"plan_sha256": plan_hash, "id": secrets.token_hex(12), "profile": supplied,
-                           "pack": pack, "preimages": before, "previous_state": io.decode(raw) if raw else None,
+                           "pack": pack, "remove_pack": remove_pack, "preimages": before,
+                           "previous_state": io.decode(raw) if raw else None,
                            "previous_profile": stored, "previous_pack": io.decode(pack_raw) if pack_raw else None}
             tree.write(".ode/transaction.json", io.encoded(transaction), create_only=True)
         state["owned"] = proposed_owned
@@ -347,6 +383,7 @@ def sync(args, receipt: dict) -> None:
 
 
 def rollback(args, receipt: dict) -> None:
+    """Restore verified preimages, resuming only journaled and observed local progress."""
     io.require(re.fullmatch(r"[a-f0-9]{24}", args.rollback or ""), "invalid generation identifier")
     io.require(args.update and not any((args.profile, args.pack, args.remove_pack, args.change_profile, args.migrate)),
                "rollback requires --update and cannot change a profile or pack")
@@ -359,37 +396,80 @@ def rollback(args, receipt: dict) -> None:
         info = os.fstat(tree.fd)
         identity = {"path": str(target), "device": info.st_dev, "inode": info.st_ino}
         binding, adapter = binding_and_adapter(args, tree)
-        state, _ = load_state(tree, args, identity, binding)
+        journal_name = ".ode/rollback.json"
+        journal_raw = tree.read(journal_name)
+        journal = io.decode(journal_raw) if journal_raw else None
+        state, _ = load_state(tree, args, identity, binding, rollback_recovery=journal is not None)
         io.require(not state["pending"] and tree.read(".ode/transaction.json") is None,
                    "resolve pending installation before rollback")
         saved = tree.read(".ode/generations/" + args.rollback + ".json")
         io.require(saved is not None, "generation unavailable")
         generation = io.decode(saved)
-        io.require(generation["result"] == state and state["generation"] == args.rollback,
-                   "only the current completed generation may be reversed")
-        previous = generation["previous_state"]
-        io.require(previous is not None and previous.get("schema") == 3
-                   and previous["target"] == identity and previous["binding"] == binding,
-                   "initial installation or legacy migration needs manual reconciliation")
+        result = generation["result"]
+        previous = copy.deepcopy(generation["previous_state"])
+        io.require(previous is not None and previous.get("schema") in {2, 3}
+                   and previous["target"] == identity and previous["binding"] == binding
+                   and previous["adapter"] == args.adapter and not previous["pending"],
+                   "initial installation without preimages needs manual reconciliation")
         plan_hash = io.digest(io.encoded({"rollback": args.rollback, "snapshot": io.digest(saved)}))
-        receipt.update(version=previous["version"], adapter=args.adapter, dry_run=args.dry_run,
-                       verified={}, planned=[], retired=[], retained=[], plan_sha256=plan_hash)
-        io.require(args.dry_run or args.confirm_plan == plan_hash, "rollback requires matching preview --confirm-plan")
-        io.require(args.adapter == "offline" or args.dry_run or args.maintenance,
-                   "remote rollback requires exclusive maintenance acknowledgement")
-        changes = {}
+        if journal is not None:
+            profiles.exact(journal, {"generation", "plan_sha256", "verified", "pending"}, "rollback journal")
+            io.require(journal["generation"] == args.rollback and journal["plan_sha256"] == plan_hash
+                       and type(journal["verified"]) is list
+                       and all(type(key) is str for key in journal["verified"])
+                       and len(set(journal["verified"])) == len(journal["verified"])
+                       and (journal["pending"] is None or type(journal["pending"]) is str),
+                       "rollback journal does not match the approved generation")
+        retained = []
         for key, prior in generation["preimages"].items():
             key_valid(key)
+            if prior is None:
+                io.require(key in result["owned"], "missing retained ownership")
+                previous["owned"][key] = result["owned"][key]
+                retained.append(key)
+        completed = state == previous
+        io.require((state == result and state.get("generation") == args.rollback)
+                   or (journal is not None and completed),
+                   "only the current completed or journaled generation may be reversed")
+        receipt.update(version=previous["version"], adapter=args.adapter, dry_run=args.dry_run,
+                       verified={}, planned=[], retired=[], retained=retained, plan_sha256=plan_hash)
+        io.require(args.dry_run or journal is not None or args.confirm_plan == plan_hash,
+                   "rollback requires matching preview --confirm-plan")
+        io.require(args.adapter == "offline" or args.dry_run or args.maintenance,
+                   "remote rollback requires exclusive maintenance acknowledgement")
+        keys = previous["owned"].keys() | generation["preimages"].keys()
+        if journal is not None:
+            io.require(set(journal["verified"]) <= keys
+                       and (journal["pending"] is None or journal["pending"] in keys),
+                       "rollback journal contains an unknown entry")
+        changes = {}
+        for key in sorted(keys):
+            key_valid(key)
             observed = observe(tree, adapter, key)
-            if current_stamp(observed) != state["owned"].get(key):
+            current = current_stamp(observed)
+            original_stamp = result["owned"].get(key)
+            desired = unpacked(generation["preimages"][key]) if key in generation["preimages"] else (None, None)
+            desired_stamp = previous["owned"].get(key)
+            io.validate_stamp(desired_stamp)
+            if desired[0] is not None:
+                io.require(io.stamp(*desired) == desired_stamp, "preimage disagrees with previous ownership")
+            if journal is None:
+                valid = current == original_stamp
+            elif key in journal["verified"] or completed:
+                valid = current == desired_stamp
+            elif journal["pending"] == key:
+                if args.adapter != "offline" and not key.startswith("file/") and current != desired_stamp:
+                    receipt["failed"].append({"key": key, "error": "unconfirmed remote rollback; reconcile before retry"})
+                    continue
+                valid = current == original_stamp or current == desired_stamp
+            else:
+                valid = current == original_stamp
+            if not valid:
                 receipt["conflicted"].append(key)
                 continue
-            desired = unpacked(prior)
-            if desired[0] is None:
-                receipt["retained"].append(key)
-                continue
-            if observed == desired:
-                receipt["verified"][key] = current_stamp(desired)
+            if desired[0] is None or observed == desired:
+                io.require(current == desired_stamp, "retained ownership disagrees with readback")
+                receipt["verified"][key] = current
                 continue
             if args.adapter == "zo" and not key.startswith("file/"):
                 adapter.request("check", key, expected=io.decode(observed[0]), value=io.decode(desired[0]))
@@ -397,10 +477,9 @@ def rollback(args, receipt: dict) -> None:
             receipt["planned"].append(key)
         if args.dry_run or receipt["conflicted"] or receipt["failed"]:
             return
-        journal_name = ".ode/rollback.json"
-        io.require(tree.read(journal_name) is None, "unfinished rollback requires manual reconciliation")
-        journal = {"generation": args.rollback, "plan_sha256": plan_hash, "verified": [], "pending": None}
-        tree.write(journal_name, io.encoded(journal), create_only=True)
+        if journal is None:
+            journal = {"generation": args.rollback, "plan_sha256": plan_hash, "verified": [], "pending": None}
+            tree.write(journal_name, io.encoded(journal), create_only=True)
         for key, (current, desired) in changes.items():
             io.require(observe(tree, adapter, key) == current, "entry changed during rollback")
             journal["pending"] = key
@@ -415,9 +494,13 @@ def rollback(args, receipt: dict) -> None:
             tree.write(journal_name, io.encoded(journal))
             receipt["verified"][key] = current_stamp(desired)
             receipt["installed"].append(key)
-        for key in receipt["retained"]:
-            previous["owned"][key] = state["owned"][key]
-        tree.write(".ode/profile.json", io.encoded(generation["previous_profile"]))
+        for key, expected in previous["owned"].items():
+            io.require(current_stamp(observe(tree, adapter, key)) == expected,
+                       "restored ownership readback mismatch")
+        if generation["previous_profile"] is None:
+            remove_metadata(tree, "profile.json")
+        else:
+            tree.write(".ode/profile.json", io.encoded(generation["previous_profile"]))
         if generation["previous_pack"] is None:
             remove_metadata(tree, "pack.json")
         else:

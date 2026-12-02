@@ -1073,7 +1073,7 @@
     },
     "POLICY.md": {
       "mode": 420,
-      "sha256": "95e3dce630a16b1000ede5636a230cb1f87bb5a4fbb5728d9f32da614c2d79bc",
+      "sha256": "8f86a2cd12549d8546e06372f531f55a3e2df41adcfee81f6dfdeea044474d26",
       "source": "POLICY.md"
     },
     "Personal/Inbox/README.md": {
@@ -1678,7 +1678,7 @@
     },
     "WORKSPACE_MAP.md": {
       "mode": 420,
-      "sha256": "ed49fc9c40a22ac50e64901d15acc73341f050ec54a8c07560dc2db4e18e1f53",
+      "sha256": "d5f0c53bbbc9895a7b6dc54dcfc0730521102594a2aca218493f8851c0299e50",
       "source": "WORKSPACE_MAP.md"
     },
     "docs/ARCHITECTURE.md": {
