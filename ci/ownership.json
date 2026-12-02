@@ -399,6 +399,10 @@
       "tests/test_forward_recovery.py",
       "tests/test_installer.py",
       "tests/test_profiles.py",
+      "tests/test_recovery_boundaries.py",
+      "tests/test_recovery_phase_matrix.py",
+      "tests/test_recovery_state.py",
+      "tests/test_rollback_recovery.py",
       "tests/voice_library/test_schema.py"
     ]
   },

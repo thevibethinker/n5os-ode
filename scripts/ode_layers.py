@@ -159,23 +159,143 @@ def remove_metadata(tree: io.Tree, name: str) -> None:
 STATE_KEYS = {"schema", "target", "binding", "adapter", "version", "owned", "pending"}
 PROFILE_STATE_KEYS = STATE_KEYS | {"generation", "profile_sha256", "layers", "contributors"}
 FORWARD_PHASES = ["profile", "pack", "generation", "manifest"]
+PAYLOAD_JOURNAL = ".ode/payload.json"
 
 
 def generation_record(transaction: dict) -> dict:
-    return {key: value for key, value in transaction.items() if key != "metadata"}
+    return {key: value for key, value in transaction.items() if key not in {"metadata", "payload_journal"}}
 
 
-def validate_forward(tree: io.Tree, transaction: dict, state: dict, raw: bytes | None) -> dict:
+class PayloadWrites:
+    """Construct only the requested manifest boundary, not every historical snapshot."""
+    def __init__(self, transaction):
+        self.initial = transaction["initial_state"]
+        self.result = transaction["result"]
+        self.order = transaction["order"]
+
+    def __len__(self):
+        return 1 + 3 * len(self.order)
+
+    def state_at(self, expected, count):
+        expected = dict(expected)
+        if count == 0:
+            return expected
+        state = copy.deepcopy(self.initial)
+        for index, key in enumerate(self.order):
+            pending_step, payload_step, settled_step = 1 + 3 * index, 2 + 3 * index, 3 + 3 * index
+            stamp = self.result["owned"][key]
+            if count > payload_step:
+                expected[key] = stamp
+            if count > settled_step:
+                state["owned"][key] = stamp
+            elif count > pending_step:
+                state["pending"] = {key: stamp}
+        expected["metadata/manifest"] = io.encoded(state)
+        return expected
+
+    def __getitem__(self, index):
+        if index < 0:
+            index += len(self)
+        if not 0 <= index < len(self):
+            raise IndexError(index)
+        if index > 0 and (index - 1) % 3 == 1:
+            key = self.order[(index - 1) // 3]
+            return key, self.result["owned"][key]
+        return "metadata/manifest", self.state_at({}, index + 1)["metadata/manifest"]
+
+
+def forward_payload_model(transaction: dict) -> tuple[dict, PayloadWrites]:
+    """Each entry is one write, with progress stored independently of its target."""
+    previous = transaction["previous_state"]
+    initial = transaction["initial_state"]
+    expected = dict(initial["owned"])
+    for key, prior in transaction["preimages"].items():
+        key_valid(key)
+        before = current_stamp(unpacked(prior))
+        io.require(before == initial["owned"].get(key), "preimage disagrees with initial ownership")
+        expected[key] = before
+    expected["metadata/manifest"] = None if previous is None else io.encoded(previous)
+    for key in transaction["order"]:
+        io.require(key in transaction["preimages"], "missing approved payload preimage")
+    return expected, PayloadWrites(transaction)
+
+
+def phase_state(expected: dict, steps: list, progress: dict) -> dict:
+    """Settled writes have one allowed value; only the pending write has two."""
+    profiles.exact(progress, {"verified", "pending"}, "write progress")
+    count, pending = progress["verified"], progress["pending"]
+    io.require(type(count) is int and 0 <= count <= len(steps) and type(pending) is bool
+               and (not pending or count < len(steps)), "invalid write progress")
+    if isinstance(steps, PayloadWrites):
+        expected = steps.state_at(expected, count)
+    else:
+        expected = dict(expected)
+        for key, after in steps[:count]:
+            expected[key] = after
+    allowed = {key: (value,) for key, value in expected.items()}
+    if pending:
+        key, after = steps[count]
+        allowed[key] = (expected[key], after)
+    return allowed
+
+
+def ordered_progress(verified: list, pending, order: list, label: str) -> None:
+    io.require(type(verified) is list and verified == order[:len(verified)]
+               and (pending is None or (len(verified) < len(order) and pending == order[len(verified)])),
+               "invalid " + label + " progress")
+
+
+def rollback_progress(journal: dict, order: list) -> None:
+    ordered_progress(journal["verified"], journal["pending"], order, "rollback payload")
+    metadata = journal["metadata"]
+    ordered_progress(metadata["verified"], metadata["pending"], ["profile", "pack", "manifest"], "rollback metadata")
+    if metadata["verified"] or metadata["pending"]:
+        io.require(journal["verified"] == order and journal["pending"] is None,
+                   "rollback metadata advanced before payload completion")
+
+
+def payload_progress(tree: io.Tree, transaction: dict, steps: list) -> dict:
+    raw, mode = tree.read_file(PAYLOAD_JOURNAL)
+    phase = transaction["payload_journal"]
+    io.require(phase in {"creating", "active", "removing"}, "invalid payload journal phase")
+    if phase == "creating":
+        io.require(transaction["metadata"] == {"verified": [], "pending": None},
+                   "metadata advanced before payload journal creation")
+    if phase == "removing":
+        io.require(transaction["metadata"] == {"verified": FORWARD_PHASES, "pending": None},
+                   "payload journal cleanup before final verification")
+    if raw is None:
+        if phase == "removing":
+            return {"verified": len(steps), "pending": False}
+        io.require(phase == "creating", "missing payload progress journal")
+        return {"verified": 0, "pending": False}
+    io.require(mode == 0o600, "payload journal permissions must be private")
+    journal = io.decode(raw)
+    profiles.exact(journal, {"id", "plan_sha256", "verified", "pending"}, "payload journal")
+    io.require(journal["id"] == transaction["id"] and journal["plan_sha256"] == transaction["plan_sha256"],
+               "payload journal binding mismatch")
+    progress = {key: journal[key] for key in ("verified", "pending")}
+    if phase == "creating":
+        io.require(progress == {"verified": 0, "pending": False}, "payload advanced before journal creation")
+    if phase == "removing":
+        io.require(progress == {"verified": len(steps), "pending": False}, "unfinished payload cleanup")
+    return progress
+
+
+def validate_forward(tree: io.Tree, transaction: dict, state: dict, raw: bytes | None,
+                     adapter=None, model=None) -> dict:
     """Accept only recorded payload progress and journaled private metadata transitions."""
     with io.directory(tree.fd, [".ode"]) as metadata_fd:
         io.require(metadata_fd is not None and stat.S_IMODE(os.fstat(metadata_fd).st_mode) == 0o700,
                    "forward metadata directory permissions must be private")
     io.require(tree.read_file(".ode/transaction.json")[1] == 0o600,
                "forward transaction permissions must be private")
+    io.require(raw is None or tree.read_file(".ode/manifest.json")[1] == 0o600,
+               "forward manifest permissions must be private")
     profiles.exact(transaction, {"schema", "plan_sha256", "id", "profile", "pack", "remove_pack",
                                  "preimages", "previous_state", "previous_profile", "previous_pack",
-                                 "initial_state", "result", "order", "metadata"}, "forward transaction")
-    io.require(type(transaction["schema"]) is int and transaction["schema"] == 1
+                                 "initial_state", "result", "order", "metadata", "payload_journal"}, "forward transaction")
+    io.require(type(transaction["schema"]) is int and transaction["schema"] == 2
                and re.fullmatch(r"[a-f0-9]{24}", transaction["id"]), "unsupported forward transaction")
     initial, result, metadata = transaction["initial_state"], transaction["result"], transaction["metadata"]
     profiles.exact(initial, PROFILE_STATE_KEYS, "initial ownership state")
@@ -189,35 +309,34 @@ def validate_forward(tree: io.Tree, transaction: dict, state: dict, raw: bytes |
                and len(set(order)) == len(order) and set(order) <= result["owned"].keys(),
                "invalid forward payload order")
     profiles.exact(metadata, {"verified", "pending"}, "forward metadata progress")
-    io.require(type(metadata["verified"]) is list
-               and metadata["verified"] == FORWARD_PHASES[:len(metadata["verified"])]
-               and (metadata["pending"] is None or metadata["pending"] ==
-                    (FORWARD_PHASES[len(metadata["verified"])] if len(metadata["verified"]) < len(FORWARD_PHASES) else None)),
-               "invalid forward metadata phase")
-    expected = copy.deepcopy(initial)
-    index = 0
-    for key in order:
-        if state["owned"].get(key) != result["owned"][key]:
-            break
-        expected["owned"][key] = result["owned"][key]
-        index += 1
-    allowed_pending = {} if index == len(order) else {order[index]: result["owned"][order[index]]}
-    io.require(state["pending"] in ({}, allowed_pending), "unrecognized forward pending operation")
-    expected["pending"] = state["pending"]
+    ordered_progress(metadata["verified"], metadata["pending"], FORWARD_PHASES, "forward metadata")
     previous = transaction["previous_state"]
-    legacy_start = previous is not None and previous["schema"] == 2 and raw == io.encoded(previous)
-    if raw is None:
-        io.require(previous is None and state == initial, "missing forward manifest")
-    elif legacy_start:
-        io.require(state == initial, "unrecognized legacy migration state")
-    elif state == result:
-        io.require(raw == io.encoded(result) and
-                   (metadata["pending"] == "manifest" or "manifest" in metadata["verified"]),
-                   "result manifest appeared before its authorized phase")
+    if previous is not None:
+        profiles.exact(previous, STATE_KEYS if previous.get("schema") == 2 else PROFILE_STATE_KEYS,
+                       "previous ownership state")
+        baseline = copy.deepcopy(previous)
+        if baseline["schema"] == 2:
+            baseline.update(schema=3, generation=None, profile_sha256=None, layers=[], contributors={})
+        io.require(initial == baseline, "initial state disagrees with approved previous state")
     else:
-        io.require(state == expected and raw == io.encoded(state), "forward manifest snapshot drift")
+        io.require(not initial["owned"] and initial["version"] is None and initial["generation"] is None
+                   and initial["profile_sha256"] is None and not initial["layers"] and not initial["contributors"],
+                   "invalid fresh installation baseline")
+    expected, steps = forward_payload_model(transaction) if model is None else model
+    progress = payload_progress(tree, transaction, steps)
+    allowed = phase_state(expected, steps, progress)
     if metadata["verified"] or metadata["pending"]:
-        io.require(index == len(order) and not state["pending"], "metadata advanced before payload completion")
+        io.require(progress == {"verified": len(steps), "pending": False},
+                   "metadata advanced before payload completion")
+    before_manifest = steps[-1][1]
+    allowed["metadata/manifest"] = ((io.encoded(result),) if "manifest" in metadata["verified"] else
+                                    (before_manifest, io.encoded(result)) if metadata["pending"] == "manifest" else
+                                    allowed["metadata/manifest"])
+    io.require(raw in allowed["metadata/manifest"], "forward manifest snapshot drift")
+    if adapter is not None:
+        for key, values in allowed.items():
+            if key != "metadata/manifest":
+                io.require(current_stamp(observe(tree, adapter, key)) in values, "forward payload drift: " + key)
     snapshots = {
         "profile": (None if transaction["previous_profile"] is None else io.encoded(transaction["previous_profile"]),
                     io.encoded(transaction["profile"])),
@@ -245,6 +364,7 @@ def load_state(tree: io.Tree, args, identity: dict | None, binding: str,
     raw = tree.read(".ode/manifest.json")
     transaction_raw = tree.read(".ode/transaction.json")
     transaction = io.decode(transaction_raw) if transaction_raw else None
+    io.require(transaction is not None or tree.read(PAYLOAD_JOURNAL) is None, "orphaned payload journal")
     if raw is None:
         if transaction is not None:
             state = copy.deepcopy(transaction["initial_state"])
@@ -278,10 +398,11 @@ def load_state(tree: io.Tree, args, identity: dict | None, binding: str,
     else:
         io.require(not args.migrate or (transaction is not None and transaction["previous_state"] is not None
                    and transaction["previous_state"]["schema"] == 2), "installation already migrated")
+    if io.decode(raw)["schema"] == 3 or rollback_recovery or transaction is not None:
         with io.directory(tree.fd, [".ode"]) as fd:
             io.require(fd is not None and stat.S_IMODE(os.fstat(fd).st_mode) == 0o700,
                        "metadata directory permissions must be private")
-        for name in ("manifest.json", "profile.json", "pack.json", "transaction.json", "rollback.json"):
+        for name in ("manifest.json", "profile.json", "pack.json", "transaction.json", "payload.json", "rollback.json"):
             data, mode = tree.read_file(".ode/" + name)
             io.require(data is None or mode == 0o600, "metadata file permissions must be private")
     return state, raw
@@ -297,6 +418,95 @@ def binding_and_adapter(args, tree: io.Tree) -> tuple[str, object]:
         return adapter.binding, adapter
     io.require(not args.zo_namespace, "Zo namespace requires Zo adapter")
     return args.adapter_command or args.adapter, io.Adapter(tree, args.adapter_command)
+
+
+def finish_forward(tree: io.Tree, adapter, transaction: dict, effective: dict, args, receipt: dict) -> None:
+    """Resume exactly the journaled write, then advance one durable boundary at a time."""
+    raw = tree.read(".ode/manifest.json")
+    state = io.decode(raw) if raw is not None else transaction["initial_state"]
+    expected, steps = forward_payload_model(transaction)
+    model = (expected, steps)
+    validate_forward(tree, transaction, state, raw, adapter, model)
+    progress = payload_progress(tree, transaction, steps)
+    receipt.update(verified={}, planned=[], skipped=[])
+    for key, value in effective.items():
+        if current_stamp(observe(tree, adapter, key)) == io.stamp(*value):
+            receipt["verified"][key] = io.stamp(*value)
+            receipt["skipped"].append(key)
+        else:
+            receipt["planned"].append(key)
+    receipt["retired"] = sorted(transaction["result"]["owned"].keys() - effective.keys())
+    if progress["pending"]:
+        key, after = steps[progress["verified"]]
+        if not key.startswith(("file/", "metadata/")) and args.adapter != "offline":
+            if current_stamp(observe(tree, adapter, key)) != after:
+                receipt["failed"].append({"key": key, "error": "unconfirmed remote operation; reconcile before retry"})
+    if args.dry_run or receipt["failed"] or receipt["conflicted"]:
+        return
+
+    def save_progress():
+        tree.write(PAYLOAD_JOURNAL, io.encoded({"id": transaction["id"], "plan_sha256": transaction["plan_sha256"],
+                                              **progress}))
+
+    if transaction["payload_journal"] == "creating":
+        save_progress()
+        transaction["payload_journal"] = "active"
+        tree.write(".ode/transaction.json", io.encoded(transaction))
+    expected = steps.state_at(expected, progress["verified"])
+    while progress["verified"] < len(steps):
+        key, after = steps[progress["verified"]]
+        before = expected[key]
+        metadata_write = key == "metadata/manifest"
+        observed = tree.read(".ode/manifest.json") if metadata_write else current_stamp(observe(tree, adapter, key))
+        io.require(observed in ((before, after) if progress["pending"] else (before,)),
+                   "entry changed before forward mutation: " + key)
+        progress["pending"] = True
+        save_progress()
+        if observed != after:
+            if metadata_write:
+                tree.write(".ode/manifest.json", after, create_only=before is None)
+            else:
+                data, mode = effective[key]
+                if key.startswith("file/"):
+                    tree.write(key[5:], data, mode, create_only=before is None)
+                else:
+                    prior = unpacked(transaction["preimages"][key])[0]
+                    adapter.request("put", key, expected=None if prior is None else io.decode(prior), value=io.decode(data))
+        observed = tree.read(".ode/manifest.json") if metadata_write else current_stamp(observe(tree, adapter, key))
+        io.require(observed == after, "forward write readback mismatch")
+        expected[key] = after
+        progress.update(verified=progress["verified"] + 1, pending=False)
+        save_progress()
+        if not metadata_write:
+            receipt["verified"][key] = after
+            receipt["installed"].append(key)
+    metadata = transaction["metadata"]
+    for name in FORWARD_PHASES:
+        current_raw = tree.read(".ode/manifest.json")
+        snapshots = validate_forward(tree, transaction, io.decode(current_raw), current_raw, model=model)
+        if name in metadata["verified"]:
+            continue
+        metadata["pending"] = name
+        tree.write(".ode/transaction.json", io.encoded(transaction))
+        path = ".ode/generations/" + transaction["id"] + ".json" if name == "generation" else ".ode/" + name + ".json"
+        desired = snapshots[name][1]
+        if desired is None:
+            remove_metadata(tree, name + ".json")
+        else:
+            tree.write(path, desired)
+        io.require(tree.read(path) == desired, "forward metadata readback mismatch")
+        metadata["verified"].append(name)
+        metadata["pending"] = None
+        tree.write(".ode/transaction.json", io.encoded(transaction))
+    current_raw = tree.read(".ode/manifest.json")
+    validate_forward(tree, transaction, io.decode(current_raw), current_raw, adapter, model)
+    transaction["payload_journal"] = "removing"
+    tree.write(".ode/transaction.json", io.encoded(transaction))
+    remove_metadata(tree, "payload.json")
+    current_raw = tree.read(".ode/manifest.json")
+    validate_forward(tree, transaction, io.decode(current_raw), current_raw, adapter, model)
+    remove_metadata(tree, "transaction.json")
+    receipt["planned"] = []
 
 
 def sync(args, receipt: dict) -> None:
@@ -324,6 +534,7 @@ def sync(args, receipt: dict) -> None:
             io.require(initial.read(".ode/rollback.json") is None, "unfinished rollback requires reconciliation")
             saved_profile = initial.read(".ode/profile.json")
             txn_raw = initial.read(".ode/transaction.json")
+            payload_raw = initial.read(PAYLOAD_JOURNAL)
             transaction = io.decode(txn_raw) if txn_raw else None
             if transaction is not None:
                 validate_forward(initial, transaction, state, raw)
@@ -391,7 +602,8 @@ def sync(args, receipt: dict) -> None:
         expected_result.update(pending={}, version=version, generation=transaction["id"],
                                profile_sha256=io.digest(profile_bytes), layers=layers, contributors=contributors)
         io.require(transaction["result"] == expected_result and transaction["order"] ==
-                   [key for key in effective if transaction["initial_state"]["owned"].get(key) != desired_stamps[key]],
+                   [key for key in effective if transaction["initial_state"]["owned"].get(key) != desired_stamps[key]]
+                   and set(transaction["preimages"]) == set(effective),
                    "forward transaction result disagrees with the approved source plan")
     io.require(args.dry_run or transaction is not None or not special or args.confirm_plan == plan_hash,
                "migration, profile change or pack removal requires matching preview --confirm-plan")
@@ -407,10 +619,12 @@ def sync(args, receipt: dict) -> None:
         locked_state, locked_raw = load_state(tree, args, identity, binding)
         io.require(locked_raw == raw and tree.read(".ode/profile.json") == saved_profile
                    and tree.read(".ode/pack.json") == pack_raw
-                   and tree.read(".ode/transaction.json") == txn_raw, "installation changed before lock")
+                   and tree.read(".ode/transaction.json") == txn_raw
+                   and tree.read(PAYLOAD_JOURNAL) == payload_raw, "installation changed before lock")
         state = locked_state
         if transaction is not None:
-            validate_forward(tree, transaction, state, locked_raw)
+            finish_forward(tree, adapter, transaction, effective, args, receipt)
+            return
         before = {}
         changes = []
         proposed_owned = dict(state["owned"])
@@ -465,60 +679,20 @@ def sync(args, receipt: dict) -> None:
         private_meta(tree)
         if transaction is None:
             io.require(not state["pending"], "pending payload has no transaction; reconcile before continuing")
-            transaction = {"schema": 1, "plan_sha256": plan_hash, "id": secrets.token_hex(12), "profile": supplied,
+            transaction = {"schema": 2, "plan_sha256": plan_hash, "id": secrets.token_hex(12), "profile": supplied,
                            "pack": pack, "remove_pack": remove_pack, "preimages": before,
                            "previous_state": io.decode(raw) if raw else None,
                            "previous_profile": stored, "previous_pack": io.decode(pack_raw) if pack_raw else None,
                            "initial_state": copy.deepcopy(state), "order": changes,
-                           "metadata": {"verified": [], "pending": None}}
+                           "metadata": {"verified": [], "pending": None}, "payload_journal": "creating"}
             result = copy.deepcopy(state)
             result["owned"].update(desired_stamps)
             result.update(pending={}, version=version, generation=transaction["id"],
                           profile_sha256=io.digest(profile_bytes), layers=layers, contributors=contributors)
             transaction["result"] = result
             tree.write(".ode/transaction.json", io.encoded(transaction), create_only=True)
-        if raw is None:
-            tree.write(".ode/manifest.json", io.encoded(state), create_only=True)
-        state["owned"] = proposed_owned
-        state["pending"] = proposed_pending
-        if tree.read(".ode/manifest.json") != io.encoded(state):
-            tree.write(".ode/manifest.json", io.encoded(state))
-        for key in changes:
-            data, mode = effective[key]
-            expected = unpacked(before[key])
-            io.require(observe(tree, adapter, key) == expected, "entry changed before mutation")
-            state["pending"][key] = desired_stamps[key]
-            tree.write(".ode/manifest.json", io.encoded(state))
-            if key.startswith("file/"):
-                tree.write(key[5:], data, mode, create_only=expected[0] is None)
-            else:
-                adapter.request("put", key, expected=None if expected[0] is None else io.decode(expected[0]), value=io.decode(data))
-            io.require(current_stamp(observe(tree, adapter, key)) == desired_stamps[key], "readback mismatch")
-            state["owned"][key] = desired_stamps[key]
-            state["pending"].pop(key)
-            tree.write(".ode/manifest.json", io.encoded(state))
-            receipt["verified"][key] = desired_stamps[key]
-            receipt["installed"].append(key)
         receipt["planned"] = []
-        metadata = transaction["metadata"]
-        for name in FORWARD_PHASES:
-            current_raw = tree.read(".ode/manifest.json")
-            snapshots = validate_forward(tree, transaction, io.decode(current_raw), current_raw)
-            if name in metadata["verified"]:
-                continue
-            metadata["pending"] = name
-            tree.write(".ode/transaction.json", io.encoded(transaction))
-            path = ".ode/generations/" + transaction["id"] + ".json" if name == "generation" else ".ode/" + name + ".json"
-            desired = snapshots[name][1]
-            if desired is None:
-                remove_metadata(tree, name + ".json")
-            else:
-                tree.write(path, desired)
-            io.require(tree.read(path) == desired, "forward metadata readback mismatch")
-            metadata["verified"].append(name)
-            metadata["pending"] = None
-            tree.write(".ode/transaction.json", io.encoded(transaction))
-        remove_metadata(tree, "transaction.json")
+        finish_forward(tree, adapter, transaction, effective, args, receipt)
 
 
 def rollback(args, receipt: dict) -> None:
@@ -541,8 +715,9 @@ def rollback(args, receipt: dict) -> None:
         state, _ = load_state(tree, args, identity, binding, rollback_recovery=journal is not None)
         io.require(not state["pending"] and tree.read(".ode/transaction.json") is None,
                    "resolve pending installation before rollback")
-        saved = tree.read(".ode/generations/" + args.rollback + ".json")
-        io.require(saved is not None, "generation unavailable")
+        generation_path = ".ode/generations/" + args.rollback + ".json"
+        saved, saved_mode = tree.read_file(generation_path)
+        io.require(saved is not None and saved_mode == 0o600, "generation unavailable or not private")
         generation = io.decode(saved)
         result = generation["result"]
         previous = copy.deepcopy(generation["previous_state"])
@@ -561,12 +736,8 @@ def rollback(args, receipt: dict) -> None:
                        "rollback journal does not match the approved generation")
             metadata = journal["metadata"]
             profiles.exact(metadata, {"verified", "pending"}, "rollback metadata journal")
-            io.require(type(metadata["verified"]) is list
-                       and all(type(key) is str for key in metadata["verified"])
-                       and len(set(metadata["verified"])) == len(metadata["verified"])
-                       and set(metadata["verified"]) <= {"profile", "pack", "manifest"}
-                       and metadata["pending"] in {None, "profile", "pack", "manifest"},
-                       "invalid rollback metadata progress")
+            ordered_progress(metadata["verified"], metadata["pending"], ["profile", "pack", "manifest"],
+                             "rollback metadata")
         else:
             metadata = {"verified": [], "pending": None}
         retained = []
@@ -608,9 +779,9 @@ def rollback(args, receipt: dict) -> None:
                 receipt["conflicted"].append("metadata/" + name)
         keys = previous["owned"].keys() | generation["preimages"].keys()
         if journal is not None:
-            io.require(set(journal["verified"]) <= keys
-                       and (journal["pending"] is None or journal["pending"] in keys),
-                       "rollback journal contains an unknown entry")
+            order = [key for key in sorted(keys) if generation["preimages"].get(key) is not None
+                     and current_stamp(unpacked(generation["preimages"][key])) != result["owned"].get(key)]
+            rollback_progress(journal, order)
         changes = {}
         recovered = []
         for key in sorted(keys):
@@ -625,7 +796,7 @@ def rollback(args, receipt: dict) -> None:
                 io.require(io.stamp(*desired) == desired_stamp, "preimage disagrees with previous ownership")
             if journal is None:
                 valid = current == original_stamp
-            elif key in journal["verified"] or completed:
+            elif key in journal["verified"]:
                 valid = current == desired_stamp
             elif journal["pending"] == key:
                 if args.adapter != "offline" and not key.startswith("file/") and current != desired_stamp:
@@ -674,9 +845,12 @@ def rollback(args, receipt: dict) -> None:
         for key, expected in previous["owned"].items():
             io.require(current_stamp(observe(tree, adapter, key)) == expected,
                        "restored ownership readback mismatch")
-        for name, (_, desired_bytes) in snapshots.items():
+        for name, (before_bytes, desired_bytes) in snapshots.items():
             if name in metadata["verified"]:
                 continue
+            observed = tree.read(".ode/" + name + ".json")
+            io.require(observed in ((before_bytes, desired_bytes) if metadata["pending"] == name else (before_bytes,)),
+                       "rollback metadata changed before mutation")
             metadata["pending"] = name
             tree.write(journal_name, io.encoded(journal))
             if desired_bytes is None:
@@ -688,5 +862,12 @@ def rollback(args, receipt: dict) -> None:
             metadata["verified"].append(name)
             metadata["pending"] = None
             tree.write(journal_name, io.encoded(journal))
+        for key, expected in previous["owned"].items():
+            io.require(current_stamp(observe(tree, adapter, key)) == expected, "rollback cleanup payload drift")
+        for name, (_, desired_bytes) in snapshots.items():
+            actual = tree.read_file(".ode/" + name + ".json")
+            io.require(actual == (desired_bytes, None if desired_bytes is None else 0o600),
+                       "rollback cleanup metadata drift")
+        io.require(tree.read_file(generation_path) == (saved, 0o600), "rollback generation changed before cleanup")
         remove_metadata(tree, "rollback.json")
         receipt["planned"] = []
