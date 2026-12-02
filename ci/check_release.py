@@ -119,6 +119,11 @@ def sandbox(root, command, *, bun=False, writable=False, pytest=False):
             "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "PYTHONDONTWRITEBYTECODE", "1",
             "--setenv", "WORKSPACE_ROOT", "/home/workspace", "--ro-bind", str(root),
             "/home/workspace", "--chdir", "/home/workspace"]
+    if not Path("/usr/lib/python3/dist-packages/networkx").is_dir():
+        roots = sorted(Path("/usr/local/lib").glob("python*/site-packages/networkx"))
+        if roots:
+            args += ["--dir", "/ode-deps", "--ro-bind", str(roots[-1]), "/ode-deps/networkx",
+                     "--setenv", "PYTHONPATH", "/ode-deps"]
     if pytest:
         args += ["--setenv", "PYTEST_DISABLE_PLUGIN_AUTOLOAD", "1"]
         # CI uses the OS package. Offline machines may already have the pure-Python
@@ -126,7 +131,7 @@ def sandbox(root, command, *, bun=False, writable=False, pytest=False):
         if not Path("/usr/lib/python3/dist-packages/pytest").is_dir():
             roots = sorted(Path("/usr/local/lib").glob("python*/site-packages/pytest"))
             if roots:
-                args += ["--dir", "/pytest-lib", "--setenv", "PYTHONPATH", "/pytest-lib"]
+                args += ["--dir", "/pytest-lib", "--setenv", "PYTHONPATH", "/pytest-lib:/ode-deps"]
                 for name in ("pytest", "_pytest", "py.py", "iniconfig", "packaging", "pluggy",
                              "pygments", "exceptiongroup", "tomli"):
                     module = roots[-1].parent / name

@@ -26,7 +26,7 @@ from pathlib import Path
 
 import networkx as nx
 
-WORKSPACE = "/home/workspace"
+WORKSPACE = str(Path(__file__).resolve().parents[3])
 DATA_DIR = Path(__file__).parent.parent / "data"
 GRAPH_PATH = DATA_DIR / "graph.json"
 
@@ -238,13 +238,13 @@ def index(scan_fn=None) -> tuple[nx.DiGraph, dict]:
     if scan_fn is None:
         try:
             from parsers import scan_workspace
-            scan_fn = scan_workspace
+            scan_fn = lambda: scan_workspace(WORKSPACE)
         except ImportError:
             try:
                 import sys
                 sys.path.insert(0, str(Path(__file__).parent))
                 from parsers import scan_workspace
-                scan_fn = scan_workspace
+                scan_fn = lambda: scan_workspace(WORKSPACE)
             except ImportError:
                 raise RuntimeError(
                     "parsers.py not found. Run D1.1 first, or provide a scan function."

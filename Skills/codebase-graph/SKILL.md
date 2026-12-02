@@ -24,6 +24,10 @@ Use this skill when:
 
 For trivial typo fixes, isolated note edits, or obviously local single-file changes, this skill is optional.
 
+## Dependencies
+
+Install this skill's requirements in the Python environment that runs it. CI installs NetworkX explicitly; the graph is not a dependency-free core capability.
+
 ## Quick Start
 
 ```bash

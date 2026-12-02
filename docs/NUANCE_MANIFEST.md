@@ -194,7 +194,7 @@ Several N5OS components already follow these patterns:
 - Use `BreakpointPrompting` for destructive operations
 - Follow `TaskReset` between sessions
 
-**Meeting Shapes (`Skills/meeting-ingestion/`)**
+**Meeting shapes (separately installed private pack)**
 - Use `VisibleStateHeader` for progress tracking
 - Apply `ExampleAbundance` for clarity
 - Include `ActionableDeliverables` for next steps

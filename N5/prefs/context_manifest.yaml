@@ -37,7 +37,6 @@ groups:
     description: "Content creation, writing, polished communication"
     files:
       - "N5/prefs/communication/style-guide.md"
-      - "N5/prefs/communication/voice-primitives-system.md"
       # Optional: Add your own psychographic portrait after personalization
       # - "Knowledge/content-library/personal/psychographic-portrait.md"
 
@@ -46,14 +45,6 @@ groups:
     files:
       - "N5/prefs/principles/P04_ontology_weighted.yaml"
       - "N5/prefs/operations/planning_prompt.md"
-
-  health:
-    description: "Health planning, bio-context, energy management"
-    files: []
-    # This group is intentionally empty in the base distribution.
-    # After personalization, add your own health files:
-    # - "path/to/your/health-context.md"
-    # - "path/to/your/health-notes.yaml"
 
   general:
     description: "Fallback for novel or undefined tasks"

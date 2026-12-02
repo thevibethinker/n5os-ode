@@ -25,7 +25,6 @@ Usage:
     # python3 N5/scripts/content_library.py list-types
     # python3 N5/scripts/content_library.py search --query "X" --type article
     # python3 N5/scripts/content_library.py ingest /path/to/file.md --type article
-    # python3 N5/scripts/content_library.py sync
     # python3 N5/scripts/content_library.py stats
     
     # Search with dict tags (key-value matching)
@@ -41,7 +40,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, List, Dict, Any, Union
 
-DB_PATH = Path(os.environ.get("N5OS_WORKSPACE", ".")) / "N5/data/content_library.db"
+DB_PATH = Path(os.environ.get("N5OS_WORKSPACE") or Path(__file__).resolve().parents[2]) / "N5/data/content_library.db"
 
 
 @dataclass
@@ -88,6 +87,11 @@ class ContentLibrary:
         """Ensure database and tables exist."""
         if not self.db_path.exists():
             self._create_schema()
+        with sqlite3.connect(f"file:{self.db_path}?mode=ro", uri=True) as conn:
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(items)")}
+        required = {"content_type", "source_file_path", "subtype", "summary", "managed_fields", "external_id"}
+        if not required.issubset(columns):
+            raise RuntimeError("Legacy content-library schema requires an explicitly reviewed migration; database unchanged")
     
     def _create_schema(self):
         """Create database schema."""
@@ -96,7 +100,8 @@ class ContentLibrary:
         conn.executescript("""
             CREATE TABLE IF NOT EXISTS items (
                 id TEXT PRIMARY KEY,
-                type TEXT NOT NULL CHECK(type IN ('link', 'snippet')),
+                type TEXT NOT NULL DEFAULT 'snippet' CHECK(type IN ('link', 'snippet')),
+                content_type TEXT,
                 title TEXT NOT NULL,
                 content TEXT,
                 url TEXT,
@@ -107,7 +112,16 @@ class ContentLibrary:
                 version INTEGER NOT NULL DEFAULT 1,
                 last_used_at TEXT,
                 notes TEXT,
-                source TEXT
+                source TEXT,
+                source_file_path TEXT,
+                tags TEXT,
+                word_count INTEGER,
+                ingested_at TEXT,
+                has_content INTEGER NOT NULL DEFAULT 0,
+                subtype TEXT,
+                summary TEXT,
+                managed_fields TEXT,
+                external_id TEXT
             );
             CREATE TABLE IF NOT EXISTS tags (
                 item_id TEXT NOT NULL,
@@ -137,7 +151,7 @@ class ContentLibrary:
     
     def _row_to_item(self, row: sqlite3.Row, tags: Dict[str, str] = None) -> ContentItem:
         # Handle both old 'type' and new 'content_type' column names
-        item_type = row["content_type"] if "content_type" in row.keys() else row.get("type", "unknown")
+        item_type = row["content_type"] or row["type"]
         return ContentItem(
             id=row["id"],
             type=item_type,
@@ -421,12 +435,8 @@ def main():
     ingest_p.add_argument("--dry-run", action="store_true", help="Preview without writing")
     ingest_p.add_argument("--move", action="store_true", help="Move file to canonical location")
     
-    # Sync (NEW)
-    sync_p = subparsers.add_parser("sync", help="Run backfill to sync all content files")
-    sync_p.add_argument("--dry-run", action="store_true", help="Preview without writing")
-    
     args = parser.parse_args()
-    lib = ContentLibrary()
+    lib = ContentLibrary() if args.command not in {None, "ingest"} else None
     
     if args.command == "search":
         items = lib.search(
@@ -496,21 +506,13 @@ def main():
     
     elif args.command == "ingest":
         import subprocess
-        cmd = ["python3", "N5/scripts/content_ingest.py", args.file]
+        cmd = [sys.executable, str(Path(__file__).with_name("content_ingest.py")), args.file]
         if args.content_type:
             cmd.extend(["--type", args.content_type])
         if args.dry_run:
             cmd.append("--dry-run")
         if args.move:
             cmd.append("--move")
-        result = subprocess.run(cmd, cwd=os.environ.get("N5OS_WORKSPACE", "."))
-        sys.exit(result.returncode)
-    
-    elif args.command == "sync":
-        import subprocess
-        cmd = ["python3", "N5/scripts/content_backfill.py"]
-        if args.dry_run:
-            cmd.append("--dry-run")
         result = subprocess.run(cmd, cwd=os.environ.get("N5OS_WORKSPACE", "."))
         sys.exit(result.returncode)
     

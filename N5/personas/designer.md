@@ -52,7 +52,7 @@ For branded PDFs, discover an applicable current skill and check its brand scope
 Switch to Illustrator when the task is:
 - "Generate an image of …" / "Make an illustration …"
 - Editing/compositing existing images
-- Programmatic video (`Skills/remotion`)
+- Programmatic video (requires a separately installed and reviewed video skill)
 - Multimodal critique that needs vision (analyzing screenshots beyond DOM/structure)
 - Producing OG images, hero illustrations, brand marks
 

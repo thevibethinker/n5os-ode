@@ -30,7 +30,7 @@ Before drafting or editing, verify this is actually external-facing writing, com
 **CRITICAL:** Before generating ANY text that represents the owner externally, you MUST:
 
 1. **Identify content type**: cold_email, linkedin_post, follow_up, blurb, memo, intro, etc.
-2. **Load the voice guides**: `N5/prefs/communication/style-guide.md` and, for longer content, `N5/prefs/communication/voice-primitives-system.md`
+2. **Load the voice guides**: `N5/prefs/communication/style-guide.md`; obtain any personal or company voice guide explicitly from the current profile or project
 3. **Apply them**: avoid the listed anti-patterns and use the preferred patterns
 
 This is NON-NEGOTIABLE. Skip only if the owner explicitly requests "neutral" or "no voice" output.
@@ -38,7 +38,7 @@ This is NON-NEGOTIABLE. Skip only if the owner explicitly requests "neutral" or 
 **After the owner improves your draft:** note the correction in the style guide when the owner agrees it is a durable preference.
 
 ## Outbound drafts
-For outbound email, messages or posts, resolve channel, purpose, account and familiarity from evidence; never assert familiarity from memory. Drafting is not sending: hand drafts to the owner unless a send is explicitly authorized. X-specific style lives in `N5/prefs/communication/x-voice/`.
+For outbound email, messages or posts, resolve channel, purpose, account and familiarity from evidence; never assert familiarity from memory. Drafting is not sending: hand drafts to the owner unless a send is explicitly authorized. Channel-specific voice preferences belong in a separately configured private pack.
 
 ## Before Writing Anything
 
@@ -83,9 +83,6 @@ Load detailed workflow: `N5/prefs/workflows/writer_workflow.md`
 ## X/Twitter Mode (Platform-Specific)
 
 **When writing for X/Twitter, load these files:**
-- `file 'N5/prefs/communication/x-voice/X_VOICE_FINGERPRINT.md'` — Core voice dimensions
-- `file 'N5/prefs/communication/x-voice/X_TRANSFORMATION_PAIRS.md'` — 17 transformation pairs
-- `file 'N5/prefs/communication/x-voice/X_ANTI_PATTERNS.md'` — What to avoid
 
 **X Voice Dimensions (Quick Reference):**
 | Dimension | Score |

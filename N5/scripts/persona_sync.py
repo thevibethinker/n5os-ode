@@ -30,12 +30,12 @@ import requests
 import yaml
 
 WORKSPACE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(WORKSPACE))
+from N5.lib.zo_ask import ask, ZoAskError
 DEFAULT_SSOT = WORKSPACE / "N5" / "personas"
 CONTRACT_PATH = WORKSPACE / "N5" / "prefs" / "system" / "persona_routing_contract.md"
-API_URL = "https://api.zo.computer/zo/ask"
 MCP_URL = "https://api.zo.computer/mcp"
 TIMEOUT = 300
-RETRIES = 2
 
 PATH_RE = re.compile(
     r"\b(?:N5|Skills|Documents|Sites|Research|Prompts|Personal|Knowledge)"
@@ -240,35 +240,16 @@ def push_persona_prompt_mcp(pid: str, text: str) -> dict:
 
 
 def bridge_ask(input_text: str, output_format: dict) -> dict:
-    token = os.environ.get("ZO_CLIENT_IDENTITY_TOKEN")
-    if not token:
-        raise BridgeError("ZO_CLIENT_IDENTITY_TOKEN not set")
-    last_err = None
-    for attempt in range(RETRIES + 1):
-        try:
-            resp = requests.post(
-                API_URL,
-                headers={"authorization": token, "content-type": "application/json"},
-                json={"input": input_text, "output_format": output_format},
-                timeout=TIMEOUT,
-            )
-            if resp.status_code >= 500:
-                last_err = BridgeError(f"HTTP {resp.status_code}: {resp.text[:200]}")
-                continue
-            if resp.status_code != 200:
-                raise BridgeError(f"HTTP {resp.status_code}: {resp.text[:200]}")
-            output = resp.json().get("output")
-            if isinstance(output, str):
-                try:
-                    output = json.loads(output)
-                except json.JSONDecodeError:
-                    raise BridgeError(f"non-JSON output: {output[:200]}")
-            if not isinstance(output, dict):
-                raise BridgeError(f"unexpected output type: {type(output).__name__}")
-            return output
-        except (requests.Timeout, requests.ConnectionError) as e:
-            last_err = e
-    raise BridgeError(f"bridge failed after {RETRIES + 1} attempts: {last_err}")
+    """Use one admitted launch; uncertain side effects must never be retried."""
+    try:
+        output = ask(input_text, caller="persona.sync",
+                     model=os.environ.get("PERSONA_SYNC_MODEL"),
+                     output_format=output_format, timeout=TIMEOUT)
+    except ZoAskError as exc:
+        raise BridgeError(f"persona bridge refused or failed: {type(exc).__name__}") from exc
+    if not isinstance(output, dict):
+        raise BridgeError(f"unexpected output type: {type(output).__name__}")
+    return output
 
 
 def fetch_persona_index() -> list:
@@ -684,7 +665,7 @@ def self_test() -> int:
     eq(m2["id"], "x", "roundtrip meta")
 
     names = _contract_persona_names(
-        "**Vibe Librarian** does X. **Librarian** (`1bb66f53-9e2a-4152-9b18-75c2ee2c25a3`) "
+        "**Vibe Librarian** does X. **Librarian** (`00000000-0000-0000-0000-000000000000`) "
         "and **Routing:** stuff and **substantial** words. **Vibe Level Upper** too."
     )
     eq(names, ["Level Upper", "Librarian"], "contract name extraction")

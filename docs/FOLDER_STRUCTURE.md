@@ -121,13 +121,13 @@ Records/
 Prompts/
 ├── Close Conversation.prompt.md
 ├── Blocks/
-│   └── Reflection/            # Reflection prompt shells
+│   └── (private packs add their own prompt sets)
 ```
 
 **What goes here**:
 - Workflows you run repeatedly
 - Meeting-shape artifacts
-- Reflection templates
+- Private reflection templates are excluded from public Ode
 - Any procedure you want to invoke by name
 
 **Convention**: Use `.prompt.md` extension. Include frontmatter with title, tags, and description.

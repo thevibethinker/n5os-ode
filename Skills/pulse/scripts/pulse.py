@@ -99,17 +99,26 @@ def resolve_spawn_model(model: str | None) -> str | None:
 
 
 def _post_zo_ask(body: dict, token: str, timeout: int) -> dict:
-    """POST one /zo/ask request. /zo/ask holds the response until the child session
-    finishes, so ``timeout`` bounds each socket wait. Raises on non-200 or non-JSON."""
-    request = urllib.request.Request(
-        ZO_API_URL, data=json.dumps(body).encode("utf-8"), method="POST",
-        headers={"authorization": token, "content-type": "application/json"})
+    """One request: 30-second connection, then the configured response wait; no retry."""
+    import http.client
+    from urllib.parse import urlsplit
+
+    endpoint = urlsplit(ZO_API_URL)
+    if endpoint.scheme != "https" or not endpoint.hostname:
+        raise RuntimeError("Zo endpoint must use HTTPS")
+    connection = http.client.HTTPSConnection(endpoint.hostname, endpoint.port,
+                                           timeout=min(30, timeout))
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as resp:
-            text = resp.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as exc:
-        text = exc.read().decode("utf-8", "replace")
-        raise RuntimeError(f"API returned {exc.code}: {text}") from exc
+        connection.connect()
+        connection.sock.settimeout(timeout)
+        connection.request("POST", endpoint.path or "/", body=json.dumps(body).encode("utf-8"),
+                           headers={"authorization": token, "content-type": "application/json"})
+        response = connection.getresponse()
+        text = response.read().decode("utf-8", "replace")
+        if response.status != 200:
+            raise RuntimeError(f"API returned {response.status}: {text}")
+    finally:
+        connection.close()
     try:
         return json.loads(text)
     except json.JSONDecodeError:

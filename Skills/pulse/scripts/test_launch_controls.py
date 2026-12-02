@@ -75,43 +75,77 @@ def test_claude_code_handoff_preserves_pending_and_uses_guarded_runner(monkeypat
     assert "Task subagents" not in output
 
 
-class _Reply:
-    def __init__(self, body):
-        self.body = body
+class _Connection:
+    def __init__(self, host, port, timeout):
+        self.host, self.port, self.connect_timeout = host, port, timeout
+        self.sock = self
+        self.calls = []
+        self.closed = False
+        self.status = 200
+        self.body = b'{"output":"done","conversation_id":"c1"}'
 
-    def __enter__(self):
+    def connect(self):
+        self.calls.append("connect")
+
+    def settimeout(self, timeout):
+        self.read_timeout = timeout
+
+    def request(self, method, path, body, headers):
+        self.calls.append((method, path, json.loads(body), headers))
+
+    def getresponse(self):
         return self
-
-    def __exit__(self, *args):
-        return False
 
     def read(self):
         return self.body
 
-
-def test_stdlib_transport_posts_json_and_parses_reply(monkeypatch):
-    seen = {}
-
-    def urlopen(request, timeout):
-        seen.update(url=request.full_url, method=request.get_method(), timeout=timeout,
-                    auth=request.get_header("Authorization"), body=json.loads(request.data))
-        return _Reply(b'{"output": "done", "conversation_id": "c1"}')
-
-    monkeypatch.setattr(pulse.urllib.request, "urlopen", urlopen)
-    assert pulse._post_zo_ask({"input": "x"}, "tok", 7) == {"output": "done", "conversation_id": "c1"}
-    assert seen == {"url": pulse.ZO_API_URL, "method": "POST", "timeout": 7, "auth": "tok", "body": {"input": "x"}}
+    def close(self):
+        self.closed = True
 
 
-def test_stdlib_transport_raises_on_http_error_and_non_json(monkeypatch):
-    import io
-    import urllib.error
+def test_stdlib_transport_uses_separate_connect_and_response_timeout(monkeypatch):
+    import http.client
+    connections = []
 
-    def refused(request, timeout):
-        raise urllib.error.HTTPError(request.full_url, 402, "Payment Required", {}, io.BytesIO(b"add credits"))
+    def factory(*args, **kwargs):
+        connection = _Connection(*args, **kwargs)
+        connections.append(connection)
+        return connection
 
-    monkeypatch.setattr(pulse.urllib.request, "urlopen", refused)
-    with pytest.raises(RuntimeError, match="API returned 402: add credits"):
-        pulse._post_zo_ask({"input": "x"}, "tok", 7)
-    monkeypatch.setattr(pulse.urllib.request, "urlopen", lambda request, timeout: _Reply(b"<html>"))
-    with pytest.raises(RuntimeError, match="non-JSON"):
-        pulse._post_zo_ask({"input": "x"}, "tok", 7)
+    monkeypatch.setattr(http.client, "HTTPSConnection", factory)
+    assert pulse._post_zo_ask({"input": "x"}, "test-token", 2700) == {"output": "done", "conversation_id": "c1"}
+    connection, = connections
+    assert connection.connect_timeout == 30
+    assert connection.read_timeout == 2700
+    assert connection.calls == ["connect", ("POST", "/zo/ask", {"input": "x"},
+           {"authorization": "test-token", "content-type": "application/json"})]
+    assert connection.closed
+
+
+@pytest.mark.parametrize("status,body,match", [(402, b"refused", "API returned 402"),
+                                               (200, b"<html>", "non-JSON")])
+def test_stdlib_transport_refuses_bad_replies_without_retry(monkeypatch, status, body, match):
+    import http.client
+    connection = _Connection("host", None, 7)
+    connection.status, connection.body = status, body
+    monkeypatch.setattr(http.client, "HTTPSConnection", lambda *a, **kw: connection)
+    with pytest.raises(RuntimeError, match=match):
+        pulse._post_zo_ask({"input": "x"}, "test-token", 7)
+    assert len(connection.calls) == 2
+    assert connection.closed
+
+
+def test_stdlib_transport_connection_failure_is_not_retried(monkeypatch):
+    import http.client
+    connection = _Connection("host", None, 7)
+
+    def failed():
+        connection.calls.append("connect")
+        raise TimeoutError("synthetic timeout")
+
+    connection.connect = failed
+    monkeypatch.setattr(http.client, "HTTPSConnection", lambda *a, **kw: connection)
+    with pytest.raises(TimeoutError):
+        pulse._post_zo_ask({"input": "x"}, "test-token", 7)
+    assert connection.calls == ["connect"]
+    assert connection.closed

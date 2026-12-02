@@ -66,7 +66,7 @@ EDGE_STYLE = {
     "PULSE_PLANNED": "╌╌",
 }
 
-COMMANDS_JSONL = "/home/workspace/N5/config/commands.jsonl"
+COMMANDS_JSONL = str(Path(__file__).resolve().parents[3] / "N5/config/commands.jsonl")
 
 
 def color_node(node_id: str, node_type: str = "") -> str:

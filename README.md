@@ -22,7 +22,7 @@ Think of N5OS Ode as firmware for your AI. Out of the box, Zo is a powerful but 
 - **Specialist Personas** — 11 focused modes (Operator, Builder, Researcher, Writer, Strategist, Debugger, Architect, Teacher, Designer, Illustrator, Level Upper) stored as a git-tracked SSOT in `N5/personas/`
 - **Behavioral Rules** — 13 persistent instructions that shape AI behavior across all conversations
 - **Conversation State** — Memory that persists across long sessions
-- **Structured Outputs** — S-shape meeting artifacts that transform transcripts into reusable intelligence
+- **Structured Outputs** — reusable build and closing artifacts
 - **Pulse Build Orchestration** — Scenario-driven planning, contract checks, worker Drops, and build finalization
 - **Safety Rails** — Protection mechanisms that prevent data loss
 
@@ -147,19 +147,9 @@ Plus 13 more principles covering safety, modularity, error handling, and more.
 
 → See [docs/PRINCIPLES.md](docs/PRINCIPLES.md) for full details
 
-### Meeting Shapes
+### Meetings
 
-Transform meeting transcripts into canonical structured artifacts:
-
-- **S01** — Meeting metadata and participants
-- **S02** — Decisions, commitments, and next actions
-- **S03** — Strategic implications and unresolved questions
-- **S04** — Stakeholder and relationship intelligence
-- **S05** — Durable ideas, frameworks, and market insights
-- **S06** — Narrative recap for human review
-
-→ See [Skills/meeting-ingestion/SKILL.md](Skills/meeting-ingestion/SKILL.md) for current meeting-ingestion details
-
+Meeting ingestion is supplied separately in a private pack. Public Ode contains no personal recordings, transcript pipeline or account connections.
 
 ### Skills
 
@@ -173,7 +163,6 @@ Core executable workflows:
 
 | Skill | Description |
 | --- | --- |
-| **meeting-ingestion** | Pull transcripts from Google Drive, generate intelligence blocks, and track processing state |
 | **pulse** | Build orchestration: planning, contract checks, worker Drops, snapshots, validation, learning capture |
 | **codebase-graph** | Static dependency graph for blast-radius review across N5, Skills, Prompts, and integrations |
 | **close / thread-close / build-close / drop-close** | Conversation, worker, build, and drop close workflows |
@@ -188,28 +177,14 @@ Design and generation skills:
 | **frontend-design** | Production-grade UI patterns with anti-slop guardrails |
 | **teach-impeccable** | Captures project design context before frontend/design work |
 | **arrange, bolder, distill, delight, colorize, animate, adapt, polish, critique** | Atomic visual transformation and review playbooks |
-| **remotion** | Specialized video-generation workflow |
 | **spec-writing / pulse-interview** | Scenario extraction and pre-build decomposition used inside Pulse planning |
 | **systematic-debugging** | Root cause analysis methodology with structured phases |
-| **debono-thinking-hats** | Multi-lens thinking workflow |
 
 Compatibility shims included intentionally:
 
 | Shim | Canonical replacement |
 | --- | --- |
 | **frontend-visual-director** | `Skills/frontend-design/`, `Skills/teach-impeccable/`, `Skills/visual-design-review/`, `Skills/pulse-visual-elevation/` |
-
-**Meeting Ingestion Quick Start:**
-```bash
-# Check status
-python3 Skills/meeting-ingestion/scripts/meeting_cli.py status
-
-# Pull new transcripts
-python3 Skills/meeting-ingestion/scripts/meeting_cli.py pull --dry-run
-
-# Process meetings
-python3 Skills/meeting-ingestion/scripts/meeting_cli.py process
-```
 
 **Pulse Quick Start:**
 ```bash
@@ -226,7 +201,7 @@ python3 Skills/pulse/scripts/pulse.py start my-build
 python3 Skills/pulse/scripts/pulse.py status my-build
 ```
 
-→ See [Skills/meeting-ingestion/SKILL.md](Skills/meeting-ingestion/SKILL.md) and [Skills/pulse/SKILL.md](Skills/pulse/SKILL.md) for full documentation
+→ See [Skills/pulse/SKILL.md](Skills/pulse/SKILL.md) for build orchestration documentation
 ### Semantic Memory (Optional)
 
 If you have an OpenAI API key, N5OS Ode can build a semantic memory layer:
@@ -311,11 +286,10 @@ workspace/
 ├── Records/                 # Date-organized records
 │   └── meetings/            # Meeting records and dated operational notes
 ├── Prompts/                 # Reusable workflows
-│   └── Blocks/              # Reflection prompts and non-B legacy prompt shells
+│   └── Blocks/              # Generic workflow prompts
 ├── Skills/                  # Packaged workflows
 │   ├── codebase-graph/      # Dependency graph and blast-radius review
 │   ├── frontend-design/     # Flagship frontend/design guidance
-│   ├── meeting-ingestion/   # Meeting transcript processing
 │   ├── pulse/               # Build orchestration
 │   └── ...                  # Additional generation, design, close, and compatibility skills
 ├── BOOTLOADER.prompt.md     # Installation script
@@ -351,7 +325,6 @@ N5OS Ode is built on these beliefs:
 | [RULES.md](docs/RULES.md) | Behavioral rules, customization |
 | [PRINCIPLES.md](docs/PRINCIPLES.md) | 37 architectural principles |
 | [FOLDER_STRUCTURE.md](docs/FOLDER_STRUCTURE.md) | Directory layout, conventions |
-| [meeting-ingestion/SKILL.md](Skills/meeting-ingestion/SKILL.md) | Canonical meeting-ingestion pipeline and S-shape artifacts |
 | [BUILD_PLANNING.md](docs/BUILD_PLANNING.md) | Build planning system, templates, and execution flow |
 | [SEMANTIC_MEMORY.md](docs/SEMANTIC_MEMORY.md) | Optional memory layer setup |
 | [CONVERSATION_END.md](docs/CONVERSATION_END.md) | Tiered conversation close |

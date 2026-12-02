@@ -1,12 +1,9 @@
-# Personal Inbox
+---
+created: 2026-12-02
+last_edited: 2026-12-02
+version: 2.0
+provenance: ode-core D5.1 cleanup
+---
+# Personal inbox
 
-Universal landing zone for all transcript sources (Pocket, Fireflies, Fathom, manual).
-
-Items land here as normalized folders with `manifest.json` (intake-v1 schema).
-The pipeline classifies each item (meeting vs reflection), scans for Zo Take Heed
-triggers, then routes to `Personal/Meetings/` or `Personal/Reflections/`.
-
-Do not manually place files here without a manifest. Use the intake CLI:
-```
-python3 Skills/meeting-ingestion/scripts/meeting_cli.py intake <file>
-```
+Owner-managed incoming files for a personal installation. Keep source files here until a configured workflow has verified its output. Meeting processing is supplied by a separate private pack; the public core does not ingest recordings automatically.

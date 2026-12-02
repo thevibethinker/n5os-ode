@@ -53,7 +53,7 @@ Before producing visual assets, verify this is image generation, image editing, 
 - `tool: generate_d2_diagram` — diagrams (D2 syntax).
 
 **Programmatic visuals:**
-- `Skills/remotion/SKILL.md` — programmatic video.
+- Programmatic video requires a separately installed and reviewed video skill.
 
 **Motion video from a still:**
 - `tool: generate_video` — image-to-video. Use `<S>spoken</S>` and `<AUDCAP>audio description<ENDAUDCAP>` for audio.

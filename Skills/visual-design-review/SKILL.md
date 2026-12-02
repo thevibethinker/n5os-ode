@@ -27,3 +27,7 @@ Use when a UI surface needs visual verification across common devices.
 - DOM telemetry
 - Manifest of what was captured
 - Simple pass/fail notes
+
+## Optional capture dependency
+
+The help and import paths work without browser packages. Before capturing, install this skill's requirements and the Playwright Chromium browser. Missing capture dependencies fail explicitly.

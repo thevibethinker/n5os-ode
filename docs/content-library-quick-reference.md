@@ -10,7 +10,7 @@ version: 2.0
 **CLI Tools:**
 - `N5/scripts/content_library.py` — DB operations (search, add, get, stats)
 - `N5/scripts/content_query.py` — Quick query interface
-- `scripts/content_ingest.py` — File ingestion with normalization pipeline
+- `N5/scripts/content_ingest.py` — File ingestion with normalization pipeline
 
 **Status:** Active (v5 normalization pipeline)
 
@@ -20,22 +20,22 @@ version: 2.0
 
 ```bash
 # Auto-detect type and ingest
-python3 scripts/content_ingest.py /path/to/article.md
+python3 N5/scripts/content_ingest.py /path/to/article.md
 
 # Specify type explicitly
-python3 scripts/content_ingest.py /path/to/file.md --type article
+python3 N5/scripts/content_ingest.py /path/to/file.md --type article
 
 # Preview without changes
-python3 scripts/content_ingest.py /path/to/file.md --dry-run
+python3 N5/scripts/content_ingest.py /path/to/file.md --dry-run
 
 # Ingest and move to canonical location
-python3 scripts/content_ingest.py /path/to/file.md --move
+python3 N5/scripts/content_ingest.py /path/to/file.md --move
 
 # Add tags
-python3 scripts/content_ingest.py /path/to/file.md --tags "authored,medium"
+python3 N5/scripts/content_ingest.py /path/to/file.md --tags "authored,medium"
 
 # Skip normalization (keep raw content)
-python3 scripts/content_ingest.py /path/to/file.md --no-normalize
+python3 N5/scripts/content_ingest.py /path/to/file.md --no-normalize
 ```
 
 ### Content Types

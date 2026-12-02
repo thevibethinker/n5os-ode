@@ -23,14 +23,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from load_catalog import load_catalog
 
-try:
-    import requests
-except ImportError:
-    sys.stderr.write("ERROR: pip install requests\n")
-    sys.exit(2)
+WORKSPACE = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(WORKSPACE))
+from N5.lib.zo_ask import ask
 
-ZO_API_URL = "https://api.zo.computer/zo/ask"
-MODEL_NAME = os.environ.get("RECOMMEND_CHAIN_MODEL", "anthropic:claude-fable-5")
+MODEL_NAME = os.environ.get("RECOMMEND_CHAIN_MODEL")
 
 FLAVOR_CONFLICTS = (
     ("bold", "minimal"),
@@ -49,7 +46,7 @@ FLAVOR_WORDS = (
     "terminal", "utilitarian",
 )
 
-DIRECTOR_SKILL_PATH = "/home/workspace/Skills/frontend-visual-director/SKILL.md"
+DIRECTOR_SKILL_PATH = str(WORKSPACE / "Skills/frontend-visual-director/SKILL.md")
 
 SYSTEM_PROMPT = (
     "You are a visual design chain recommender. Given a SPEC and a CATALOG of atomic skills, "
@@ -198,19 +195,15 @@ def call_zo_ask(spec_text, catalog, target, signals):
         + "\n\nCATALOG (one JSON object per line):\n" + "\n".join(catalog_lines)
     )
 
-    resp = requests.post(
-        ZO_API_URL,
-        headers={"authorization": token, "content-type": "application/json"},
-        json={"input": prompt, "model_name": MODEL_NAME, "output_format": OUTPUT_SCHEMA},
-        timeout=180,
-    )
-    resp.raise_for_status()
-    out = resp.json().get("output")
+    out = ask(prompt, caller="design.recommend", model=MODEL_NAME,
+              output_format=OUTPUT_SCHEMA, timeout=180)
     if isinstance(out, str):
         try:
             out = json.loads(out)
-        except Exception:
+        except json.JSONDecodeError:
             return {"kind": "clarifying_question", "question": "PARSE_ERROR", "why_uncertain": out[:500], "options": []}
+    if not isinstance(out, dict):
+        raise ValueError("Design recommendation must be a JSON object")
     return out
 
 

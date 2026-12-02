@@ -48,7 +48,6 @@
       "N5/lib/db.py",
       "N5/lib/meeting_shapes.py",
       "N5/lib/paths.py",
-      "N5/lib/secrets.py",
       "N5/lib/zo_ask.py",
       "N5/personas/.snapshots/.gitignore",
       "N5/personas/.snapshots/.gitkeep",
@@ -68,10 +67,6 @@
       "N5/prefs/communication/style-guide.md",
       "N5/prefs/communication/style-guides/hedging-antipatterns.md",
       "N5/prefs/communication/technical-communication-contract.md",
-      "N5/prefs/communication/voice-primitives-system.md",
-      "N5/prefs/communication/x-voice/X_ANTI_PATTERNS.md",
-      "N5/prefs/communication/x-voice/X_TRANSFORMATION_PAIRS.md",
-      "N5/prefs/communication/x-voice/X_VOICE_FINGERPRINT.md",
       "N5/prefs/context_manifest.yaml",
       "N5/prefs/operations/artifact-placement.md",
       "N5/prefs/operations/backpressure-protocol.md",
@@ -133,7 +128,6 @@
       "N5/prefs/principles/prompt-engineering.md",
       "N5/prefs/principles/prompt-lint-quick-ref.md",
       "N5/prefs/principles/watts_principles.md",
-      "N5/prefs/protocols/task_routing_protocol.md",
       "N5/prefs/rule-details/communication.md",
       "N5/prefs/rule-details/completion.md",
       "N5/prefs/rule-details/diagnostic-conformance.md",
@@ -159,7 +153,6 @@
       "N5/prefs/system/safety-rules.md",
       "N5/prefs/workflows/architect_workflow.md",
       "N5/prefs/workflows/debugger_workflow.md",
-      "N5/prefs/workflows/librarian_workflow.md",
       "N5/prefs/workflows/researcher_workflow.md",
       "N5/prefs/workflows/strategist_workflow.md",
       "N5/prefs/workflows/teacher_workflow.md",
@@ -170,6 +163,7 @@
       "N5/scripts/build_orchestrator_v2.py",
       "N5/scripts/build_status.py",
       "N5/scripts/close_contract_check.py",
+      "N5/scripts/content_ingest.py",
       "N5/scripts/content_library.py",
       "N5/scripts/content_query.py",
       "N5/scripts/conversation_end_router.py",
@@ -188,7 +182,6 @@
       "N5/scripts/n5_protect.py",
       "N5/scripts/n5_safety.py",
       "N5/scripts/persona_sync.py",
-      "N5/scripts/positions.py",
       "N5/scripts/preservation_gate.py",
       "N5/scripts/session_state_manager.py",
       "N5/scripts/spawn_worker.py",
@@ -208,17 +201,6 @@
       "Personal/Inbox/README.md",
       "Prompts/Advanced/Build Review.prompt.md",
       "Prompts/Advanced/Spawn Worker.prompt.md",
-      "Prompts/Blocks/Reflection/R00_Emergent.prompt.md",
-      "Prompts/Blocks/Reflection/R01_Personal.prompt.md",
-      "Prompts/Blocks/Reflection/R02_Learning.prompt.md",
-      "Prompts/Blocks/Reflection/R03_Strategic.prompt.md",
-      "Prompts/Blocks/Reflection/R04_Market.prompt.md",
-      "Prompts/Blocks/Reflection/R05_Product.prompt.md",
-      "Prompts/Blocks/Reflection/R06_Synthesis.prompt.md",
-      "Prompts/Blocks/Reflection/R07_Prediction.prompt.md",
-      "Prompts/Blocks/Reflection/R08_Venture.prompt.md",
-      "Prompts/Blocks/Reflection/R09_Content.prompt.md",
-      "Prompts/Blocks/Reflection/RIX_Integration.prompt.md",
       "Prompts/Close Conversation.prompt.md",
       "Records/.gitkeep",
       "Records/meetings/.gitkeep",
@@ -230,12 +212,7 @@
       "ci/ownership.json",
       "ci/privacy.py",
       "ci/verify_install.py",
-      "installer/rules.json",
-      "scripts/content_ingest.py",
-      "scripts/frontmatter_manager.py",
-      "scripts/git_audit.py",
-      "scripts/list_utils.py",
-      "scripts/style_guide_manager.py"
+      "installer/rules.json"
     ],
     "docs": [
       "AGENTS.md",
@@ -271,7 +248,11 @@
       "docs/SANITIZATION_LOG.md",
       "docs/SEMANTIC_MEMORY.md",
       "docs/SITES.md",
+      "docs/THIRD_PARTY_NOTICES.md",
       "docs/content-library-quick-reference.md",
+      "docs/licenses/anthropic-APACHE-2.0",
+      "docs/licenses/impeccable-APACHE-2.0",
+      "docs/licenses/superpowers-MIT",
       "installer/README.md"
     ],
     "generated": [
@@ -310,29 +291,18 @@
       "Skills/close/scripts/workspace_map_drift.py",
       "Skills/codebase-graph/SKILL.md",
       "Skills/codebase-graph/data/.gitkeep",
+      "Skills/codebase-graph/requirements.txt",
       "Skills/codebase-graph/scripts/__init__.py",
       "Skills/codebase-graph/scripts/graph_builder.py",
       "Skills/codebase-graph/scripts/parsers.py",
       "Skills/codebase-graph/scripts/query.py",
       "Skills/colorize/SKILL.md",
       "Skills/critique/SKILL.md",
-      "Skills/debono-thinking-hats/README.md",
-      "Skills/debono-thinking-hats/SKILL.md",
-      "Skills/debono-thinking-hats/assets/INSTALL.prompt.md",
-      "Skills/debono-thinking-hats/assets/personas/black-hat-judge.md",
-      "Skills/debono-thinking-hats/assets/personas/blue-hat-facilitator.md",
-      "Skills/debono-thinking-hats/assets/personas/green-hat-creative.md",
-      "Skills/debono-thinking-hats/assets/personas/red-hat-intuition.md",
-      "Skills/debono-thinking-hats/assets/personas/white-hat-analyst.md",
-      "Skills/debono-thinking-hats/assets/personas/yellow-hat-optimist.md",
-      "Skills/debono-thinking-hats/assets/routing-contract.md",
-      "Skills/debono-thinking-hats/assets/sequences.md",
-      "Skills/debono-thinking-hats/references/debono-method.md",
-      "Skills/debono-thinking-hats/scripts/validate_install.py",
       "Skills/delight/SKILL.md",
       "Skills/distill/SKILL.md",
       "Skills/drop-close/SKILL.md",
       "Skills/drop-close/scripts/close.py",
+      "Skills/frontend-design/NOTICE.md",
       "Skills/frontend-design/SKILL.md",
       "Skills/frontend-design/reference/color-and-contrast.md",
       "Skills/frontend-design/reference/interaction-design.md",
@@ -342,35 +312,6 @@
       "Skills/frontend-design/reference/typography.md",
       "Skills/frontend-design/reference/ux-writing.md",
       "Skills/frontend-visual-director/SKILL.md",
-      "Skills/meeting-ingestion/SKILL.md",
-      "Skills/meeting-ingestion/config/me.yaml.template",
-      "Skills/meeting-ingestion/config/orgs.yaml.template",
-      "Skills/meeting-ingestion/references/intake-v1.schema.json",
-      "Skills/meeting-ingestion/references/manifest-v3.schema.json",
-      "Skills/meeting-ingestion/references/meeting-id-convention.md",
-      "Skills/meeting-ingestion/references/quality-gate-docs.md",
-      "Skills/meeting-ingestion/scripts/archive.py",
-      "Skills/meeting-ingestion/scripts/calendar_match.py",
-      "Skills/meeting-ingestion/scripts/classifier.py",
-      "Skills/meeting-ingestion/scripts/config_loader.py",
-      "Skills/meeting-ingestion/scripts/identity.py",
-      "Skills/meeting-ingestion/scripts/ingest.py",
-      "Skills/meeting-ingestion/scripts/intake_checker.py",
-      "Skills/meeting-ingestion/scripts/meeting_auto_process.py",
-      "Skills/meeting-ingestion/scripts/meeting_cli.py",
-      "Skills/meeting-ingestion/scripts/memory_router.py",
-      "Skills/meeting-ingestion/scripts/normalize_inbox.py",
-      "Skills/meeting-ingestion/scripts/org_classifier.py",
-      "Skills/meeting-ingestion/scripts/paths.py",
-      "Skills/meeting-ingestion/scripts/pocket_adapter.py",
-      "Skills/meeting-ingestion/scripts/process.py",
-      "Skills/meeting-ingestion/scripts/pull.py",
-      "Skills/meeting-ingestion/scripts/quality_gate.py",
-      "Skills/meeting-ingestion/scripts/router.py",
-      "Skills/meeting-ingestion/scripts/run_shapes.py",
-      "Skills/meeting-ingestion/scripts/title_normalizer.py",
-      "Skills/meeting-ingestion/scripts/validate_manifest.py",
-      "Skills/meeting-ingestion/scripts/zth_scanner.py",
       "Skills/polish/SKILL.md",
       "Skills/pulse-interview/SKILL.md",
       "Skills/pulse-visual-elevation/SKILL.md",
@@ -407,41 +348,6 @@
       "Skills/recommend-skill-chain/SKILL.md",
       "Skills/recommend-skill-chain/scripts/load_catalog.py",
       "Skills/recommend-skill-chain/scripts/recommend.py",
-      "Skills/remotion/SKILL.md",
-      "Skills/remotion/references/3d.md",
-      "Skills/remotion/references/animations.md",
-      "Skills/remotion/references/assets.md",
-      "Skills/remotion/references/assets/charts/bar-chart.tsx",
-      "Skills/remotion/references/assets/text-animations-typewriter.tsx",
-      "Skills/remotion/references/assets/text-animations-word-highlight.tsx",
-      "Skills/remotion/references/audio.md",
-      "Skills/remotion/references/calculate-metadata.md",
-      "Skills/remotion/references/can-decode.md",
-      "Skills/remotion/references/charts.md",
-      "Skills/remotion/references/compositions.md",
-      "Skills/remotion/references/display-captions.md",
-      "Skills/remotion/references/extract-frames.md",
-      "Skills/remotion/references/fonts.md",
-      "Skills/remotion/references/get-audio-duration.md",
-      "Skills/remotion/references/get-video-dimensions.md",
-      "Skills/remotion/references/get-video-duration.md",
-      "Skills/remotion/references/gifs.md",
-      "Skills/remotion/references/images.md",
-      "Skills/remotion/references/import-srt-captions.md",
-      "Skills/remotion/references/lottie.md",
-      "Skills/remotion/references/maps.md",
-      "Skills/remotion/references/measuring-dom-nodes.md",
-      "Skills/remotion/references/measuring-text.md",
-      "Skills/remotion/references/parameters.md",
-      "Skills/remotion/references/sequencing.md",
-      "Skills/remotion/references/tailwind.md",
-      "Skills/remotion/references/text-animations.md",
-      "Skills/remotion/references/timing.md",
-      "Skills/remotion/references/transcribe-captions.md",
-      "Skills/remotion/references/transitions.md",
-      "Skills/remotion/references/trimming.md",
-      "Skills/remotion/references/videos.md",
-      "Skills/remotion/scripts/remotion_cli.py",
       "Skills/spec-writing/SKILL.md",
       "Skills/spec-writing/references/scenario-patterns.md",
       "Skills/systematic-debugging/SKILL.md",
@@ -458,6 +364,7 @@
       "Skills/thread-close/scripts/router.py",
       "Skills/thread-close/scripts/tsconfig.json",
       "Skills/visual-design-review/SKILL.md",
+      "Skills/visual-design-review/requirements.txt",
       "Skills/visual-design-review/scripts/snapshot.py"
     ],
     "test fixture": [
@@ -486,6 +393,7 @@
       "Skills/pulse/scripts/test_wave_parallel_ready.py",
       "Skills/pulse/scripts/test_zero_test_evidence.py",
       "ci/test_checks.py",
+      "tests/test_cleanup_runtime.py",
       "tests/test_foundation.py",
       "tests/test_installer.py",
       "tests/test_profiles.py",
@@ -529,15 +437,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
-    },
-    {
-      "target": "/",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "Skills/debono-thinking-hats/README.md",
-        "Skills/debono-thinking-hats/SKILL.md",
-        "Skills/debono-thinking-hats/assets/INSTALL.prompt.md"
       ]
     },
     {
@@ -594,20 +493,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/FOLDER_STRUCTURE.md"
-      ]
-    },
-    {
-      "target": "<your builder profile doc>",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/protocols/task_routing_protocol.md"
-      ]
-    },
-    {
-      "target": "<your task-integration status doc>",
-      "reason": "Template operand supplied when the documented workflow is used.",
-      "sources": [
-        "N5/prefs/protocols/task_routing_protocol.md"
       ]
     },
     {
@@ -811,18 +696,10 @@
       ]
     },
     {
-      "target": "Knowledge/market-intel/ai-productivity-landscape.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "Prompts/Blocks/Reflection/R04_Market.prompt.md"
-      ]
-    },
-    {
       "target": "Knowledge/positions.md",
       "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
-        "N5/config/commit_targets.json",
-        "N5/scripts/positions.py"
+        "N5/config/commit_targets.json"
       ]
     },
     {
@@ -1053,15 +930,6 @@
       "reason": "Explicit installed destination rendered by the installer from shipped N5/templates/configs/drive_locations.yaml.template; not a source-tree file."
     },
     {
-      "target": "N5/config/drive_locations.yaml",
-      "reason": "Legacy consumer names installation configuration absent at this path.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md",
-        "Skills/meeting-ingestion/scripts/intake_checker.py",
-        "Skills/meeting-ingestion/scripts/pull.py"
-      ]
-    },
-    {
       "target": "N5/config/meeting-processing-blocks.json",
       "reason": "Legacy consumer names installation configuration absent at this path.",
       "sources": [
@@ -1073,13 +941,6 @@
       "reason": "Legacy consumer names installation configuration absent at this path.",
       "sources": [
         "Skills/pulse/scripts/sentinel.py"
-      ]
-    },
-    {
-      "target": "N5/config/quality-harness.yaml",
-      "reason": "Legacy consumer names installation configuration absent at this path.",
-      "sources": [
-        "Skills/meeting-ingestion/references/quality-gate-docs.md"
       ]
     },
     {
@@ -1095,8 +956,7 @@
       "sources": [
         "N5/scripts/content_library.py",
         "N5/scripts/content_query.py",
-        "docs/content-library-quick-reference.md",
-        "scripts/content_ingest.py"
+        "docs/content-library-quick-reference.md"
       ]
     },
     {
@@ -1111,13 +971,6 @@
       ]
     },
     {
-      "target": "N5/data/drive_import_log.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
-      ]
-    },
-    {
       "target": "N5/data/executables.db",
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
@@ -1129,8 +982,7 @@
       "target": "N5/data/meeting_registry.db",
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "N5/scripts/meeting_config.py",
-        "Skills/meeting-ingestion/SKILL.md"
+        "N5/scripts/meeting_config.py"
       ]
     },
     {
@@ -1139,20 +991,6 @@
       "sources": [
         "N5/prefs/system/preservation-policy.md",
         "N5/scripts/preservation_gate.py"
-      ]
-    },
-    {
-      "target": "N5/data/reflection_edges.jsonl",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
-      "sources": [
-        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/data/voice_library.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
-      "sources": [
-        "N5/prefs/communication/voice-primitives-system.md"
       ]
     },
     {
@@ -1230,14 +1068,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "N5/prefs/operations/refactoring-protocol.md"
-      ]
-    },
-    {
-      "target": "N5/review/meetings/hitl-queue.jsonl",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md",
-        "Skills/meeting-ingestion/references/quality-gate-docs.md"
       ]
     },
     {
@@ -1377,21 +1207,6 @@
       ]
     },
     {
-      "target": "N5/scripts/content_backfill.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/scripts/content_library.py"
-      ]
-    },
-    {
-      "target": "N5/scripts/content_ingest.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Knowledge/README.md",
-        "N5/scripts/content_library.py"
-      ]
-    },
-    {
       "target": "N5/scripts/crm_cli.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
@@ -1404,13 +1219,6 @@
       "sources": [
         "Skills/codebase-graph/SKILL.md",
         "Skills/codebase-graph/scripts/graph_builder.py"
-      ]
-    },
-    {
-      "target": "N5/scripts/extract_voice_primitives.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/communication/voice-primitives-system.md"
       ]
     },
     {
@@ -1490,20 +1298,6 @@
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "N5/prefs/principles/prompt-lint-quick-ref.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/reflection_edges.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/retrieve_primitives.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "N5/prefs/communication/voice-primitives-system.md"
       ]
     },
     {
@@ -1589,13 +1383,6 @@
       ]
     },
     {
-      "target": "Personal/Knowledge/CRM/crm.db",
-      "reason": "Names an installation database or event stream, absent from the distribution.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
-      ]
-    },
-    {
       "target": "Personal/Knowledge/CRM/db/crm.db",
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
@@ -1614,13 +1401,6 @@
       "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
         "tests/voice_library/test_schema.py"
-      ]
-    },
-    {
-      "target": "Personal/Reflections/2026/01/2026-01-09_provider-game-plan/transcript.md",
-      "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
-      "sources": [
-        "Prompts/Blocks/Reflection/RIX_Integration.prompt.md"
       ]
     },
     {
@@ -1646,7 +1426,6 @@
         "Knowledge/architectural/building_fundamentals.md",
         "N5/SESSION_STATE_POLICY.md",
         "N5/prefs/operations/conversation-initialization.md",
-        "N5/prefs/workflows/librarian_workflow.md",
         "docs/FOLDER_STRUCTURE.md"
       ]
     },
@@ -1683,39 +1462,10 @@
       ]
     },
     {
-      "target": "Skills/debono-thinking-hats/assets/validate_install.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Skills/debono-thinking-hats/README.md",
-        "Skills/debono-thinking-hats/SKILL.md"
-      ]
-    },
-    {
       "target": "Skills/foo/bar.py",
       "reason": "Illustrative path inside a token-pattern comment.",
       "sources": [
         "N5/scripts/tech_comm_acceptance.py"
-      ]
-    },
-    {
-      "target": "Skills/meeting-ingestion/config/me.yaml",
-      "sources": [
-        "installer/manifest.json"
-      ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
-    },
-    {
-      "target": "Skills/meeting-ingestion/config/orgs.yaml",
-      "sources": [
-        "installer/manifest.json"
-      ],
-      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
-    },
-    {
-      "target": "Skills/meeting-ingestion/scripts/hitl.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
       ]
     },
     {
@@ -1897,13 +1647,6 @@
       ]
     },
     {
-      "target": "docs/plan.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "scripts/frontmatter_manager.py"
-      ]
-    },
-    {
       "target": "docs/readme.md",
       "reason": "The release-gate fixture creates this path in its disposable test checkout.",
       "sources": [
@@ -1941,32 +1684,10 @@
       ]
     },
     {
-      "target": "manifest.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Personal/Inbox/README.md",
-        "Skills/meeting-ingestion/SKILL.md"
-      ]
-    },
-    {
-      "target": "manifest_converter.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
-      ]
-    },
-    {
       "target": "mece_validator.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
         "N5/prefs/operations/backpressure-protocol.md"
-      ]
-    },
-    {
-      "target": "meeting_cli.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
       ]
     },
     {
@@ -2038,14 +1759,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "Skills/pulse/references/pyramid-summary-template.md"
-      ]
-    },
-    {
-      "target": "package-lock.json",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Skills/remotion/references/maps.md",
-        "Skills/remotion/references/parameters.md"
       ]
     },
     {
@@ -2176,14 +1889,6 @@
       ]
     },
     {
-      "target": "pnpm-lock.yaml",
-      "reason": "Named workflow input or output is absent at this path in the baseline release.",
-      "sources": [
-        "Skills/remotion/references/maps.md",
-        "Skills/remotion/references/parameters.md"
-      ]
-    },
-    {
       "target": "prefs.md",
       "reason": "The document names a file by basename. Its repository location is N5/prefs/prefs.md.",
       "sources": [
@@ -2242,13 +1947,6 @@
       ]
     },
     {
-      "target": "quality_gate.py",
-      "reason": "The document names a file by basename. Its repository location is Skills/meeting-ingestion/scripts/quality_gate.py.",
-      "sources": [
-        "Skills/meeting-ingestion/references/quality-gate-docs.md"
-      ]
-    },
-    {
       "target": "result.json",
       "reason": "Runtime close output created under N5/runtime/close/<session>/<request>/.",
       "sources": [
@@ -2260,13 +1958,6 @@
       "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/root-cause-tracing.md.",
       "sources": [
         "Skills/systematic-debugging/SKILL.md"
-      ]
-    },
-    {
-      "target": "run_shapes.py",
-      "reason": "The document names a file by basename. Its repository location is Skills/meeting-ingestion/scripts/run_shapes.py.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
       ]
     },
     {
@@ -2444,20 +2135,6 @@
       ]
     },
     {
-      "target": "src/Composition.tsx",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "Skills/remotion/SKILL.md"
-      ]
-    },
-    {
-      "target": "src/Root.tsx",
-      "reason": "The example names the user's Remotion project entrypoint, created in that project.",
-      "sources": [
-        "Skills/remotion/references/compositions.md"
-      ]
-    },
-    {
       "target": "teacher_workflow.md",
       "reason": "The document names a file by basename. Its repository location is N5/prefs/workflows/teacher_workflow.md.",
       "sources": [
@@ -2490,13 +2167,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "docs/BUILD_PLANNING.md"
-      ]
-    },
-    {
-      "target": "transcript.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "Skills/meeting-ingestion/SKILL.md"
       ]
     },
     {
@@ -2533,6 +2203,41 @@
       "sources": [
         "N5/scripts/persona_sync.py"
       ]
+    },
+    {
+      "target": "N5/scripts/positions.py",
+      "sources": [
+        "CHANGELOG.md"
+      ],
+      "reason": "Historical changelog names the retired positions tool; not an executable instruction."
+    },
+    {
+      "target": "N5/data/content_library.db",
+      "sources": [
+        "N5/scripts/content_ingest.py"
+      ],
+      "reason": "Runtime database created on an authorized ingest; no data ships."
+    },
+    {
+      "target": "N5/data/content_library.db",
+      "sources": [
+        "tests/test_cleanup_runtime.py"
+      ],
+      "reason": "Synthetic database created within the test temporary directory."
+    },
+    {
+      "target": "N5/lib/target.py",
+      "sources": [
+        "tests/test_cleanup_runtime.py"
+      ],
+      "reason": "Synthetic graph fixture created in the temporary directory."
+    },
+    {
+      "target": "N5/scripts/source.py",
+      "sources": [
+        "tests/test_cleanup_runtime.py"
+      ],
+      "reason": "Synthetic graph fixture created in the temporary directory."
     }
   ]
 }

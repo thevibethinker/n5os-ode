@@ -24,11 +24,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-try:
-    from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
-except ImportError:
-    sys.stderr.write("ERROR: playwright not installed. Run: pip install playwright && playwright install chromium\n")
-    sys.exit(2)
+def playwright_api():
+    """Load the optional capture engine only when a capture is requested."""
+    try:
+        from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
+    except ImportError as exc:
+        raise RuntimeError("playwright not installed; install this skill's requirements and run playwright install chromium") from exc
+    return sync_playwright, PWTimeout
 
 PRESETS = {
     "mobile": {"width": 390, "height": 844, "device_scale_factor": 2, "is_mobile": True, "has_touch": True, "label": "iPhone-class mobile"},
@@ -157,6 +159,7 @@ def _load_netscape_cookies(path, url):
 
 def capture(url, label, out_dir, viewports, selectors, wait_for, wait_ms,
             full_page=True, above_fold=True, cookies_file=None, timeout_ms=30000, quiet=False):
+    sync_playwright, PWTimeout = playwright_api()
     ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     run_dir = Path(out_dir) / f"{label}-{ts}"
     shots_dir = run_dir / "screenshots"
