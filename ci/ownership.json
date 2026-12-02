@@ -191,6 +191,7 @@
       "ci/ownership.json",
       "ci/privacy.py",
       "ci/verify_install.py",
+      "installer/rules.json",
       "scripts/content_ingest.py",
       "scripts/frontmatter_manager.py",
       "scripts/git_audit.py",
@@ -231,16 +232,21 @@
       "docs/SANITIZATION_LOG.md",
       "docs/SEMANTIC_MEMORY.md",
       "docs/SITES.md",
-      "docs/content-library-quick-reference.md"
+      "docs/content-library-quick-reference.md",
+      "installer/README.md"
     ],
     "generated": [
-      ".export-metadata.yaml"
+      ".export-metadata.yaml",
+      "installer/manifest.json"
     ],
     "installer": [
       "BOOTLOADER.prompt.md",
       "PERSONALIZE.prompt.md",
       "WALKTHROUGH.prompt.md",
-      "install.sh"
+      "install.sh",
+      "installer/build_manifest.py",
+      "scripts/ode_install.py",
+      "scripts/ode_zo_adapter.py"
     ],
     "optional skill": [
       "Skills/adapt/SKILL.md",
@@ -428,6 +434,7 @@
       "Skills/pulse/scripts/test_tick_recovery_wiring.py",
       "Skills/pulse/scripts/test_validator_wiring.py",
       "ci/test_checks.py",
+      "tests/test_installer.py",
       "tests/voice_library/test_schema.py"
     ]
   },
@@ -460,7 +467,6 @@
       "target": "/",
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "Skills/debono-thinking-hats/README.md",
         "Skills/debono-thinking-hats/SKILL.md",
         "Skills/debono-thinking-hats/assets/INSTALL.prompt.md"
@@ -938,7 +944,6 @@
       "target": "N5/cognition/brain.db",
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/cognition/n5_memory_client.py",
         "docs/SEMANTIC_MEMORY.md"
       ]
@@ -1001,8 +1006,7 @@
       "sources": [
         "Skills/meeting-ingestion/SKILL.md",
         "Skills/meeting-ingestion/scripts/intake_checker.py",
-        "Skills/meeting-ingestion/scripts/pull.py",
-        "install.sh"
+        "Skills/meeting-ingestion/scripts/pull.py"
       ]
     },
     {
@@ -1052,7 +1056,6 @@
       "target": "N5/data/conversations.db",
       "reason": "Names an installation database or event stream, absent from the distribution.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/prefs/operations/conversation-initialization.md",
         "N5/scripts/conversation_registry.py",
         "N5/scripts/conversation_sync.py",
@@ -1137,20 +1140,6 @@
       "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
       "sources": [
         "N5/scripts/persona_sync.py"
-      ]
-    },
-    {
-      "target": "N5/pulse/requirements_tracker.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
-      ]
-    },
-    {
-      "target": "N5/pulse/telemetry_manager.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
       ]
     },
     {
@@ -1344,7 +1333,6 @@
       "target": "N5/scripts/mece_validator.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/templates/build/plan_template.md",
         "WORKSPACE_MAP.md"
       ]
@@ -1408,13 +1396,6 @@
       ]
     },
     {
-      "target": "N5/scripts/promote_site.sh",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
-      ]
-    },
-    {
       "target": "N5/scripts/prompt_lint.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
@@ -1440,15 +1421,7 @@
       "target": "N5/scripts/retrieve_primitives.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/prefs/communication/voice-primitives-system.md"
-      ]
-    },
-    {
-      "target": "N5/scripts/retrieve_voice_lessons.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
       ]
     },
     {
@@ -1544,7 +1517,6 @@
       "target": "Personal/Learning/my-learning-profile.md",
       "reason": "Legacy material references a workspace-specific content or policy path absent from the distribution.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/prefs/workflows/teacher_workflow.md"
       ]
     },
@@ -1582,7 +1554,6 @@
       "reason": "Host or user-managed document referenced by the historical workflow.",
       "sources": [
         "AGENTS.md",
-        "BOOTLOADER.prompt.md",
         "CLAUDE.md",
         "Knowledge/architectural/building_fundamentals.md",
         "N5/SESSION_STATE_POLICY.md",
@@ -1877,45 +1848,9 @@
       "target": "init_build.py",
       "reason": "The document names a file by basename. Its repository location is N5/scripts/init_build.py.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "N5/README.md",
         "N5/templates/build/README.md",
         "docs/BUILD_PLANNING.md"
-      ]
-    },
-    {
-      "target": "installer/manifest.json",
-      "reason": "The offline installer check requires this release input from the installer implementation.",
-      "sources": [
-        "ci/verify_install.py"
-      ]
-    },
-    {
-      "target": "installer/manifest.json",
-      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
-      "sources": [
-        "ci/test_checks.py"
-      ]
-    },
-    {
-      "target": "installer/rules.json",
-      "reason": "The offline installer check requires this release input from the installer implementation.",
-      "sources": [
-        "ci/verify_install.py"
-      ]
-    },
-    {
-      "target": "installer/rules.json",
-      "reason": "The release-gate fixture creates this path in its disposable test checkout.",
-      "sources": [
-        "ci/test_checks.py"
-      ]
-    },
-    {
-      "target": "kebab-case.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
       ]
     },
     {
@@ -2299,27 +2234,6 @@
       ]
     },
     {
-      "target": "references/bisection-debugging.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
-      ]
-    },
-    {
-      "target": "references/defense-in-depth.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
-      ]
-    },
-    {
-      "target": "references/root-cause-tracing.md",
-      "reason": "Legacy documentation names a document absent at this location; the link remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
-      ]
-    },
-    {
       "target": "root-cause-tracing.md",
       "reason": "The document names a file by basename. Its repository location is Skills/systematic-debugging/references/root-cause-tracing.md.",
       "sources": [
@@ -2352,7 +2266,6 @@
       "target": "script.py",
       "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
       "sources": [
-        "BOOTLOADER.prompt.md",
         "Skills/spec-writing/references/scenario-patterns.md"
       ]
     },
@@ -2464,13 +2377,6 @@
         "N5/prefs/prefs.md",
         "docs/DEPENDENCIES.md",
         "docs/SANITIZATION_LOG.md"
-      ]
-    },
-    {
-      "target": "snake_case.py",
-      "reason": "Legacy command or script example names an executable absent at this location; dependency remains unresolved.",
-      "sources": [
-        "BOOTLOADER.prompt.md"
       ]
     },
     {
@@ -2591,6 +2497,69 @@
       "sources": [
         "N5/scripts/persona_sync.py"
       ]
+    },
+    {
+      "target": ".ode/manifest.json",
+      "sources": [
+        "BOOTLOADER.prompt.md"
+      ],
+      "reason": "Private installation receipt generated under the chosen target; deliberately absent from the public source checkout."
+    },
+    {
+      "target": ".ode/manifest.json",
+      "sources": [
+        "README.md"
+      ],
+      "reason": "Private installation receipt generated under the chosen target; deliberately absent from the public source checkout."
+    },
+    {
+      "target": "N5/config/drive_locations.yaml",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Explicit installed destination rendered by the installer from shipped N5/templates/configs/drive_locations.yaml.template; not a source-tree file."
+    },
+    {
+      "target": "N5/lib/close/templates/build-aar.md",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+    },
+    {
+      "target": "N5/lib/close/templates/tier1.md",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+    },
+    {
+      "target": "N5/lib/close/templates/tier3-aar.md",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+    },
+    {
+      "target": "N5/templates/configs/drive_locations.yaml",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+    },
+    {
+      "target": "Skills/meeting-ingestion/config/me.yaml",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
+    },
+    {
+      "target": "Skills/meeting-ingestion/config/orgs.yaml",
+      "sources": [
+        "installer/manifest.json"
+      ],
+      "reason": "Static reference parser matched the prefix of a shipped template filename; the complete .template or .tpl path is the manifest source."
     }
   ]
 }
