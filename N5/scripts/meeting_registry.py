@@ -8,7 +8,7 @@ import sqlite3
 import json
 import logging
 import pytz
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional, Dict, List, Any
 from contextlib import contextmanager
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 # Parse timezone from config
 if TIMEZONE == 'UTC':
-    TZ = UTC
+    TZ = timezone.utc
 else:
     TZ = pytz.timezone(TIMEZONE)
 

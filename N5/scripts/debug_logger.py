@@ -22,7 +22,7 @@ import json
 import logging
 import sys
 import uuid
-from datetime import datetime, UTC
+from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import List, Dict, Optional
@@ -58,7 +58,7 @@ class DebugLogger:
                 raise ValueError(f"Invalid outcome: {outcome}. Must be success|failure|partial")
             
             entry = {
-                "ts": datetime.now(UTC).isoformat(),
+                "ts": datetime.now(timezone.utc).isoformat(),
                 "entry_id": str(uuid.uuid4())[:8],
                 "component": component,
                 "problem": problem,

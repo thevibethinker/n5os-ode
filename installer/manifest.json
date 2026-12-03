@@ -923,7 +923,7 @@
     },
     "N5/scripts/debug_logger.py": {
       "mode": 493,
-      "sha256": "b36978c1f98e5e2ca96073bace3e9d9b127a9846a575642485f613e6c855340a",
+      "sha256": "974664868901505b8d1bedda2e24aadd93a3314b8c3c5366c660dbde38fa94ae",
       "source": "N5/scripts/debug_logger.py"
     },
     "N5/scripts/docs_drift_check.py": {
@@ -958,7 +958,7 @@
     },
     "N5/scripts/meeting_registry.py": {
       "mode": 493,
-      "sha256": "631955fb4838dbee7ecc62f72fb6d7036fe6ebb07a453e4fbbd3154c3b0b78c8",
+      "sha256": "d93292d028dcd2215b9af1237cccea7242762b5ad42aae9f8387ba39c8e28521",
       "source": "N5/scripts/meeting_registry.py"
     },
     "N5/scripts/n5_git_context_check.py": {
@@ -1815,5 +1815,5 @@
   "rules_sha256": "8514a49a3b4aac928962a7ae88903dc7fcc489d47d84238cf205816903a21f58",
   "schema": 1,
   "templates_sha256": "a57025fac5a559dea0bfa5fd61c8679dca2fec457a9d2a8cd617fbe05c724b0d",
-  "version": "2026.12.02-d61"
+  "version": "2026.12.03-py310"
 }
